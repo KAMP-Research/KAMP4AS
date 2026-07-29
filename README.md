@@ -10,7 +10,34 @@ entail a new flash image, an adapted bus matrix, a renewed safety assessment, a 
 latency chain, and a larger wire gauge. KAMP4AS makes that chain of consequences visible on the
 model before it becomes visible in the project plan.
 
-## Installation
+## Prerequisites
+
+| Requirement | Version | Why |
+| --- | --- | --- |
+| Eclipse | **Modeling Tools 2023-03** | KAMP4AS is built against this target; it brings EMF, Sirius, GEF, and GMF Runtime along |
+| Java | **17** | The bundles declare `JavaSE-17`, and Palladio's Xtext 2.30 chain does not run on newer JREs (see below) |
+| Palladio | **5.2.1** | The PCM version KAMP4AS is compiled against |
+
+Newer Eclipse releases and JDK 21 are **not** supported. Java 21 in particular breaks the
+installation, see *Known pitfall* below.
+
+## Automated setup
+
+The fastest way to a working environment is [`setup/`](setup): one script downloads Eclipse and
+the JDK, installs the feature from the published update sites, imports the example projects, and
+generates their diagrams.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup\setup-kamp4as.ps1   # Windows
+```
+
+```bash
+./setup/setup-kamp4as.sh                                             # Linux
+```
+
+See [`setup/README.md`](setup/README.md) for options and details.
+
+## Manual installation
 
 Install KAMP4AS from the KAMP update-site page:
 
@@ -32,6 +59,30 @@ Palladio has to be available as well; add its update site before installing:
 ```text
 https://updatesite.palladio-simulator.com/palladio-build-updatesite/releases/5.2.1/
 ```
+
+### Known pitfall: Java 21 Xtext bundles
+
+Eclipse 2023-03 ships with the rolling update site *Latest Eclipse Simultaneous Release* enabled,
+and *Contact all update sites during install* is on by default. Xtext 2.30 requires
+`org.eclipse.xtext.xbase.lib` with an open upper bound, so p2 resolves it against the newest build
+available — 2.43 or later, which declares `Require-Capability JavaSE-21`. Under Java 17 the entire
+Xtext/PCM chain then fails to resolve:
+
+```text
+Could not resolve module: org.palladiosimulator.pcm
+```
+
+Two ways to avoid it:
+
+- Uncheck **Contact all update sites during install** in the installation wizard, or disable
+  *Latest Eclipse Simultaneous Release* under `Preferences > Install/Update > Available Software
+  Sites` before installing.
+- If it already happened, move every `org.eclipse.xtext.xbase.lib_*`, `org.eclipse.xtend.lib_*`,
+  and `org.eclipse.xtend.lib.macro_*` JAR newer than 2.30 out of `eclipse/plugins/`, point the
+  corresponding lines in `eclipse/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info`
+  back at the 2.30 JARs, and restart with `-clean`.
+
+The setup scripts in [`setup/`](setup) do both automatically.
 
 ## Dependencies
 
@@ -101,8 +152,9 @@ The first three describe what is there, the deployment describes how it is conne
 two describe what changes and what follows from it.
 
 The typical workflow is: model or import the architecture, connect software and hardware in the
-deployment model, mark the planned change as a seed modification, run `Derive Workplan`, and read
-the propagation paths and the resulting activities from the work plan.
+deployment model, mark the planned change as a seed modification, run `KAMP4AS Analysis > Derive
+KAMP4AS Work Plan` from the context menu of `modificationmarks.xmi`, and read the propagation
+paths and the resulting activities from the work plan.
 
 **Import and export.** ARXML (AUTOSAR Classic) and SysML v2 models can be imported and exported in
 both directions. The roundtrip trace model keeps unmapped ARXML content intact.
@@ -122,6 +174,7 @@ in a diagram is also possible in the tree editor, which additionally exposes all
 | `releng/` | The update-site project built by the KAMP build |
 | `tests/` | Aggregator for the `*.tests` plug-ins |
 | `examples/` | Eight ready-to-use example projects |
+| `setup/` | Scripts that build a fully configured Eclipse instance |
 | `documentation/` | User manual (English and German), figures, project overview |
 
 ## Examples

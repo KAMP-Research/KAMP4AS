@@ -6,6 +6,13 @@ bin/
 .settings/
 *.launch
 
+# Local Eclipse instance created by setup/
+setup/eclipse/
+setup/jdk/
+setup/workspace/
+setup/_downloads/
+setup/_build/
+
 # OS
 .DS_Store
 Thumbs.db
