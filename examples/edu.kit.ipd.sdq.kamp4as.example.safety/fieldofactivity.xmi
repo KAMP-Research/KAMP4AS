@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asfoa:ASFieldOfActivityAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asfoa="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0" entityName="SafetyVehicleFoA">
+  <annotations entityName="Ann_ECU_BrakeFL">
+    <annotatedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_BrakeFL"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="BrakeFlashFL" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+    <artifacts xsi:type="asfoa:SafetyCase" entityName="BrakeSafetyCaseFL" responsibleRole="SAFETY_ENGINEER" toolChain="medini analyze"/>
+  </annotations>
+  <annotations entityName="Ann_Sig_BrakeCmdFL">
+    <annotatedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_BrakeCmdFL"/>
+    <artifacts xsi:type="asfoa:ResidualBusSimulation" entityName="BrakeRBS" responsibleRole="TEST_ENGINEER" toolChain="CANoe"/>
+    <artifacts xsi:type="asfoa:SafetyCase" entityName="BrakeCmdSafety" responsibleRole="SAFETY_ENGINEER" toolChain="medini analyze"/>
+  </annotations>
+  <annotations entityName="Ann_FlexRay_Safety">
+    <annotatedElement xsi:type="ashw:FlexRayBus" href="hardware.xmi#FlexRay_Safety"/>
+    <artifacts xsi:type="asfoa:BusMatrix" entityName="SafetyMatrix" responsibleRole="BUS_ENGINEER" toolChain="FIBEX"/>
+  </annotations>
+  <annotations entityName="Ann_DCU_Chassis">
+    <annotatedElement xsi:type="ashw:DCU" href="hardware.xmi#DCU_Chassis"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="ChassisFlash" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+  </annotations>
+</asfoa:ASFieldOfActivityAnnotationRepository>

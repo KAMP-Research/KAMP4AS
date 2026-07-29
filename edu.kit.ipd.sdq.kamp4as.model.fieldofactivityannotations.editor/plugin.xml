@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated ASFieldOfActivityAnnotations -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.presentation.FieldofactivityannotationsModelWizardID"
+            name="%_UI_FieldofactivityannotationsModelWizard_label"
+            class="edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.presentation.FieldofactivityannotationsModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/FieldofactivityannotationsModelFile.gif">
+         <description>%_UI_FieldofactivityannotationsModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated ASFieldOfActivityAnnotations -->
+      <editor
+            id="edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.presentation.FieldofactivityannotationsEditorID"
+            name="%_UI_FieldofactivityannotationsEditor_label"
+            icon="icons/full/obj16/FieldofactivityannotationsModelFile.gif"
+            extensions="fieldofactivityannotations"
+            class="edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.presentation.FieldofactivityannotationsEditor"
+            contributorClass="edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.presentation.FieldofactivityannotationsActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

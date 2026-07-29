@@ -1,0 +1,3 @@
+# Platzhalter: dieses Sirius-Viewpoint-Plugin enthaelt keinen Java-Code
+# (nur description/kamp4as.odesign + plugin.xml). Der leere src-Ordner erfuellt
+# lediglich den im .classpath deklarierten Source-Folder.

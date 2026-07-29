@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system:System xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:system="http://palladiosimulator.org/PalladioComponentModel/System/5.2"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="SYS_EnergyVehicle" entityName="EnergyVehicle_System">
+  <assemblyContexts__ComposedStructure id="AC_SeatSW" entityName="AC_SeatSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_SeatSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_DoorSW" entityName="AC_DoorSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_DoorSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_BodyMasterSW" entityName="AC_BodyMasterSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_BodyMasterSW"/>
+  </assemblyContexts__ComposedStructure>
+</system:System>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_SafetyVehicle" entityName="SafetyVehicle_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_PedalSW" entityName="PedalSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_PedalSW_IPedal" entityName="Provides_IPedal" providedInterface__OperationProvidedRole="IF_IPedal"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeControlSW" entityName="BrakeControlSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_BrakeControlSW_IBrakeCmd" entityName="Provides_IBrakeCmd" providedInterface__OperationProvidedRole="IF_IBrakeCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeControlSW_IPedal" entityName="Requires_IPedal" requiredInterface__OperationRequiredRole="IF_IPedal"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeAppFL" entityName="BrakeAppFL">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeAppFL_IBrakeCmd" entityName="Requires_IBrakeCmd" requiredInterface__OperationRequiredRole="IF_IBrakeCmd"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeAppFR" entityName="BrakeAppFR">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeAppFR_IBrakeCmd" entityName="Requires_IBrakeCmd" requiredInterface__OperationRequiredRole="IF_IBrakeCmd"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IPedal" entityName="IPedal">
+    <signatures__OperationInterface id="SIG_readPedal" entityName="readPedal"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IBrakeCmd" entityName="IBrakeCmd">
+    <signatures__OperationInterface id="SIG_commandBrake" entityName="commandBrake"/>
+  </interfaces__Repository>
+</repository:Repository>

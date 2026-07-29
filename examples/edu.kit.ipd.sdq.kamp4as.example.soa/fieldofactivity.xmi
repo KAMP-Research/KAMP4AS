@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asfoa:ASFieldOfActivityAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asfoa="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0" entityName="SoaVehicleFoA">
+  <annotations entityName="Ann_DCU_ADAS">
+    <annotatedElement xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="AdasFlash" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+    <artifacts xsi:type="asfoa:ServiceInterfaceDescription" entityName="PerceptionManifest" responsibleRole="SERVICE_ARCHITECT" toolChain="ARXML/Manifest"/>
+  </annotations>
+  <annotations entityName="Ann_Eth_Backbone">
+    <annotatedElement xsi:type="ashw:AutomotiveEthernetBus" href="hardware.xmi#Eth_Backbone"/>
+    <artifacts xsi:type="asfoa:BusMatrix" entityName="SomeIpMatrix" responsibleRole="BUS_ENGINEER" toolChain="PREEvision"/>
+  </annotations>
+  <annotations entityName="Ann_Sig_RadarObj">
+    <annotatedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_RadarObj"/>
+    <artifacts xsi:type="asfoa:DiagnosticSpec" entityName="RadarDiag" responsibleRole="DIAGNOSTIC_ENGINEER" toolChain="ODX"/>
+  </annotations>
+</asfoa:ASFieldOfActivityAnnotationRepository>

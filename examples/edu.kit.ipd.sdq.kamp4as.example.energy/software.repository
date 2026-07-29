@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_EnergyVehicle" entityName="EnergyVehicle_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_SeatSW" entityName="SeatSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_SeatSW_ISeat" entityName="Provides_ISeat" providedInterface__OperationProvidedRole="IF_ISeat"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_DoorSW" entityName="DoorSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_DoorSW_IWindow" entityName="Provides_IWindow" providedInterface__OperationProvidedRole="IF_IWindow"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BodyMasterSW" entityName="BodyMasterSW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BodyMasterSW_ISeat" entityName="Requires_ISeat" requiredInterface__OperationRequiredRole="IF_ISeat"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BodyMasterSW_IWindow" entityName="Requires_IWindow" requiredInterface__OperationRequiredRole="IF_IWindow"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_ISeat" entityName="ISeat">
+    <signatures__OperationInterface id="SIG_moveSeat" entityName="moveSeat"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IWindow" entityName="IWindow">
+    <signatures__OperationInterface id="SIG_moveWindow" entityName="moveWindow"/>
+  </interfaces__Repository>
+</repository:Repository>

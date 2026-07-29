@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Seed: Der Brems-Controller (ECU_Brake) wird ersetzt (Facelift) und der Bremsbefehl
+       (BrakeCommand) aendert sein Format (semanticChange). Referenziert die vom SysML-Import
+       erzeugten Hardware-IDs des Multi-Domain-Modells. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <ecuModifications replaced="true" needsReflash="true">
+      <affectedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Brake"/>
+    </ecuModifications>
+    <signalModifications semanticChange="true" needsMatrixRegeneration="true">
+      <affectedElement xsi:type="ashw:Signal" href="hardware.xmi#BrakeCommand"/>
+    </signalModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

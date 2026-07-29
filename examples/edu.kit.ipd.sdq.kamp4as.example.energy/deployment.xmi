@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asdep:ASDeployment xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:asdep="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" entityName="EnergyVehicleDeployment">
+  <allocations entityName="A_SeatSW_ECU_Seat">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Seat"/>
+    <assemblyContext href="software.system#AC_SeatSW"/>
+  </allocations>
+  <allocations entityName="A_DoorSW_ECU_Door">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Door"/>
+    <assemblyContext href="software.system#AC_DoorSW"/>
+  </allocations>
+  <allocations entityName="A_BodyMasterSW_DCU_Body">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_Body"/>
+    <assemblyContext href="software.system#AC_BodyMasterSW"/>
+  </allocations>
+  <signalMappings entityName="M_Sig_SeatCmd">
+    <signal href="hardware.xmi#Sig_SeatCmd"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_moveSeat"/>
+  </signalMappings>
+  <signalMappings entityName="M_Sig_WindowCmd">
+    <signal href="hardware.xmi#Sig_WindowCmd"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_moveWindow"/>
+  </signalMappings>
+</asdep:ASDeployment>

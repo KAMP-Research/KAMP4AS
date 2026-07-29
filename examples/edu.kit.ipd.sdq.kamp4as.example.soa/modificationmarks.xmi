@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Adaptive-Plattform-Update der ADAS-DCU (neuer SOME/IP-Stack) und geaendertes Radar-Objektformat -> Redeployment/Neuberechnung. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <dcuModifications needsReflash="true" needsSafetyReassessment="true">
+      <affectedElement xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    </dcuModifications>
+    <signalModifications semanticChange="true" needsMatrixRegeneration="true">
+      <affectedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_RadarObj"/>
+    </signalModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

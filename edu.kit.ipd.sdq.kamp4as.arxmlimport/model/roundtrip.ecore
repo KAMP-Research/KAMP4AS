@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Zusatz-/Roundtrip-Modell: haelt beim Import die von KAMP4AS NICHT abgebildeten Informationen
+     (Paketstruktur, Original-Bitlaengen, nicht modellierte AUTOSAR-Pakete usw.), damit der Exporter
+     die Quelldatei moeglichst originalgetreu wieder erzeugen kann. Fuer die KAMP-Analyse irrelevant;
+     wird nie in die Aenderungsausbreitung geladen. Instanzen (<base>.roundtrip) werden per DOM
+     gelesen/geschrieben (RoundtripModel), analog zur PCM-Ausgabe. -->
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="roundtrip" nsURI="http://sdq.ipd.kit.edu/kamp4as/roundtrip/1.0" nsPrefix="roundtrip">
+  <eClassifiers xsi:type="ecore:EClass" name="Roundtrip">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sourceFormat" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sourceFile" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attributes" upperBound="-1"
+        containment="true" eType="#//PreservedAttribute"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="rawBlocks" upperBound="-1"
+        containment="true" eType="#//RawBlock"/>
+  </eClassifiers>
+  <!-- Ein erhaltener Skalarwert, verknuepft mit der KAMP-ID (Kurzname) des Elements. -->
+  <eClassifiers xsi:type="ecore:EClass" name="PreservedAttribute">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="elementId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="key" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <!-- Ein woertlich erhaltener Quell-Teilbaum (z. B. ein nicht modelliertes AR-PACKAGE), der beim
+       Export unveraendert an der Stelle 'anchor' wieder eingefuegt wird. -->
+  <eClassifiers xsi:type="ecore:EClass" name="RawBlock">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="anchor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="content" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:description="http://www.eclipse.org/sirius/description/1.1.0"
+    xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0"
+    xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0"
+    xmlns:tool="http://www.eclipse.org/sirius/diagram/description/tool/1.1.0"
+    xmlns:tool_1="http://www.eclipse.org/sirius/description/tool/1.1.0"
+    name="kamp4as" version="12.0.0.2017041100">
+  <userColorsPalettes name="KAMP4AS">
+    <entries xsi:type="description:UserFixedColor" name="ecuBlue" red="187" green="212" blue="245"/>
+    <entries xsi:type="description:UserFixedColor" name="busGreen" red="200" green="230" blue="201"/>
+    <entries xsi:type="description:UserFixedColor" name="gwOrange" red="255" green="224" blue="178"/>
+    <entries xsi:type="description:UserFixedColor" name="black" red="0" green="0" blue="0"/>
+    <entries xsi:type="description:UserFixedColor" name="gray" red="120" green="120" blue="120"/>
+    <entries xsi:type="description:UserFixedColor" name="powerRed" red="255" green="205" blue="210"/>
+    <entries xsi:type="description:UserFixedColor" name="harnessBrown" red="215" green="204" blue="200"/>
+    <entries xsi:type="description:UserFixedColor" name="portYellow" red="255" green="236" blue="179"/>
+    <entries xsi:type="description:UserFixedColor" name="signalBlue" red="91" green="141" blue="239"/>
+    <entries xsi:type="description:UserFixedColor" name="serviceViolet" red="179" green="157" blue="219"/>
+    <entries xsi:type="description:UserFixedColor" name="instanceTeal" red="128" green="203" blue="196"/>
+    <entries xsi:type="description:UserFixedColor" name="pathGray" red="176" green="190" blue="197"/>
+  </userColorsPalettes>
+  <ownedViewpoints name="KAMP4AS Hardware" label="KAMP4AS Hardware" modelFileExtension="hardware xmi">
+    <ownedJavaExtensions qualifiedClassName="edu.kit.ipd.sdq.kamp4as.design.HardwareServices"/>
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" name="EEArchitectureDiagram"
+        label="E/E Architecture" titleExpression="aql:'E/E Architecture: ' + self.entityName"
+        domainClass="hardware::EEArchitecture">
+      <metamodel href="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0#/"/>
+      <defaultLayer name="Default">
+        <nodeMappings name="Node" semanticCandidatesExpression="aql:self.nodeRepository.nodes"
+            domainClass="hardware::HwNode">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/ecu.svg"/>
+          <conditionnalStyles predicateExpression="aql:self.oclIsKindOf(hardware::DCU)">
+            <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+                sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/dcu.svg"/>
+          </conditionnalStyles>
+          <conditionnalStyles predicateExpression="aql:self.oclIsKindOf(hardware::Sensor)">
+            <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+                sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/sensor.svg"/>
+          </conditionnalStyles>
+          <conditionnalStyles predicateExpression="aql:self.oclIsKindOf(hardware::Actuator)">
+            <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+                sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/actuator.svg"/>
+          </conditionnalStyles>
+          <borderedNodeMappings name="Port" semanticCandidatesExpression="aql:self.ports"
+              domainClass="hardware::Port">
+            <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+                sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/port.svg"/>
+          </borderedNodeMappings>
+        </nodeMappings>
+        <nodeMappings name="Bus" semanticCandidatesExpression="aql:self.busRepository.buses"
+            domainClass="hardware::Bus">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' (' + self.eClass().name + ')'"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/bus.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Gateway" semanticCandidatesExpression="aql:self.gatewayRepository.gateways"
+            domainClass="hardware::Gateway">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/gateway.svg"/>
+        </nodeMappings>
+        <nodeMappings name="PowerRail" semanticCandidatesExpression="aql:self.powerRepository.rails"
+            domainClass="hardware::PowerRail">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/powerrail.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Harness" semanticCandidatesExpression="aql:self.harnessRepository.segments"
+            domainClass="hardware::HarnessSegment">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/harness.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Service" semanticCandidatesExpression="aql:self.serviceRepository.services"
+            domainClass="hardware::ServiceInterface">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' (Service)'"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/service.svg"/>
+          <borderedNodeMappings name="Operation" semanticCandidatesExpression="aql:self.operations"
+              domainClass="hardware::ServiceOperation">
+            <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+                sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/operation.svg"/>
+          </borderedNodeMappings>
+        </nodeMappings>
+        <nodeMappings name="ServiceInstance" semanticCandidatesExpression="aql:self.serviceRepository.instances"
+            domainClass="hardware::ServiceInstance">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' (Instance)'"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/instance.svg"/>
+        </nodeMappings>
+        <nodeMappings name="SignalPath" semanticCandidatesExpression="aql:self.gatewayRepository.gateways.routedPaths"
+            domainClass="hardware::SignalPath">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/signalpath.svg"/>
+        </nodeMappings>
+        <edgeMappings name="Attachment" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetFinderExpression="aql:self.attachedNodes">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.4"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="NoDecoration">
+            <centerLabelStyleDescription labelExpression="" labelColor="//@userColorsPalettes.0/@entries.4"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="GatewayRouting" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.2"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            targetFinderExpression="aql:self.connectedBuses">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.2"
+              lineStyle="dash" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="" labelColor="//@userColorsPalettes.0/@entries.2"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="Signal" useDomainElement="true" domainClass="hardware::Signal"
+            semanticCandidatesExpression="aql:self.signalRepository.signals"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0/@borderedNodeMappings.0"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0/@borderedNodeMappings.0"
+            sourceFinderExpression="aql:self.senderPort" targetFinderExpression="aql:self.receiverPorts">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.8"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:self.entityName"
+                labelColor="//@userColorsPalettes.0/@entries.8" showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="PowerSupply" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.3"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetFinderExpression="aql:self.suppliedNodes">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.5"
+              lineStyle="dot" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="" labelColor="//@userColorsPalettes.0/@entries.5"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="HarnessConnect" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.4"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0/@borderedNodeMappings.0"
+            targetFinderExpression="aql:self.connects">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.6"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="NoDecoration">
+            <centerLabelStyleDescription labelExpression="" labelColor="//@userColorsPalettes.0/@entries.6"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="Manages" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetFinderExpression="aql:self.managedEcus">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.4"
+              lineStyle="dash" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'manages'" labelColor="//@userColorsPalettes.0/@entries.4"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="ServiceRealize" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.6"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.5"
+            targetFinderExpression="aql:self.service">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.9"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'realizes'" labelColor="//@userColorsPalettes.0/@entries.9"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="ServiceProvide" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.6"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetFinderExpression="aql:self.provider">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.9"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'provided by'" labelColor="//@userColorsPalettes.0/@entries.9"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="ServiceConsume" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.6"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            targetFinderExpression="aql:self.consumers">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.9"
+              lineStyle="dash" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'consumed by'" labelColor="//@userColorsPalettes.0/@entries.9"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="ServiceBind" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.6"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            targetFinderExpression="aql:self.boundTo">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.1"
+              lineStyle="dot" sourceArrow="NoDecoration" targetArrow="NoDecoration">
+            <centerLabelStyleDescription labelExpression="aql:'bound to'" labelColor="//@userColorsPalettes.0/@entries.1"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="PathHop" useDomainElement="false"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.7"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            targetFinderExpression="aql:self.hops">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.11"
+              lineStyle="dot" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'hop'" labelColor="//@userColorsPalettes.0/@entries.11"
+                showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <toolSections name="Nodes">
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewECU" label="New ECU"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/ecu.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.nodeRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.ECU" referenceName="nodes">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="ECU"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewDCU" label="New DCU"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/dcu.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.nodeRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.DCU" referenceName="nodes">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="DCU"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewSensor" label="New Sensor"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/sensor.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.nodeRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.Sensor" referenceName="nodes">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="Sensor"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewActuator" label="New Actuator"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/actuator.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.nodeRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.Actuator" referenceName="nodes">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="Actuator"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewPort" label="New Port (on Node)"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/port.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0/@borderedNodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.Port" referenceName="ports">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="Port"/>
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="node" valueExpression="aql:container"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="Buses &amp; Gateways">
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewCanBus" label="New CAN Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/canbus.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.busRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.CanBus" referenceName="buses">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="CAN"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewCanFdBus" label="New CAN FD Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/canfdbus.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.busRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.CanFdBus" referenceName="buses">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="CANFD"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewFlexRayBus" label="New FlexRay Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/flexraybus.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.busRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.FlexRayBus" referenceName="buses">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="FlexRay"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewLinBus" label="New LIN Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/linbus.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.busRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.LinBus" referenceName="buses">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="LIN"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewEthernetBus" label="New Automotive Ethernet Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/ethernetbus.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.busRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.AutomotiveEthernetBus" referenceName="buses">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="ETH"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewGateway" label="New Gateway"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/gateway.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.2">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.gatewayRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.Gateway" referenceName="gateways">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="GW"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="Signals &amp; Connections">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="NewSignal" label="New Signal (Port to Port)"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/signal.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.2">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source.createSignal(target)"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="ConnectToBus" label="Attach to Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/connect.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.0">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="attachedNodes"
+                    valueExpression="aql:source.attachedNodes->including(target)"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="Manages" label="DCU Manages ECU"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/manages.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.5">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source.manage(target)"/>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="Power &amp; Harness">
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewPowerRail" label="New Power Rail"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/powerrail.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.3">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.createPowerRail()"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewHarness" label="New Harness Segment"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/harness.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.4">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.harnessRepository">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.HarnessSegment" referenceName="segments">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="Harness"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+        <toolSections name="Services (SOA)">
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewService" label="New Service Interface"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/service.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.5">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.createServiceInterface()"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewServiceOperation" label="New Operation (on Service)"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/operation.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.5/@borderedNodeMappings.0">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container">
+                <subModelOperations xsi:type="tool_1:CreateInstance" typeName="hardware.ServiceOperation" referenceName="operations">
+                  <subModelOperations xsi:type="tool_1:SetValue" featureName="entityName" valueExpression="Operation"/>
+                </subModelOperations>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:NodeCreationDescription" name="NewServiceInstance" label="New Service Instance"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/instance.png"
+              nodeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.6">
+            <variable name="container"/>
+            <viewVariable name="containerView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:container.createServiceInstance()"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="RealizeService" label="Instance Realizes Service"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/realize.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.6">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="service" valueExpression="aql:target"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="SetProvider" label="Set Provider"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/provider.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.7">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="provider" valueExpression="aql:target"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="AddConsumer" label="Add Consumer"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/consumer.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.8">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="consumers" valueExpression="aql:source.consumers->including(target)"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="BindService" label="Bind to Bus"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/bind.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.9">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source">
+                <subModelOperations xsi:type="tool_1:SetValue" featureName="boundTo" valueExpression="aql:target"/>
+              </firstModelOperations>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+      </defaultLayer>
+    </ownedRepresentations>
+  </ownedViewpoints>
+</description:Group>

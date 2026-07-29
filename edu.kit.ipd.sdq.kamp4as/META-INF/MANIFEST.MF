@@ -1,0 +1,27 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS Analysis
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as
+Bundle-Activator: edu.kit.ipd.sdq.kamp4as.Activator
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.emf.ecore,
+ org.eclipse.emf.ecore.xmi,
+ org.eclipse.emf.compare,
+ edu.kit.ipd.sdq.kamp,
+ edu.kit.ipd.sdq.kamp.model.modificationmarks,
+ edu.kit.ipd.sdq.kamp4is,
+ edu.kit.ipd.sdq.kamp4is.model.modificationmarks,
+ edu.kit.ipd.sdq.kamp4is.model.fieldofactivityannotations,
+ edu.kit.ipd.sdq.kamp4as.model.hardware,
+ edu.kit.ipd.sdq.kamp4as.model.deployment,
+ edu.kit.ipd.sdq.kamp4as.model.modificationmarks,
+ edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations,
+ org.palladiosimulator.pcm,
+ de.uka.ipd.sdq.pcm.componentinternaldependencies,
+ edu.kit.ipd.sdq.kamp4as.export
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy

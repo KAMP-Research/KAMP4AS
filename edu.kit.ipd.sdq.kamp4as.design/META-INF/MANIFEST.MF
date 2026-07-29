@@ -1,0 +1,23 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS Hardware Diagram (Sirius)
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.design;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.design
+Require-Bundle: org.eclipse.sirius,
+ org.eclipse.sirius.diagram,
+ org.eclipse.sirius.common.acceleo.aql,
+ org.eclipse.core.runtime,
+ org.eclipse.emf.ecore,
+ edu.kit.ipd.sdq.kamp4as.model.hardware,
+ edu.kit.ipd.sdq.kamp4as.model.deployment,
+ org.palladiosimulator.pcm,
+ org.eclipse.sirius.diagram.ui,
+ org.eclipse.gmf.runtime.diagram.ui,
+ org.eclipse.gmf.runtime.notation,
+ org.eclipse.gmf.runtime.common.core,
+ org.eclipse.gef,
+ org.eclipse.draw2d
+Bundle-Activator: edu.kit.ipd.sdq.kamp4as.design.KAMP4ASDesignActivator
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy

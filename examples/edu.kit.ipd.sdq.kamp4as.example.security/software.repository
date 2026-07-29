@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_SecurityVehicle" entityName="SecurityVehicle_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_DoorControlSW" entityName="DoorControlSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_DoorControlSW_IUnlock" entityName="Provides_IUnlock" providedInterface__OperationProvidedRole="IF_IUnlock"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BodyAppSW" entityName="BodyAppSW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BodyAppSW_IUnlock" entityName="Requires_IUnlock" requiredInterface__OperationRequiredRole="IF_IUnlock"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_KeyMgmtSW" entityName="KeyMgmtSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_KeyMgmtSW_IKey" entityName="Provides_IKey" providedInterface__OperationProvidedRole="IF_IKey"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IUnlock" entityName="IUnlock">
+    <signatures__OperationInterface id="SIG_sendUnlock" entityName="sendUnlock"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IKey" entityName="IKey">
+    <signatures__OperationInterface id="SIG_validateKey" entityName="validateKey"/>
+  </interfaces__Repository>
+</repository:Repository>

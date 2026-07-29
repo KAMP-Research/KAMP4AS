@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS ARXML Import
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.arxmlimport;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.arxmlimport
+Export-Package: edu.kit.ipd.sdq.kamp4as.arxmlimport
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources,
+ org.eclipse.emf.ecore,
+ org.eclipse.emf.ecore.xmi,
+ edu.kit.ipd.sdq.kamp4as.model.hardware
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy
+Export-Package: edu.kit.ipd.sdq.kamp4as.arxmlimport

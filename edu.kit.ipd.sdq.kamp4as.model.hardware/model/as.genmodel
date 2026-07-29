@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/edu.kit.ipd.sdq.kamp4as.model.hardware/src"
+    modelPluginID="edu.kit.ipd.sdq.kamp4as.model.hardware"
+    modelName="As" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="8.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>as.ecore</foreignModel>
+  <genPackages prefix="Hardware" basePackage="edu.kit.ipd.sdq.kamp4as.model"
+      disposableProviderFactory="true" ecorePackage="as.ecore#/">
+    <genClasses image="false" ecoreClass="as.ecore#//Identifier"/>
+    <genClasses image="false" ecoreClass="as.ecore#//NamedElement"/>
+    <genClasses image="false" ecoreClass="as.ecore#//Entity"/>
+    <genClasses ecoreClass="as.ecore#//EEArchitecture"/>
+    <genClasses ecoreClass="as.ecore#//NodeRepository"/>
+    <genClasses ecoreClass="as.ecore#//BusRepository"/>
+    <genClasses ecoreClass="as.ecore#//GatewayRepository"/>
+    <genClasses ecoreClass="as.ecore#//SignalRepository"/>
+    <genClasses ecoreClass="as.ecore#//HarnessRepository"/>
+    <genClasses ecoreClass="as.ecore#//PowerRepository"/>
+    <genClasses image="false" ecoreClass="as.ecore#//HwNode"/>
+    <genClasses ecoreClass="as.ecore#//ECU"/>
+    <genClasses ecoreClass="as.ecore#//DCU"/>
+    <genClasses ecoreClass="as.ecore#//Sensor"/>
+    <genClasses ecoreClass="as.ecore#//Actuator"/>
+    <genClasses image="false" ecoreClass="as.ecore#//Bus"/>
+    <genClasses ecoreClass="as.ecore#//CanBus"/>
+    <genClasses ecoreClass="as.ecore#//CanFdBus"/>
+    <genClasses ecoreClass="as.ecore#//FlexRayBus"/>
+    <genClasses ecoreClass="as.ecore#//LinBus"/>
+    <genClasses ecoreClass="as.ecore#//AutomotiveEthernetBus"/>
+    <genClasses ecoreClass="as.ecore#//Gateway"/>
+    <genClasses ecoreClass="as.ecore#//Port"/>
+    <genClasses ecoreClass="as.ecore#//Signal"/>
+    <genClasses ecoreClass="as.ecore#//SignalPath"/>
+    <genClasses ecoreClass="as.ecore#//HarnessSegment"/>
+    <genClasses ecoreClass="as.ecore#//PowerRail"/>
+    <genClasses ecoreClass="as.ecore#//ServiceRepository"/>
+    <genClasses ecoreClass="as.ecore#//ServiceInterface"/>
+    <genClasses ecoreClass="as.ecore#//ServiceOperation"/>
+    <genClasses ecoreClass="as.ecore#//ServiceInstance"/>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="as.ecore#//AsilLevel">
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//AsilLevel/QM"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//AsilLevel/A"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//AsilLevel/B"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//AsilLevel/C"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//AsilLevel/D"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="as.ecore#//CalLevel">
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//CalLevel/QM"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//CalLevel/CAL1"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//CalLevel/CAL2"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//CalLevel/CAL3"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//CalLevel/CAL4"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="as.ecore#//ServiceBinding">
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//ServiceBinding/SOME_IP"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//ServiceBinding/DDS"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="as.ecore#//ServiceOperationKind">
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//ServiceOperationKind/METHOD"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//ServiceOperationKind/EVENT"/>
+      <genEnumLiterals ecoreEnumLiteral="as.ecore#//ServiceOperationKind/FIELD"/>
+    </genEnums>
+  </genPackages>
+</genmodel:GenModel>

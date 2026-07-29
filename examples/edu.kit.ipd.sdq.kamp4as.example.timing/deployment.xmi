@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asdep:ASDeployment xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:asdep="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" entityName="TimingVehicleDeployment">
+  <allocations entityName="A_PerceptionSW_DCU_ADAS">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    <assemblyContext href="software.system#AC_PerceptionSW"/>
+  </allocations>
+  <allocations entityName="A_FusionSW_DCU_ADAS">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    <assemblyContext href="software.system#AC_FusionSW"/>
+  </allocations>
+  <allocations entityName="A_BrakeSW_ECU_Brake">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Brake"/>
+    <assemblyContext href="software.system#AC_BrakeSW"/>
+  </allocations>
+  <signalMappings entityName="M_Sig_RadarObj">
+    <signal href="hardware.xmi#Sig_RadarObj"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_publishObjects"/>
+  </signalMappings>
+  <signalMappings entityName="M_Sig_EmergencyBrake">
+    <signal href="hardware.xmi#Sig_EmergencyBrake"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_requestBrake"/>
+  </signalMappings>
+</asdep:ASDeployment>

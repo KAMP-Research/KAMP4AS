@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_TimingVehicle" entityName="TimingVehicle_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_PerceptionSW" entityName="PerceptionSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_PerceptionSW_IObjects" entityName="Provides_IObjects" providedInterface__OperationProvidedRole="IF_IObjects"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_FusionSW" entityName="FusionSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_FusionSW_IBrakeReq" entityName="Provides_IBrakeReq" providedInterface__OperationProvidedRole="IF_IBrakeReq"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_FusionSW_IObjects" entityName="Requires_IObjects" requiredInterface__OperationRequiredRole="IF_IObjects"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeSW" entityName="BrakeSW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeSW_IBrakeReq" entityName="Requires_IBrakeReq" requiredInterface__OperationRequiredRole="IF_IBrakeReq"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IObjects" entityName="IObjects">
+    <signatures__OperationInterface id="SIG_publishObjects" entityName="publishObjects"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IBrakeReq" entityName="IBrakeReq">
+    <signatures__OperationInterface id="SIG_requestBrake" entityName="requestBrake"/>
+  </interfaces__Repository>
+</repository:Repository>

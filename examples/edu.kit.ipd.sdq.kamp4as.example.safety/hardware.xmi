@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="SafetyVehicle">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Pedal" entityName="Sensor_Pedal" sensorType="BrakePedal" dataRateBitsPerSecond="50000" asil="D" powerConsumptionWatts="5">
+      <ports id="P_Sensor_Pedal_CAN_Chassis" entityName="P_Sensor_Pedal_CAN_Chassis" node="Sensor_Pedal" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_Chassis" entityName="DCU_Chassis" domain="Chassis" asil="D" powerConsumptionWatts="45">
+      <ports id="P_DCU_Chassis_CAN_Chassis" entityName="P_DCU_Chassis_CAN_Chassis" node="DCU_Chassis" bus="CAN_Chassis"/>
+      <ports id="P_DCU_Chassis_FlexRay_Safety" entityName="P_DCU_Chassis_FlexRay_Safety" node="DCU_Chassis" bus="FlexRay_Safety"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_BrakeFL" entityName="ECU_BrakeFL" cpuCapacity="120" memoryCapacity="256" asil="D" powerConsumptionWatts="20">
+      <ports id="P_ECU_BrakeFL_FlexRay_Safety" entityName="P_ECU_BrakeFL_FlexRay_Safety" node="ECU_BrakeFL" bus="FlexRay_Safety"/>
+      <ports id="P_ECU_BrakeFL_CAN_Chassis" entityName="P_ECU_BrakeFL_CAN_Chassis" node="ECU_BrakeFL" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_BrakeFR" entityName="ECU_BrakeFR" cpuCapacity="120" memoryCapacity="256" asil="D" powerConsumptionWatts="20">
+      <ports id="P_ECU_BrakeFR_FlexRay_Safety" entityName="P_ECU_BrakeFR_FlexRay_Safety" node="ECU_BrakeFR" bus="FlexRay_Safety"/>
+      <ports id="P_ECU_BrakeFR_CAN_Chassis" entityName="P_ECU_BrakeFR_CAN_Chassis" node="ECU_BrakeFR" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_BrakeFL" entityName="Actuator_BrakeFL" actuatorType="EMB" asil="D" powerConsumptionWatts="90">
+      <ports id="P_Actuator_BrakeFL_CAN_Chassis" entityName="P_Actuator_BrakeFL_CAN_Chassis" node="Actuator_BrakeFL" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_BrakeFR" entityName="Actuator_BrakeFR" actuatorType="EMB" asil="D" powerConsumptionWatts="90">
+      <ports id="P_Actuator_BrakeFR_CAN_Chassis" entityName="P_Actuator_BrakeFR_CAN_Chassis" node="Actuator_BrakeFR" bus="CAN_Chassis"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:FlexRayBus" id="FlexRay_Safety" entityName="FlexRay_Safety" baudrate="10000000" currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="DCU_Chassis ECU_BrakeFL ECU_BrakeFR" securityZone="internal"/>
+    <buses xsi:type="ashw:CanBus" id="CAN_Chassis" entityName="CAN_Chassis" baudrate="500000" currentBusLoad="0.4" maxBusLoad="0.8" attachedNodes="Sensor_Pedal DCU_Chassis ECU_BrakeFL ECU_BrakeFR Actuator_BrakeFL Actuator_BrakeFR" securityZone="internal"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="Sig_PedalPos" entityName="Sig_PedalPos" payloadBytes="4" cycleTimeMs="10" asil="D" carriedBy="CAN_Chassis" senderPort="P_Sensor_Pedal_CAN_Chassis" receiverPorts="P_DCU_Chassis_CAN_Chassis"/>
+    <signals id="Sig_BrakeCmdFL" entityName="Sig_BrakeCmdFL" payloadBytes="8" cycleTimeMs="10" asil="D" maxLatencyMs="10" carriedBy="FlexRay_Safety" senderPort="P_DCU_Chassis_FlexRay_Safety" receiverPorts="P_ECU_BrakeFL_FlexRay_Safety"/>
+    <signals id="Sig_BrakeCmdFR" entityName="Sig_BrakeCmdFR" payloadBytes="8" cycleTimeMs="10" asil="D" maxLatencyMs="10" carriedBy="FlexRay_Safety" senderPort="P_DCU_Chassis_FlexRay_Safety" receiverPorts="P_ECU_BrakeFR_FlexRay_Safety"/>
+    <signals id="Sig_BrakeActFL" entityName="Sig_BrakeActFL" payloadBytes="4" cycleTimeMs="10" asil="D" carriedBy="CAN_Chassis" senderPort="P_ECU_BrakeFL_CAN_Chassis" receiverPorts="P_Actuator_BrakeFL_CAN_Chassis"/>
+    <signals id="Sig_BrakeActFR" entityName="Sig_BrakeActFR" payloadBytes="4" cycleTimeMs="10" asil="D" carriedBy="CAN_Chassis" senderPort="P_ECU_BrakeFR_CAN_Chassis" receiverPorts="P_Actuator_BrakeFR_CAN_Chassis"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_BrakeFL" entityName="HS_BrakeFL" connector="FlexRay-2p" connects="P_ECU_BrakeFL_CAN_Chassis P_Actuator_BrakeFL_CAN_Chassis"/>
+    <segments id="HS_BrakeFR" entityName="HS_BrakeFR" connector="FlexRay-2p" connects="P_ECU_BrakeFR_CAN_Chassis P_Actuator_BrakeFR_CAN_Chassis"/>
+  </harnessRepository>
+  <powerRepository id="pwr" entityName="Power">
+    <rails id="Rail_Chassis" entityName="Rail_Chassis" voltage="12" maxPowerWatts="400" fuseRatingAmps="30" suppliedNodes="DCU_Chassis ECU_BrakeFL ECU_BrakeFR Actuator_BrakeFL Actuator_BrakeFR Sensor_Pedal"/>
+  </powerRepository>
+</ashw:EEArchitecture>

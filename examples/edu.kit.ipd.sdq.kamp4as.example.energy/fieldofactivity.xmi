@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asfoa:ASFieldOfActivityAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asfoa="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0" entityName="EnergyVehicleFoA">
+  <annotations entityName="Ann_ECU_Seat">
+    <annotatedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Seat"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="SeatFlash" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+    <artifacts xsi:type="asfoa:Calibration" entityName="SeatCal" responsibleRole="CALIBRATION_ENGINEER" toolChain="INCA"/>
+    <artifacts xsi:type="asfoa:PowerDistributionSchematic" entityName="SeatPower" responsibleRole="POWER_ENGINEER" toolChain="E3.cable"/>
+    <artifacts xsi:type="asfoa:HarnessDrawing" entityName="SeatHarness" responsibleRole="HARNESS_ENGINEER" toolChain="E3.cable"/>
+  </annotations>
+  <annotations entityName="Ann_Actuator_SeatMotor">
+    <annotatedElement xsi:type="ashw:Actuator" href="hardware.xmi#Actuator_SeatMotor"/>
+    <artifacts xsi:type="asfoa:Calibration" entityName="MotorCal" responsibleRole="CALIBRATION_ENGINEER" toolChain="INCA"/>
+  </annotations>
+  <annotations entityName="Ann_CAN_Body">
+    <annotatedElement xsi:type="ashw:CanBus" href="hardware.xmi#CAN_Body"/>
+    <artifacts xsi:type="asfoa:BusMatrix" entityName="BodyMatrix" responsibleRole="BUS_ENGINEER" toolChain="CANdb++"/>
+  </annotations>
+</asfoa:ASFieldOfActivityAnnotationRepository>

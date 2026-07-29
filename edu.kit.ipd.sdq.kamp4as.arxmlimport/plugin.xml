@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.popupMenus">
+      <objectContribution
+            objectClass="org.eclipse.core.resources.IFile"
+            nameFilter="*.arxml"
+            id="edu.kit.ipd.sdq.kamp4as.arxmlimport.contribution">
+         <action
+               label="Import ARXML into KAMP4AS"
+               class="edu.kit.ipd.sdq.kamp4as.arxmlimport.ArxmlImportAction"
+               menubarPath="additions"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.arxmlimport.ArxmlImportAction"/>
+         <action
+               label="Export KAMP4AS to ARXML"
+               class="edu.kit.ipd.sdq.kamp4as.arxmlimport.ArxmlExportAction"
+               menubarPath="additions"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.arxmlimport.ArxmlExportAction"/>
+      </objectContribution>
+   </extension>
+</plugin>

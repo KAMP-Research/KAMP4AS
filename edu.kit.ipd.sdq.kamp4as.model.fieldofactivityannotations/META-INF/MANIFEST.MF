@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %pluginName
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations
+Require-Bundle: org.eclipse.emf.ecore;visibility:=reexport,
+ org.eclipse.core.runtime,
+ edu.kit.ipd.sdq.kamp4as.model.hardware;visibility:=reexport
+Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Export-Package: edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations,
+ edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.impl,
+ edu.kit.ipd.sdq.kamp4as.model.fieldofactivityannotations.util

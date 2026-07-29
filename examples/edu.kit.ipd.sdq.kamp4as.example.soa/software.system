@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system:System xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:system="http://palladiosimulator.org/PalladioComponentModel/System/5.2"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="SYS_SoaVehicle" entityName="SoaVehicle_System">
+  <assemblyContexts__ComposedStructure id="AC_RadarDriverSW" entityName="AC_RadarDriverSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_RadarDriverSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_FusionSW" entityName="AC_FusionSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_FusionSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_InfotainmentSW" entityName="AC_InfotainmentSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_InfotainmentSW"/>
+  </assemblyContexts__ComposedStructure>
+</system:System>

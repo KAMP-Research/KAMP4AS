@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" id="REPO_system" entityName="system_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_RadarDriver" entityName="RadarDriver">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_RadarDriver_IRadarObjects" entityName="Provides_IRadarObjects" providedInterface__OperationProvidedRole="IF_IRadarObjects"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_CameraDriver" entityName="CameraDriver">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_CameraDriver_ICameraObjects" entityName="Provides_ICameraObjects" providedInterface__OperationProvidedRole="IF_ICameraObjects"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_SensorFusion" entityName="SensorFusion">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_SensorFusion_IObstacles" entityName="Provides_IObstacles" providedInterface__OperationProvidedRole="IF_IObstacles"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_SensorFusion_IRadarObjects" entityName="Requires_IRadarObjects" requiredInterface__OperationRequiredRole="IF_IRadarObjects"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_SensorFusion_ICameraObjects" entityName="Requires_ICameraObjects" requiredInterface__OperationRequiredRole="IF_ICameraObjects"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeController" entityName="BrakeController">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeController_IObstacles" entityName="Requires_IObstacles" requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_SteeringController" entityName="SteeringController">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_SteeringController_IObstacles" entityName="Requires_IObstacles" requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BodyController" entityName="BodyController">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_BodyController_IDoorStatus" entityName="Provides_IDoorStatus" providedInterface__OperationProvidedRole="IF_IDoorStatus"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IRadarObjects" entityName="IRadarObjects">
+    <signatures__OperationInterface id="SIG_publishRadarObjects" entityName="publishRadarObjects"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_ICameraObjects" entityName="ICameraObjects">
+    <signatures__OperationInterface id="SIG_publishCameraObjects" entityName="publishCameraObjects"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IObstacles" entityName="IObstacles">
+    <signatures__OperationInterface id="SIG_publishObstacles" entityName="publishObstacles"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IDoorStatus" entityName="IDoorStatus">
+    <signatures__OperationInterface id="SIG_publishDoorStatus" entityName="publishDoorStatus"/>
+  </interfaces__Repository>
+</repository:Repository>

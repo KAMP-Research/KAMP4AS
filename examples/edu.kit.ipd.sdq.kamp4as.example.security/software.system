@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system:System xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:system="http://palladiosimulator.org/PalladioComponentModel/System/5.2"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="SYS_SecurityVehicle" entityName="SecurityVehicle_System">
+  <assemblyContexts__ComposedStructure id="AC_DoorControlSW" entityName="AC_DoorControlSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_DoorControlSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_BodyAppSW" entityName="AC_BodyAppSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_BodyAppSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_KeyMgmtSW" entityName="AC_KeyMgmtSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_KeyMgmtSW"/>
+  </assemblyContexts__ComposedStructure>
+</system:System>

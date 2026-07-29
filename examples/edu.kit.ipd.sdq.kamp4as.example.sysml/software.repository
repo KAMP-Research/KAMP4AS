@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_system" entityName="system_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_PerceptionSW" entityName="PerceptionSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole"
+        id="PR_PerceptionSW_IObstacles" entityName="Provides_IObstacles"
+        providedInterface__OperationProvidedRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeSW" entityName="BrakeSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole"
+        id="PR_BrakeSW_IBrakeCmd" entityName="Provides_IBrakeCmd"
+        providedInterface__OperationProvidedRole="IF_IBrakeCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole"
+        id="RR_BrakeSW_IObstacles" entityName="Requires_IObstacles"
+        requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_SteeringSW" entityName="SteeringSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole"
+        id="PR_SteeringSW_ISteerCmd" entityName="Provides_ISteerCmd"
+        providedInterface__OperationProvidedRole="IF_ISteerCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole"
+        id="RR_SteeringSW_IObstacles" entityName="Requires_IObstacles"
+        requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BodySW" entityName="BodySW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole"
+        id="PR_BodySW_IDoorStatus" entityName="Provides_IDoorStatus"
+        providedInterface__OperationProvidedRole="IF_IDoorStatus"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_GatewaySW" entityName="GatewaySW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole"
+        id="RR_GatewaySW_IBrakeCmd" entityName="Requires_IBrakeCmd"
+        requiredInterface__OperationRequiredRole="IF_IBrakeCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole"
+        id="RR_GatewaySW_ISteerCmd" entityName="Requires_ISteerCmd"
+        requiredInterface__OperationRequiredRole="IF_ISteerCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole"
+        id="RR_GatewaySW_IDoorStatus" entityName="Requires_IDoorStatus"
+        requiredInterface__OperationRequiredRole="IF_IDoorStatus"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IObstacles" entityName="IObstacles">
+    <signatures__OperationInterface id="SIG_publishObstacles" entityName="publishObstacles"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IBrakeCmd" entityName="IBrakeCmd">
+    <signatures__OperationInterface id="SIG_sendBrakeCmd" entityName="sendBrakeCmd"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_ISteerCmd" entityName="ISteerCmd">
+    <signatures__OperationInterface id="SIG_sendSteerCmd" entityName="sendSteerCmd"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IDoorStatus" entityName="IDoorStatus">
+    <signatures__OperationInterface id="SIG_publishDoorStatus" entityName="publishDoorStatus"/>
+  </interfaces__Repository>
+</repository:Repository>

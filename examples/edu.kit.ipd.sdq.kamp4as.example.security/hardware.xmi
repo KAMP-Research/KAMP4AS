@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="SecurityVehicle">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:ECU" id="ECU_Body" entityName="ECU_Body" cpuCapacity="80" memoryCapacity="128" asil="B" powerConsumptionWatts="8">
+      <ports id="P_ECU_Body_CAN_Body" entityName="P_ECU_Body_CAN_Body" node="ECU_Body" bus="CAN_Body"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_Body" entityName="DCU_Body" domain="Body" asil="B" powerConsumptionWatts="30">
+      <ports id="P_DCU_Body_CAN_Body" entityName="P_DCU_Body_CAN_Body" node="DCU_Body" bus="CAN_Body"/>
+      <ports id="P_DCU_Body_LIN_Comfort" entityName="P_DCU_Body_LIN_Comfort" node="DCU_Body" bus="LIN_Comfort"/>
+      <ports id="P_DCU_Body_CAN_Diag" entityName="P_DCU_Body_CAN_Diag" node="DCU_Body" bus="CAN_Diag"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Diag" entityName="ECU_Diag" cpuCapacity="60" memoryCapacity="64" powerConsumptionWatts="6">
+      <ports id="P_ECU_Diag_CAN_Diag" entityName="P_ECU_Diag_CAN_Diag" node="ECU_Diag" bus="CAN_Diag"/>
+    </nodes>
+    <nodes xsi:type="ashw:Sensor" id="Sensor_KeyFob" entityName="Sensor_KeyFob" sensorType="RKE" dataRateBitsPerSecond="20000" powerConsumptionWatts="2">
+      <ports id="P_Sensor_KeyFob_LIN_Comfort" entityName="P_Sensor_KeyFob_LIN_Comfort" node="Sensor_KeyFob" bus="LIN_Comfort"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:CanBus" id="CAN_Body" entityName="CAN_Body" baudrate="500000" currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="DCU_Body ECU_Body" securityZone="internal"/>
+    <buses xsi:type="ashw:CanBus" id="CAN_Diag" entityName="CAN_Diag" baudrate="500000" currentBusLoad="0.2" maxBusLoad="0.8" attachedNodes="DCU_Body ECU_Diag" securityZone="untrusted"/>
+    <buses xsi:type="ashw:LinBus" id="LIN_Comfort" entityName="LIN_Comfort" baudrate="19200" currentBusLoad="0.1" maxBusLoad="0.8" attachedNodes="DCU_Body Sensor_KeyFob" securityZone="internal"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+    <gateways id="Gateway_Body" entityName="Gateway_Body" connectedBuses="CAN_Body CAN_Diag" forwardingLatencyMs="1">
+      <routedPaths id="Path_Unlock" entityName="Path_Unlock" hops="CAN_Body CAN_Diag" gateways="Gateway_Body"/>
+    </gateways>
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="Sig_UnlockCmd" entityName="Sig_UnlockCmd" payloadBytes="4" cycleTimeMs="100" asil="B" cal="CAL3" carriedBy="CAN_Body" senderPort="P_DCU_Body_CAN_Body" receiverPorts="P_ECU_Body_CAN_Body" path="Path_Unlock"/>
+    <signals id="Sig_KeyStatus" entityName="Sig_KeyStatus" payloadBytes="2" cycleTimeMs="200" cal="CAL2" authentic="true" carriedBy="LIN_Comfort" senderPort="P_Sensor_KeyFob_LIN_Comfort" receiverPorts="P_DCU_Body_LIN_Comfort"/>
+    <signals id="Sig_DiagUnlock" entityName="Sig_DiagUnlock" payloadBytes="4" cycleTimeMs="500" cal="CAL3" authentic="true" carriedBy="CAN_Diag" senderPort="P_DCU_Body_CAN_Diag" receiverPorts="P_ECU_Diag_CAN_Diag"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_Body" entityName="HS_Body" connector="DSUB-9/CAN" connects="P_ECU_Body_CAN_Body P_DCU_Body_CAN_Body"/>
+  </harnessRepository>
+</ashw:EEArchitecture>

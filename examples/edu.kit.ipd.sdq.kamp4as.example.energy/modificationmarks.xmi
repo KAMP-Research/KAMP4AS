@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Staerkerer Sitzmotor (Komfort-Upgrade) wird verbaut -> Leistungsbudget von Rail_KL15_Comfort ueberschritten (270 W > 250 W): Sicherungs-/Verkabelungspruefung, Kabelbaum-Aenderung. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <actuatorModifications replaced="true" recalibrationRequired="true">
+      <affectedElement xsi:type="ashw:Actuator" href="hardware.xmi#Actuator_SeatMotor"/>
+    </actuatorModifications>
+    <harnessModifications needsRewiring="true">
+      <affectedElement xsi:type="ashw:HarnessSegment" href="hardware.xmi#HS_Seat"/>
+    </harnessModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

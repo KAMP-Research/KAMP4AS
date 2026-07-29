@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="REPO_SoaVehicle" entityName="SoaVehicle_Software">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_RadarDriverSW" entityName="RadarDriverSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_RadarDriverSW_IRadar" entityName="Provides_IRadar" providedInterface__OperationProvidedRole="IF_IRadar"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_FusionSW" entityName="FusionSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_FusionSW_IPerception" entityName="Provides_IPerception" providedInterface__OperationProvidedRole="IF_IPerception"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_FusionSW_IRadar" entityName="Requires_IRadar" requiredInterface__OperationRequiredRole="IF_IRadar"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_InfotainmentSW" entityName="InfotainmentSW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_InfotainmentSW_IPerception" entityName="Requires_IPerception" requiredInterface__OperationRequiredRole="IF_IPerception"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IRadar" entityName="IRadar">
+    <signatures__OperationInterface id="SIG_publishRadar" entityName="publishRadar"/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IPerception" entityName="IPerception">
+    <signatures__OperationInterface id="SIG_getObjects" entityName="getObjects"/>
+  </interfaces__Repository>
+</repository:Repository>

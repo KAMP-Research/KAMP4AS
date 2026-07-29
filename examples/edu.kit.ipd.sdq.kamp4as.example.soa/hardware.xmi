@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="SoaVehicle">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:DCU" id="DCU_ADAS" entityName="DCU_ADAS" domain="ADAS" asil="B" powerConsumptionWatts="50">
+      <ports id="P_DCU_ADAS_CANFD_ADAS" entityName="P_DCU_ADAS_CANFD_ADAS" node="DCU_ADAS" bus="CANFD_ADAS"/>
+      <ports id="P_DCU_ADAS_Eth_Backbone" entityName="P_DCU_ADAS_Eth_Backbone" node="DCU_ADAS" bus="Eth_Backbone"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_Infotainment" entityName="DCU_Infotainment" domain="Infotainment" powerConsumptionWatts="40">
+      <ports id="P_DCU_Infotainment_Eth_Backbone" entityName="P_DCU_Infotainment_Eth_Backbone" node="DCU_Infotainment" bus="Eth_Backbone"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Radar" entityName="ECU_Radar" cpuCapacity="100" memoryCapacity="256" asil="B" powerConsumptionWatts="12">
+      <ports id="P_ECU_Radar_CANFD_ADAS" entityName="P_ECU_Radar_CANFD_ADAS" node="ECU_Radar" bus="CANFD_ADAS"/>
+    </nodes>
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Lidar" entityName="Sensor_Lidar" sensorType="Lidar" dataRateBitsPerSecond="100000000" powerConsumptionWatts="8">
+      <ports id="P_Sensor_Lidar_Eth_Backbone" entityName="P_Sensor_Lidar_Eth_Backbone" node="Sensor_Lidar" bus="Eth_Backbone"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:AutomotiveEthernetBus" id="Eth_Backbone" entityName="Eth_Backbone" baudrate="1000000000" currentBusLoad="0.2" maxBusLoad="0.8" attachedNodes="DCU_ADAS Sensor_Lidar DCU_Infotainment" securityZone="internal"/>
+    <buses xsi:type="ashw:CanFdBus" id="CANFD_ADAS" entityName="CANFD_ADAS" baudrate="2000000" currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="ECU_Radar DCU_ADAS" securityZone="internal"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="Sig_RadarObj" entityName="Sig_RadarObj" payloadBytes="16" cycleTimeMs="20" asil="B" carriedBy="CANFD_ADAS" senderPort="P_ECU_Radar_CANFD_ADAS" receiverPorts="P_DCU_ADAS_CANFD_ADAS"/>
+    <signals id="Sig_LidarObj" entityName="Sig_LidarObj" payloadBytes="64" cycleTimeMs="10" carriedBy="Eth_Backbone" senderPort="P_Sensor_Lidar_Eth_Backbone" receiverPorts="P_DCU_ADAS_Eth_Backbone"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_Backbone" entityName="HS_Backbone" connector="RJ45/100BASE-T1" connects="P_DCU_ADAS_Eth_Backbone P_Sensor_Lidar_Eth_Backbone"/>
+  </harnessRepository>
+  <serviceRepository id="svcs" entityName="Services">
+    <services id="Svc_Perception" entityName="Svc_Perception" serviceId="4711" majorVersion="1" minorVersion="0">
+      <operations id="GetObjects" entityName="GetObjects" kind="METHOD"/>
+      <operations id="ObjectList" entityName="ObjectList" kind="EVENT"/>
+      <operations id="PerceptionStatus" entityName="PerceptionStatus" kind="FIELD"/>
+    </services>
+    <instances id="Inst_Perception" entityName="Inst_Perception" service="Svc_Perception" provider="DCU_ADAS" consumers="DCU_Infotainment" boundTo="Eth_Backbone" binding="SOME_IP"/>
+  </serviceRepository>
+</ashw:EEArchitecture>

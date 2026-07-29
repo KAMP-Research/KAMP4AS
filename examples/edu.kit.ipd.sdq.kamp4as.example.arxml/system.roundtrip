@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roundtrip:Roundtrip xmlns:roundtrip="http://sdq.ipd.kit.edu/kamp4as/roundtrip/1.0"
+    sourceFormat="ARXML" sourceFile="system.arxml">
+  <attributes elementId="ECU_Radar" key="package" value="Ecus"/>
+  <attributes elementId="ECU_Camera" key="package" value="Ecus"/>
+  <attributes elementId="ECU_ADAS" key="package" value="Ecus"/>
+  <attributes elementId="ECU_Brake" key="package" value="Ecus"/>
+  <attributes elementId="ECU_Steering" key="package" value="Ecus"/>
+  <attributes elementId="ECU_Body" key="package" value="Ecus"/>
+  <attributes elementId="ECU_Diag" key="package" value="Ecus"/>
+  <attributes elementId="CAN_ADAS" key="package" value="Clusters"/>
+  <attributes elementId="FlexRay_Safety" key="package" value="Clusters"/>
+  <attributes elementId="CAN_Chassis" key="package" value="Clusters"/>
+  <attributes elementId="LIN_Body" key="package" value="Clusters"/>
+  <attributes elementId="RadarObjects" key="package" value="Signals"/>
+  <attributes elementId="RadarObjects" key="bits" value="64"/>
+  <attributes elementId="CameraObjects" key="package" value="Signals"/>
+  <attributes elementId="CameraObjects" key="bits" value="128"/>
+  <attributes elementId="BrakeRequest" key="package" value="Signals"/>
+  <attributes elementId="BrakeRequest" key="bits" value="64"/>
+  <attributes elementId="SteeringRequest" key="package" value="Signals"/>
+  <attributes elementId="SteeringRequest" key="bits" value="64"/>
+  <attributes elementId="BrakeStatus" key="package" value="Signals"/>
+  <attributes elementId="BrakeStatus" key="bits" value="32"/>
+  <attributes elementId="SteeringAngle" key="package" value="Signals"/>
+  <attributes elementId="SteeringAngle" key="bits" value="32"/>
+  <attributes elementId="DiagTrigger" key="package" value="Signals"/>
+  <attributes elementId="DiagTrigger" key="bits" value="64"/>
+  <attributes elementId="DoorStatus" key="package" value="Signals"/>
+  <attributes elementId="DoorStatus" key="bits" value="16"/>
+  <attributes elementId="RadarDriver" key="package" value="SwComponents"/>
+  <attributes elementId="CameraDriver" key="package" value="SwComponents"/>
+  <attributes elementId="SensorFusion" key="package" value="SwComponents"/>
+  <attributes elementId="BrakeController" key="package" value="SwComponents"/>
+  <attributes elementId="SteeringController" key="package" value="SwComponents"/>
+  <attributes elementId="BodyController" key="package" value="SwComponents"/>
+  <attributes elementId="IRadarObjects" key="package" value="PortInterfaces"/>
+  <attributes elementId="ICameraObjects" key="package" value="PortInterfaces"/>
+  <attributes elementId="IObstacles" key="package" value="PortInterfaces"/>
+  <attributes elementId="IDoorStatus" key="package" value="PortInterfaces"/>
+  <rawBlocks anchor="AR-PACKAGES"><![CDATA[<AR-PACKAGE>
+    <SHORT-NAME>Pdus</SHORT-NAME>
+    <ELEMENTS>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_RadarObjects</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.02</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_RadarObjects</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/RadarObjects</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_CameraObjects</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.033</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_CameraObjects</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/CameraObjects</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_BrakeRequest</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.01</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_BrakeRequest</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/BrakeRequest</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_SteeringRequest</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.01</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_SteeringRequest</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/SteeringRequest</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_BrakeStatus</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.02</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_BrakeStatus</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/BrakeStatus</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_SteeringAngle</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.02</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_SteeringAngle</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/SteeringAngle</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_DiagTrigger</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.5</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_DiagTrigger</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/DiagTrigger</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+        <I-SIGNAL-I-PDU>
+            <SHORT-NAME>PDU_DoorStatus</SHORT-NAME>
+            <I-PDU-TIMING-SPECIFICATIONS>
+                <I-PDU-TIMING>
+                    <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                            <CYCLIC-TIMING>
+                                <TIME-PERIOD>
+                                    <VALUE>0.1</VALUE>
+                                </TIME-PERIOD>
+                            </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                    </TRANSMISSION-MODE-DECLARATION>
+                </I-PDU-TIMING>
+            </I-PDU-TIMING-SPECIFICATIONS>
+            <I-SIGNAL-TO-PDU-MAPPINGS>
+                <I-SIGNAL-TO-I-PDU-MAPPING>
+                    <SHORT-NAME>Map_DoorStatus</SHORT-NAME>
+                    <I-SIGNAL-REF DEST="I-SIGNAL">/Signals/DoorStatus</I-SIGNAL-REF>
+                </I-SIGNAL-TO-I-PDU-MAPPING>
+            </I-SIGNAL-TO-PDU-MAPPINGS>
+        </I-SIGNAL-I-PDU>
+    </ELEMENTS>
+</AR-PACKAGE>]]></rawBlocks>
+</roundtrip:Roundtrip>

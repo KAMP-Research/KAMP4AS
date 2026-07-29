@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.popupMenus">
+      <objectContribution
+            objectClass="org.eclipse.core.resources.IContainer"
+            id="edu.kit.ipd.sdq.kamp4as.contribution">
+         <menu
+               label="KAMP4AS Analysis"
+               path="additions"
+               id="kamp4as">
+            <separator name="group1"/>
+         </menu>
+         <action
+               label="Create Empty KAMP4AS Architecture"
+               class="edu.kit.ipd.sdq.kamp4as.ui.ASCreateEmptyBaseModelAction"
+               menubarPath="kamp4as/group1"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.ui.ASCreateEmptyBaseModelAction"/>
+         <action
+               label="Derive KAMP4AS Work Plan"
+               class="edu.kit.ipd.sdq.kamp4as.ui.ASDeriveWorkplanAction"
+               menubarPath="kamp4as/group1"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.ui.ASDeriveWorkplanAction"/>
+      </objectContribution>
+   </extension>
+</plugin>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asdep:ASDeployment xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:asdep="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" entityName="SoaVehicleDeployment">
+  <allocations entityName="A_RadarDriverSW_ECU_Radar">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Radar"/>
+    <assemblyContext href="software.system#AC_RadarDriverSW"/>
+  </allocations>
+  <allocations entityName="A_FusionSW_DCU_ADAS">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    <assemblyContext href="software.system#AC_FusionSW"/>
+  </allocations>
+  <allocations entityName="A_InfotainmentSW_DCU_Infotainment">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_Infotainment"/>
+    <assemblyContext href="software.system#AC_InfotainmentSW"/>
+  </allocations>
+  <signalMappings entityName="M_Sig_RadarObj">
+    <signal href="hardware.xmi#Sig_RadarObj"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_publishRadar"/>
+  </signalMappings>
+  <serviceMappings entityName="SM_Svc_Perception">
+    <service href="hardware.xmi#Svc_Perception"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_getObjects"/>
+  </serviceMappings>
+</asdep:ASDeployment>

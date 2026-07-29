@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Neue ADAS-DCU-Rechenplattform und geaenderter Notbremsbefehl -> E2E-Latenzkette (Radar->Fusion->Gateway->Bremse) neu bewerten; Deadline gefaehrdet. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <dcuModifications needsReflash="true">
+      <affectedElement xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+    </dcuModifications>
+    <signalModifications timingChange="true" deadlineViolated="true" needsMatrixRegeneration="true">
+      <affectedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_EmergencyBrake"/>
+    </signalModifications>
+    <gatewayModifications needsRoutingUpdate="true">
+      <affectedElement xsi:type="ashw:Gateway" href="hardware.xmi#Gateway_Central"/>
+    </gatewayModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

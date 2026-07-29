@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <!--
+     Deployte Registrierung des Viewpoints (Sirius-Standardweg):
+     Sirius instanziiert die unten angegebene 'class' (den Activator, der Plugin erweitert und
+     lazy aktiviert wird). Dessen start() registriert description/kamp4as.odesign ueber
+     ViewpointRegistry.registerFromPlugin(...). Dadurch ist "KAMP4AS Hardware" ueberall verfuegbar,
+     wo dieses Bundle aktiv ist (auch im inneren/gestarteten Eclipse), unabhaengig davon, ob das
+     Viewpoint-Projekt im jeweiligen Runtime-Workspace importiert ist.
+   -->
+   <extension point="org.eclipse.sirius.componentization">
+      <component
+            class="edu.kit.ipd.sdq.kamp4as.design.KAMP4ASDesignActivator"
+            id="edu.kit.ipd.sdq.kamp4as.design.modeler"
+            name="KAMP4AS Hardware Modeler"/>
+   </extension>
+   <!--
+     Eigener Layout-Algorithmus fuer das Deployment-Diagramm: ordnet die Knoten in drei Spalten
+     (Signale/Dienste -> SWC-Komponenten -> Hosts). Prioritaet 'high' ueberschreibt das
+     Standard-Sirius-Layout beim "Arrange All". DeploymentLayoutProvider.provides(..) beschraenkt
+     die Wirkung ueber den Namen der Diagrammbeschreibung auf das DeploymentDiagram; das
+     Hardware-Diagramm bleibt beim Standard-Layout.
+   -->
+   <extension point="org.eclipse.sirius.diagram.ui.layoutProvider">
+      <layoutProvider
+            providerClass="edu.kit.ipd.sdq.kamp4as.design.layout.DeploymentLayoutProvider"
+            priority="high">
+      </layoutProvider>
+   </extension>
+</plugin>

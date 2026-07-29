@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asdep:ASDeployment xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:asdep="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" entityName="SafetyVehicleDeployment">
+  <allocations entityName="A_PedalSW_DCU_Chassis">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_Chassis"/>
+    <assemblyContext href="software.system#AC_PedalSW"/>
+  </allocations>
+  <allocations entityName="A_BrakeControlSW_DCU_Chassis">
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_Chassis"/>
+    <assemblyContext href="software.system#AC_BrakeControlSW"/>
+  </allocations>
+  <allocations entityName="A_BrakeAppFL_ECU_BrakeFL">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_BrakeFL"/>
+    <assemblyContext href="software.system#AC_BrakeAppFL"/>
+  </allocations>
+  <allocations entityName="A_BrakeAppFR_ECU_BrakeFR">
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_BrakeFR"/>
+    <assemblyContext href="software.system#AC_BrakeAppFR"/>
+  </allocations>
+  <signalMappings entityName="M_Sig_PedalPos">
+    <signal href="hardware.xmi#Sig_PedalPos"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_readPedal"/>
+  </signalMappings>
+  <signalMappings entityName="M_Sig_BrakeCmdFL">
+    <signal href="hardware.xmi#Sig_BrakeCmdFL"/>
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_commandBrake"/>
+  </signalMappings>
+</asdep:ASDeployment>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asfoa:ASFieldOfActivityAnnotationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asfoa="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0" entityName="SecurityVehicleFoA">
+  <annotations entityName="Ann_ECU_Body">
+    <annotatedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Body"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="BodyFlash" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+    <artifacts xsi:type="asfoa:KeyMaterial" entityName="SecOcKeys" responsibleRole="SECURITY_ENGINEER" toolChain="HSM/KeyMgmt"/>
+  </annotations>
+  <annotations entityName="Ann_Sig_UnlockCmd">
+    <annotatedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_UnlockCmd"/>
+    <artifacts xsi:type="asfoa:SecurityCase" entityName="UnlockTARA" responsibleRole="SECURITY_ENGINEER" toolChain="medini analyze"/>
+    <artifacts xsi:type="asfoa:DiagnosticSpec" entityName="UnlockDiag" responsibleRole="DIAGNOSTIC_ENGINEER" toolChain="ODX"/>
+  </annotations>
+  <annotations entityName="Ann_CAN_Diag">
+    <annotatedElement xsi:type="ashw:CanBus" href="hardware.xmi#CAN_Diag"/>
+    <artifacts xsi:type="asfoa:BusMatrix" entityName="DiagMatrix" responsibleRole="BUS_ENGINEER" toolChain="CANdb++"/>
+  </annotations>
+</asfoa:ASFieldOfActivityAnnotationRepository>

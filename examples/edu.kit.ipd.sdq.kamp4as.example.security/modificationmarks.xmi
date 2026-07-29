@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Lieferantenwechsel der Body-ECU (Kostenvariante): die neue ECU implementiert kein SecOC mehr (Sig_UnlockCmd.authentic=false) und aendert das Botschaftsformat -> Security-Reassessment. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <ecuModifications replaced="true" needsReflash="true">
+      <affectedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Body"/>
+    </ecuModifications>
+    <signalModifications semanticChange="true" needsMatrixRegeneration="true" needsSecurityReassessment="true">
+      <affectedElement xsi:type="ashw:Signal" href="hardware.xmi#Sig_UnlockCmd"/>
+    </signalModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

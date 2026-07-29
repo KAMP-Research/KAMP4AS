@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.popupMenus">
+      <objectContribution
+            objectClass="org.eclipse.core.resources.IFile"
+            nameFilter="*.sysml"
+            id="edu.kit.ipd.sdq.kamp4as.sysmlimport.contribution">
+         <action
+               label="Import SysML v2 into KAMP4AS"
+               class="edu.kit.ipd.sdq.kamp4as.sysmlimport.SysmlImportAction"
+               menubarPath="additions"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.sysmlimport.SysmlImportAction"/>
+         <action
+               label="Export KAMP4AS to SysML v2"
+               class="edu.kit.ipd.sdq.kamp4as.sysmlimport.SysmlExportAction"
+               menubarPath="additions"
+               enablesFor="1"
+               id="edu.kit.ipd.sdq.kamp4as.sysmlimport.SysmlExportAction"/>
+      </objectContribution>
+   </extension>
+</plugin>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0"
+    id="arch" entityName="ShowcaseVehicle">
+  <!-- Zeigt alle Knoten- und Bustypen sowie die unterstuetzten Eigenschaften:
+       Safety (asil), Cybersecurity (cal/authentic/confidential/securityZone),
+       E2E-Timing (maxLatencyMs/forwardingLatencyMs), Energiebordnetz (PowerRail),
+       serviceorientierte Kommunikation (ServiceInterface/ServiceInstance). -->
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:DCU" id="DCU_ADAS" entityName="DCU_ADAS" domain="ADAS"
+        asil="D" powerConsumptionWatts="55.0">
+      <ports id="P_ADAS_ADAS" entityName="P_ADAS_ADAS" node="DCU_ADAS" bus="Bus_ADAS"/>
+      <ports id="P_ADAS_ETH" entityName="P_ADAS_ETH" node="DCU_ADAS" bus="Bus_ETH"/>
+      <ports id="P_ADAS_Chassis" entityName="P_ADAS_Chassis" node="DCU_ADAS" bus="Bus_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_Motion" entityName="DCU_Motion" domain="Motion"
+        asil="D" powerConsumptionWatts="50.0">
+      <ports id="P_Motion" entityName="P_Motion" node="DCU_Motion" bus="Bus_ETH"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Radar" entityName="ECU_Radar" cpuCapacity="100.0"
+        memoryCapacity="256.0" asil="B" powerConsumptionWatts="12.0">
+      <ports id="P_Radar" entityName="P_Radar" node="ECU_Radar" bus="Bus_CAN"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Body" entityName="ECU_Body" cpuCapacity="60.0"
+        memoryCapacity="128.0" asil="QM" powerConsumptionWatts="8.0">
+      <ports id="P_Body" entityName="P_Body" node="ECU_Body" bus="Bus_Body"/>
+    </nodes>
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Camera" entityName="Sensor_Camera"
+        sensorType="Camera8MP" dataRateBitsPerSecond="8.0E8" asil="B" powerConsumptionWatts="6.0">
+      <ports id="P_Camera" entityName="P_Camera" node="Sensor_Camera" bus="Bus_ETH"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_Brake" entityName="Actuator_Brake"
+        actuatorType="EPB" asil="D" powerConsumptionWatts="120.0">
+      <ports id="P_Brake" entityName="P_Brake" node="Actuator_Brake" bus="Bus_Chassis"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:CanBus" id="Bus_CAN" entityName="Bus_CAN" baudrate="500000.0"
+        currentBusLoad="0.4" maxBusLoad="0.8" attachedNodes="ECU_Radar" securityZone="internal"/>
+    <buses xsi:type="ashw:CanFdBus" id="Bus_ADAS" entityName="Bus_ADAS" baudrate="2000000.0"
+        currentBusLoad="0.5" maxBusLoad="0.8" attachedNodes="DCU_ADAS" securityZone="internal"/>
+    <buses xsi:type="ashw:AutomotiveEthernetBus" id="Bus_ETH" entityName="Bus_ETH" baudrate="1.0E9"
+        currentBusLoad="0.6" maxBusLoad="0.8" attachedNodes="DCU_ADAS Sensor_Camera DCU_Motion"
+        securityZone="internal"/>
+    <buses xsi:type="ashw:FlexRayBus" id="Bus_Chassis" entityName="Bus_Chassis" baudrate="10000000.0"
+        currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="DCU_ADAS Actuator_Brake"
+        securityZone="internal"/>
+    <buses xsi:type="ashw:LinBus" id="Bus_Body" entityName="Bus_Body" baudrate="19200.0"
+        currentBusLoad="0.2" maxBusLoad="0.8" attachedNodes="ECU_Body" securityZone="untrusted"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+    <gateways id="Gateway_Central" entityName="Gateway_Central" forwardingLatencyMs="1.5"
+        connectedBuses="Bus_CAN Bus_ADAS Bus_ETH Bus_Chassis Bus_Body">
+      <routedPaths id="Path_Radar" entityName="Path_Radar" hops="Bus_CAN Bus_ADAS" gateways="Gateway_Central"/>
+    </gateways>
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <!-- CAL2, SecOC-authentisiert, mit E2E-Frist ueber Gateway-Pfad. -->
+    <signals id="Sig_RadarObjects" entityName="Sig_RadarObjects" payloadBytes="8" cycleTimeMs="20.0"
+        asil="B" cal="CAL2" authentic="true" confidential="false" maxLatencyMs="10.0"
+        carriedBy="Bus_CAN" senderPort="P_Radar" receiverPorts="P_ADAS_ADAS" path="Path_Radar"/>
+    <!-- ASIL-D-Bremsbefehl, CAL3, authentisch + vertraulich, harte 5-ms-Frist. -->
+    <signals id="Sig_BrakeCmd" entityName="Sig_BrakeCmd" payloadBytes="16" cycleTimeMs="5.0"
+        asil="D" cal="CAL3" authentic="true" confidential="true" maxLatencyMs="5.0"
+        carriedBy="Bus_Chassis" senderPort="P_ADAS_Chassis" receiverPorts="P_Brake"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_Radar" entityName="HS_Radar" connector="DSUB-9/CAN" connects="P_Radar"/>
+    <segments id="HS_Brake" entityName="HS_Brake" connector="FlexRay-2p" connects="P_Brake"/>
+  </harnessRepository>
+  <powerRepository id="pwr" entityName="Power">
+    <rails id="Rail_KL30" entityName="Rail_KL30" voltage="12.0" maxPowerWatts="400.0"
+        fuseRatingAmps="30.0"
+        suppliedNodes="DCU_ADAS DCU_Motion ECU_Radar ECU_Body Sensor_Camera Actuator_Brake"/>
+  </powerRepository>
+  <serviceRepository id="svcs" entityName="Services">
+    <services id="Svc_Perception" entityName="Svc_Perception" serviceId="4711" majorVersion="1" minorVersion="0">
+      <operations id="Op_GetObjects" entityName="GetObjects" kind="METHOD"/>
+      <operations id="Op_ObjectList" entityName="ObjectList" kind="EVENT"/>
+      <operations id="Op_Status" entityName="Status" kind="FIELD"/>
+    </services>
+    <instances id="Inst_Perception" entityName="Inst_Perception" service="Svc_Perception"
+        provider="DCU_ADAS" consumers="DCU_Motion" boundTo="Bus_ETH" binding="SOME_IP"/>
+  </serviceRepository>
+</ashw:EEArchitecture>

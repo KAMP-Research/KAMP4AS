@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asfoa:ASFieldOfActivityAnnotationRepository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:asfoa="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0"
+    entityName="ArxmlExampleFoA">
+  <annotations entityName="Ann_ECU_Radar">
+    <annotatedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Radar"/>
+    <artifacts xsi:type="asfoa:FlashImage" entityName="RadarFlash" responsibleRole="ECU_ENGINEER" toolChain="Flashtool"/>
+  </annotations>
+  <annotations entityName="Ann_CAN_ADAS">
+    <annotatedElement xsi:type="ashw:CanFdBus" href="hardware.xmi#CAN_ADAS"/>
+    <artifacts xsi:type="asfoa:BusMatrix" entityName="AdasMatrix" responsibleRole="BUS_ENGINEER" toolChain="CANdb++"/>
+  </annotations>
+  <annotations entityName="Ann_RadarObjects">
+    <annotatedElement xsi:type="ashw:Signal" href="hardware.xmi#RadarObjects"/>
+    <artifacts xsi:type="asfoa:DiagnosticSpec" entityName="RadarDiag" responsibleRole="DIAGNOSTIC_ENGINEER"/>
+    <artifacts xsi:type="asfoa:ResidualBusSimulation" entityName="RadarRBS" responsibleRole="TEST_ENGINEER"/>
+  </annotations>
+</asfoa:ASFieldOfActivityAnnotationRepository>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asmm:ASModificationRepository xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:asmm="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0">
+  <!-- Seed: Radar-ECU wird ersetzt (Facelift) und liefert ein geaendertes Objektformat
+       (semanticChange). Referenziert die vom ARXML-Import erzeugten Hardware-IDs. -->
+  <seedModifications xsi:type="asmm:ASSeedModifications">
+    <ecuModifications replaced="true" needsReflash="true">
+      <affectedElement xsi:type="ashw:ECU" href="hardware.xmi#ECU_Radar"/>
+    </ecuModifications>
+    <signalModifications semanticChange="true" needsMatrixRegeneration="true">
+      <affectedElement xsi:type="ashw:Signal" href="hardware.xmi#RadarObjects"/>
+    </signalModifications>
+  </seedModifications>
+</asmm:ASModificationRepository>

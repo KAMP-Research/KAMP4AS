@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="system">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Radar" entityName="Sensor_Radar">
+      <ports id="P_Sensor_Radar_CAN_ADAS" entityName="P_Sensor_Radar_CAN_ADAS" node="Sensor_Radar" bus="CAN_ADAS"/>
+    </nodes>
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Camera" entityName="Sensor_Camera">
+      <ports id="P_Sensor_Camera_CAN_ADAS" entityName="P_Sensor_Camera_CAN_ADAS" node="Sensor_Camera" bus="CAN_ADAS"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_ADAS" entityName="DCU_ADAS">
+      <ports id="P_DCU_ADAS_CAN_ADAS" entityName="P_DCU_ADAS_CAN_ADAS" node="DCU_ADAS" bus="CAN_ADAS"/>
+      <ports id="P_DCU_ADAS_FlexRay_Safety" entityName="P_DCU_ADAS_FlexRay_Safety" node="DCU_ADAS" bus="FlexRay_Safety"/>
+      <ports id="P_DCU_ADAS_CAN_Chassis" entityName="P_DCU_ADAS_CAN_Chassis" node="DCU_ADAS" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Brake" entityName="ECU_Brake">
+      <ports id="P_ECU_Brake_FlexRay_Safety" entityName="P_ECU_Brake_FlexRay_Safety" node="ECU_Brake" bus="FlexRay_Safety"/>
+      <ports id="P_ECU_Brake_CAN_Chassis" entityName="P_ECU_Brake_CAN_Chassis" node="ECU_Brake" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Steering" entityName="ECU_Steering">
+      <ports id="P_ECU_Steering_FlexRay_Safety" entityName="P_ECU_Steering_FlexRay_Safety" node="ECU_Steering" bus="FlexRay_Safety"/>
+      <ports id="P_ECU_Steering_CAN_Chassis" entityName="P_ECU_Steering_CAN_Chassis" node="ECU_Steering" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_Brake" entityName="Actuator_Brake">
+      <ports id="P_Actuator_Brake_CAN_Chassis" entityName="P_Actuator_Brake_CAN_Chassis" node="Actuator_Brake" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_Steering" entityName="Actuator_Steering">
+      <ports id="P_Actuator_Steering_CAN_Chassis" entityName="P_Actuator_Steering_CAN_Chassis" node="Actuator_Steering" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Body" entityName="ECU_Body">
+      <ports id="P_ECU_Body_LIN_Body" entityName="P_ECU_Body_LIN_Body" node="ECU_Body" bus="LIN_Body"/>
+      <ports id="P_ECU_Body_CAN_Chassis" entityName="P_ECU_Body_CAN_Chassis" node="ECU_Body" bus="CAN_Chassis"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_Door" entityName="Actuator_Door">
+      <ports id="P_Actuator_Door_LIN_Body" entityName="P_Actuator_Door_LIN_Body" node="Actuator_Door" bus="LIN_Body"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:CanFdBus" id="CAN_ADAS" entityName="CAN_ADAS" baudrate="2000000.0" attachedNodes="Sensor_Radar Sensor_Camera DCU_ADAS"/>
+    <buses xsi:type="ashw:FlexRayBus" id="FlexRay_Safety" entityName="FlexRay_Safety" baudrate="1.0E7" attachedNodes="DCU_ADAS ECU_Brake ECU_Steering"/>
+    <buses xsi:type="ashw:CanBus" id="CAN_Chassis" entityName="CAN_Chassis" baudrate="500000.0" attachedNodes="DCU_ADAS ECU_Brake ECU_Steering Actuator_Brake Actuator_Steering ECU_Body"/>
+    <buses xsi:type="ashw:LinBus" id="LIN_Body" entityName="LIN_Body" baudrate="19200.0" attachedNodes="ECU_Body Actuator_Door"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways"/>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="RadarPerception" entityName="RadarPerception" payloadBytes="8" cycleTimeMs="20.0" carriedBy="CAN_ADAS" senderPort="P_Sensor_Radar_CAN_ADAS" receiverPorts="P_DCU_ADAS_CAN_ADAS"/>
+    <signals id="CameraPerception" entityName="CameraPerception" payloadBytes="16" cycleTimeMs="33.0" carriedBy="CAN_ADAS" senderPort="P_Sensor_Camera_CAN_ADAS" receiverPorts="P_DCU_ADAS_CAN_ADAS"/>
+    <signals id="BrakeCommand" entityName="BrakeCommand" payloadBytes="8" cycleTimeMs="10.0" carriedBy="FlexRay_Safety" senderPort="P_DCU_ADAS_FlexRay_Safety" receiverPorts="P_ECU_Brake_FlexRay_Safety"/>
+    <signals id="SteerCommand" entityName="SteerCommand" payloadBytes="8" cycleTimeMs="10.0" carriedBy="FlexRay_Safety" senderPort="P_DCU_ADAS_FlexRay_Safety" receiverPorts="P_ECU_Steering_FlexRay_Safety"/>
+    <signals id="BrakeActuate" entityName="BrakeActuate" payloadBytes="4" cycleTimeMs="10.0" carriedBy="CAN_Chassis" senderPort="P_ECU_Brake_CAN_Chassis" receiverPorts="P_Actuator_Brake_CAN_Chassis"/>
+    <signals id="SteerActuate" entityName="SteerActuate" payloadBytes="4" cycleTimeMs="10.0" carriedBy="CAN_Chassis" senderPort="P_ECU_Steering_CAN_Chassis" receiverPorts="P_Actuator_Steering_CAN_Chassis"/>
+    <signals id="VehicleState" entityName="VehicleState" payloadBytes="4" cycleTimeMs="20.0" carriedBy="CAN_Chassis" senderPort="P_ECU_Brake_CAN_Chassis" receiverPorts="P_DCU_ADAS_CAN_Chassis"/>
+    <signals id="DoorLock" entityName="DoorLock" payloadBytes="2" cycleTimeMs="100.0" carriedBy="LIN_Body" senderPort="P_ECU_Body_LIN_Body" receiverPorts="P_Actuator_Door_LIN_Body"/>
+    <signals id="BodyStatus" entityName="BodyStatus" payloadBytes="4" cycleTimeMs="50.0" carriedBy="CAN_Chassis" senderPort="P_ECU_Body_CAN_Chassis" receiverPorts="P_DCU_ADAS_CAN_Chassis"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness"/>
+</ashw:EEArchitecture>

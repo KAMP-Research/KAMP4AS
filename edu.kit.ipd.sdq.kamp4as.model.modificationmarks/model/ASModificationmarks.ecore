@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="modificationmarks" nsURI="http://sdq.ipd.kit.edu/KAMP4ASModificationmarks/1.0" nsPrefix="asmm">
+
+  <!-- Erweitert das generische KAMP-Basis-Metamodell (nsURI .../Modificationmarks/1.0).
+       Die Basis-Bundles muessen auf der Zielplattform liegen (Require-Bundle
+       edu.kit.ipd.sdq.kamp.model.modificationmarks). Elementmarken binden AbstractModification<S,T>
+       an die Hardware-/Deployment-Typen (S) und EObject (T) - analog KAMP4IS (ISModifyDataType). -->
+
+  <!-- Repository + Seed + Schritt -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModificationRepository">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModificationRepository">
+      <eTypeArguments eClassifier="#//ASSeedModifications"/>
+      <eTypeArguments eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//ChangePropagationStep"/>
+    </eGenericSuperTypes>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASSeedModifications"
+      eSuperTypes="http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractSeedModifications">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ecuModifications" upperBound="-1" containment="true" eType="#//ASModifyEcu"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dcuModifications" upperBound="-1" containment="true" eType="#//ASModifyDcu"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="busModifications" upperBound="-1" containment="true" eType="#//ASModifyBus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gatewayModifications" upperBound="-1" containment="true" eType="#//ASModifyGateway"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signalModifications" upperBound="-1" containment="true" eType="#//ASModifySignal"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="harnessModifications" upperBound="-1" containment="true" eType="#//ASModifyHarness"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="allocationModifications" upperBound="-1" containment="true" eType="#//ASModifyAllocation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sensorModifications" upperBound="-1" containment="true" eType="#//ASModifySensor"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actuatorModifications" upperBound="-1" containment="true" eType="#//ASModifyActuator"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="powerRailModifications" upperBound="-1" containment="true" eType="#//ASModifyPowerRail"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="serviceModifications" upperBound="-1" containment="true" eType="#//ASModifyService"/>
+  </eClassifiers>
+
+  <!-- Domaenenuebergreifender Schritt (analog ChangePropagationDueToHardwareChange in KAMP4APS) -->
+  <eClassifiers xsi:type="ecore:EClass" name="ChangePropagationDueToHardwareChange"
+      eSuperTypes="http://sdq.ipd.kit.edu/Modificationmarks/1.0#//ChangePropagationStep">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ecuModifications" upperBound="-1" containment="true" eType="#//ASModifyEcu"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dcuModifications" upperBound="-1" containment="true" eType="#//ASModifyDcu"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="busModifications" upperBound="-1" containment="true" eType="#//ASModifyBus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gatewayModifications" upperBound="-1" containment="true" eType="#//ASModifyGateway"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signalModifications" upperBound="-1" containment="true" eType="#//ASModifySignal"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="harnessModifications" upperBound="-1" containment="true" eType="#//ASModifyHarness"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="allocationModifications" upperBound="-1" containment="true" eType="#//ASModifyAllocation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sensorModifications" upperBound="-1" containment="true" eType="#//ASModifySensor"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actuatorModifications" upperBound="-1" containment="true" eType="#//ASModifyActuator"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="powerRailModifications" upperBound="-1" containment="true" eType="#//ASModifyPowerRail"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="serviceModifications" upperBound="-1" containment="true" eType="#//ASModifyService"/>
+  </eClassifiers>
+
+  <!-- ===== Elementmarken: AbstractModification<affectedType, EObject> ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyEcu">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//ECU"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="replaced" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsReflash" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsSafetyReassessment" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyDcu">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//DCU"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsReflash" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsSafetyReassessment" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyBus">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Bus"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="protocolChange" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsMatrixRegeneration" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsTimingReview" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyGateway">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Gateway"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsRoutingUpdate" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <!-- Refinement 1: semanticChange trennt Transport- von Semantik-Aenderung -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifySignal">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Signal"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="semanticChange" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsMatrixRegeneration" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="timingChange" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <!-- Cybersecurity: Aenderung an einem CAL-Signal / SecOC-Pfad -> Bedrohungsanalyse (TARA),
+         Schluesselmaterial und Security-Case neu bewerten. -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsSecurityReassessment" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <!-- E2E-Timing: berechnete Ende-zu-Ende-Latenz ueberschreitet die geforderte Frist. -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="deadlineViolated" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyHarness">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//HarnessSegment"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsRewiring" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <!-- Refinement 4: Deployment-Constraint-Verletzung als eigene Aktion -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyAllocation">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.deployment/model/asdeployment.ecore#//AllocationEntry"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="violationType" eType="#//ConstraintViolationType"/>
+  </eClassifiers>
+
+  <!-- Sensorik/Aktorik: Austausch erzwingt i. d. R. Rekalibrierung (Intrinsik/Extrinsik) -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifySensor">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Sensor"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="replaced" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="recalibrationRequired" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyActuator">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Actuator"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="replaced" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="recalibrationRequired" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <!-- Energiebordnetz: geaenderter Verbrauch/Kreis -> Absicherung + Leitungsquerschnitt pruefen -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyPowerRail">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//PowerRail"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsFuseReview" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsWiringReview" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <!-- Serviceorientierte Kommunikation (AUTOSAR Adaptive): geaenderter Dienst -> Anbieter/
+       Konsumenten neu ausrollen, SOME/IP-Service-Beschreibung neu generieren. -->
+  <eClassifiers xsi:type="ecore:EClass" name="ASModifyService">
+    <eGenericSuperTypes eClassifier="ecore:EClass http://sdq.ipd.kit.edu/Modificationmarks/1.0#//AbstractModification">
+      <eTypeArguments eClassifier="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//ServiceInterface"/>
+      <eTypeArguments eClassifier="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"/>
+    </eGenericSuperTypes>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="interfaceChange" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsRedeployment" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="needsServiceMatrixRegeneration" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EEnum" name="ConstraintViolationType">
+    <eLiterals name="NONE"/>
+    <eLiterals name="UNALLOCATED" value="1"/>
+    <eLiterals name="MULTIPLE_HOSTS" value="2"/>
+    <eLiterals name="NO_BUS_PATH" value="3"/>
+    <eLiterals name="BUS_OVERLOAD" value="4"/>
+    <eLiterals name="INSUFFICIENT_RESOURCES" value="5"/>
+    <eLiterals name="ASIL_MISMATCH" value="6"/>
+    <eLiterals name="POWER_OVERLOAD" value="7"/>
+    <eLiterals name="SECURITY_DOWNGRADE" value="8"/>
+    <eLiterals name="TIMING_VIOLATION" value="9"/>
+  </eClassifiers>
+
+</ecore:EPackage>

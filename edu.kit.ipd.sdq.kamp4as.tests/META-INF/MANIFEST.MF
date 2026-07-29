@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS Tests
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.tests;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.tests
+Fragment-Host: edu.kit.ipd.sdq.kamp4as
+Require-Bundle: org.junit
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy

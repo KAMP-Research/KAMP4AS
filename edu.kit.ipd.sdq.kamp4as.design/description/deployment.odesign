@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:description="http://www.eclipse.org/sirius/description/1.1.0"
+    xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0"
+    xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0"
+    xmlns:tool="http://www.eclipse.org/sirius/diagram/description/tool/1.1.0"
+    xmlns:tool_1="http://www.eclipse.org/sirius/description/tool/1.1.0"
+    name="kamp4as_deployment" version="12.0.0.2017041100">
+  <userColorsPalettes name="KAMP4AS_DEP">
+    <entries xsi:type="description:UserFixedColor" name="hostBlue" red="187" green="212" blue="245"/>
+    <entries xsi:type="description:UserFixedColor" name="swPurple" red="209" green="196" blue="233"/>
+    <entries xsi:type="description:UserFixedColor" name="signalYellow" red="255" green="249" blue="196"/>
+    <entries xsi:type="description:UserFixedColor" name="serviceViolet" red="179" green="157" blue="219"/>
+    <entries xsi:type="description:UserFixedColor" name="black" red="0" green="0" blue="0"/>
+    <entries xsi:type="description:UserFixedColor" name="gray" red="120" green="120" blue="120"/>
+    <entries xsi:type="description:UserFixedColor" name="allocGreen" red="56" green="142" blue="60"/>
+    <entries xsi:type="description:UserFixedColor" name="mapBlue" red="91" green="141" blue="239"/>
+  </userColorsPalettes>
+  <ownedViewpoints name="KAMP4AS Deployment" label="KAMP4AS Deployment" modelFileExtension="xmi">
+    <ownedJavaExtensions qualifiedClassName="edu.kit.ipd.sdq.kamp4as.design.DeploymentServices"/>
+    <ownedRepresentations xsi:type="description_1:DiagramDescription" name="DeploymentDiagram"
+        label="Deployment" titleExpression="aql:'Deployment: ' + self.entityName"
+        domainClass="deployment::ASDeployment">
+      <metamodel href="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0#/"/>
+      <metamodel href="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0#/"/>
+      <metamodel href="http://palladiosimulator.org/PalladioComponentModel/Composition/5.2#/"/>
+      <defaultLayer name="Default">
+        <nodeMappings name="Host" semanticCandidatesExpression="aql:self.availableHosts()"
+            domainClass="hardware::HwNode">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' : ' + self.eClass().name"
+              labelColor="//@userColorsPalettes.0/@entries.4" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/host.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Component" semanticCandidatesExpression="aql:self.availableComponents()"
+            domainClass="composition::AssemblyContext">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' (Component)'"
+              labelColor="//@userColorsPalettes.0/@entries.4" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/component.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Signal" semanticCandidatesExpression="aql:self.availableSignals()"
+            domainClass="hardware::Signal">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName"
+              labelColor="//@userColorsPalettes.0/@entries.4" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/signal.svg"/>
+        </nodeMappings>
+        <nodeMappings name="Service" semanticCandidatesExpression="aql:self.availableServices()"
+            domainClass="hardware::ServiceInterface">
+          <style xsi:type="style:WorkspaceImageDescription" labelExpression="aql:self.entityName + ' (Service)'"
+              labelColor="//@userColorsPalettes.0/@entries.4" showIcon="false"
+              sizeComputationExpression="-1" workspacePath="/edu.kit.ipd.sdq.kamp4as.design/icons/service.svg"/>
+        </nodeMappings>
+        <edgeMappings name="Allocation" useDomainElement="true" domainClass="deployment::AllocationEntry"
+            semanticCandidatesExpression="aql:self.allocations"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.0"
+            sourceFinderExpression="aql:self.assemblyContext" targetFinderExpression="aql:self.host">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.6"
+              lineStyle="solid" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'deployed on'"
+                labelColor="//@userColorsPalettes.0/@entries.6" showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="SignalMapping" useDomainElement="true" domainClass="deployment::SignalMapping"
+            semanticCandidatesExpression="aql:self.signalMappings"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.2"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            sourceFinderExpression="aql:self.signal"
+            targetFinderExpression="aql:self.softwareCommunication.componentsForSignature()">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.7"
+              lineStyle="dash" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'mapped to'"
+                labelColor="//@userColorsPalettes.0/@entries.7" showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <edgeMappings name="ServiceMapping" useDomainElement="true" domainClass="deployment::ServiceMapping"
+            semanticCandidatesExpression="aql:self.serviceMappings"
+            sourceMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.3"
+            targetMapping="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@nodeMappings.1"
+            sourceFinderExpression="aql:self.service"
+            targetFinderExpression="aql:self.softwareCommunication.componentsForSignature()">
+          <style xsi:type="style:EdgeStyleDescription" strokeColor="//@userColorsPalettes.0/@entries.3"
+              lineStyle="dot" sourceArrow="NoDecoration" targetArrow="InputArrow">
+            <centerLabelStyleDescription labelExpression="aql:'mapped to'"
+                labelColor="//@userColorsPalettes.0/@entries.3" showIcon="false"/>
+          </style>
+        </edgeMappings>
+        <toolSections name="Deployment">
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="Allocate" label="Allocate Component to Host"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/allocate.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.0">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source.createAllocation(target)"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="MapSignal" label="Map Signal to Component"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/mapsignal.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.1">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source.createSignalMapping(target)"/>
+            </initialOperation>
+          </ownedTools>
+          <ownedTools xsi:type="tool:EdgeCreationDescription" name="MapService" label="Map Service to Component"
+              iconPath="/edu.kit.ipd.sdq.kamp4as.design/icons/mapservice.png"
+              edgeMappings="//@ownedViewpoints.0/@ownedRepresentations.0/@defaultLayer/@edgeMappings.2">
+            <sourceVariable name="source"/>
+            <targetVariable name="target"/>
+            <sourceViewVariable name="sourceView"/>
+            <targetViewVariable name="targetView"/>
+            <initialOperation>
+              <firstModelOperations xsi:type="tool_1:ChangeContext" browseExpression="aql:source.createServiceMapping(target)"/>
+            </initialOperation>
+          </ownedTools>
+        </toolSections>
+      </defaultLayer>
+    </ownedRepresentations>
+  </ownedViewpoints>
+</description:Group>

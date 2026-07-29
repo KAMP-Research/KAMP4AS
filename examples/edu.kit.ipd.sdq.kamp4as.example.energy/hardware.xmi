@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="EnergyVehicle">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:DCU" id="DCU_Body" entityName="DCU_Body" domain="Body" powerConsumptionWatts="40">
+      <ports id="P_DCU_Body_CAN_Body" entityName="P_DCU_Body_CAN_Body" node="DCU_Body" bus="CAN_Body"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Seat" entityName="ECU_Seat" cpuCapacity="60" memoryCapacity="128" powerConsumptionWatts="25">
+      <ports id="P_ECU_Seat_LIN_Comfort" entityName="P_ECU_Seat_LIN_Comfort" node="ECU_Seat" bus="LIN_Comfort"/>
+      <ports id="P_ECU_Seat_CAN_Body" entityName="P_ECU_Seat_CAN_Body" node="ECU_Seat" bus="CAN_Body"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Door" entityName="ECU_Door" cpuCapacity="60" memoryCapacity="128" powerConsumptionWatts="10">
+      <ports id="P_ECU_Door_LIN_Comfort" entityName="P_ECU_Door_LIN_Comfort" node="ECU_Door" bus="LIN_Comfort"/>
+      <ports id="P_ECU_Door_CAN_Body" entityName="P_ECU_Door_CAN_Body" node="ECU_Door" bus="CAN_Body"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_SeatMotor" entityName="Actuator_SeatMotor" actuatorType="SeatMotor" powerConsumptionWatts="150">
+      <ports id="P_Actuator_SeatMotor_LIN_Comfort" entityName="P_Actuator_SeatMotor_LIN_Comfort" node="Actuator_SeatMotor" bus="LIN_Comfort"/>
+    </nodes>
+    <nodes xsi:type="ashw:Actuator" id="Actuator_Window" entityName="Actuator_Window" actuatorType="WindowLift" powerConsumptionWatts="120">
+      <ports id="P_Actuator_Window_LIN_Comfort" entityName="P_Actuator_Window_LIN_Comfort" node="Actuator_Window" bus="LIN_Comfort"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:LinBus" id="LIN_Comfort" entityName="LIN_Comfort" baudrate="19200" currentBusLoad="0.1" maxBusLoad="0.8" attachedNodes="ECU_Seat Actuator_SeatMotor ECU_Door Actuator_Window" securityZone="internal"/>
+    <buses xsi:type="ashw:CanBus" id="CAN_Body" entityName="CAN_Body" baudrate="500000" currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="ECU_Seat ECU_Door DCU_Body" securityZone="internal"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="Sig_SeatCmd" entityName="Sig_SeatCmd" payloadBytes="2" cycleTimeMs="100" carriedBy="LIN_Comfort" senderPort="P_ECU_Seat_LIN_Comfort" receiverPorts="P_Actuator_SeatMotor_LIN_Comfort"/>
+    <signals id="Sig_WindowCmd" entityName="Sig_WindowCmd" payloadBytes="2" cycleTimeMs="100" carriedBy="LIN_Comfort" senderPort="P_ECU_Door_LIN_Comfort" receiverPorts="P_Actuator_Window_LIN_Comfort"/>
+    <signals id="Sig_BodyStatus" entityName="Sig_BodyStatus" payloadBytes="4" cycleTimeMs="200" carriedBy="CAN_Body" senderPort="P_ECU_Seat_CAN_Body" receiverPorts="P_DCU_Body_CAN_Body"/>
+    <signals id="Sig_DoorStatus" entityName="Sig_DoorStatus" payloadBytes="4" cycleTimeMs="200" carriedBy="CAN_Body" senderPort="P_ECU_Door_CAN_Body" receiverPorts="P_DCU_Body_CAN_Body"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_Seat" entityName="HS_Seat" connector="LIN-3p" connects="P_ECU_Seat_LIN_Comfort P_Actuator_SeatMotor_LIN_Comfort"/>
+    <segments id="HS_Window" entityName="HS_Window" connector="LIN-3p" connects="P_ECU_Door_LIN_Comfort P_Actuator_Window_LIN_Comfort"/>
+  </harnessRepository>
+  <powerRepository id="pwr" entityName="Power">
+    <rails id="Rail_KL30" entityName="Rail_KL30" voltage="12" maxPowerWatts="400" fuseRatingAmps="30" suppliedNodes="DCU_Body ECU_Seat ECU_Door"/>
+    <rails id="Rail_KL15_Comfort" entityName="Rail_KL15_Comfort" voltage="12" maxPowerWatts="250" fuseRatingAmps="20" suppliedNodes="Actuator_SeatMotor Actuator_Window"/>
+  </powerRepository>
+</ashw:EEArchitecture>

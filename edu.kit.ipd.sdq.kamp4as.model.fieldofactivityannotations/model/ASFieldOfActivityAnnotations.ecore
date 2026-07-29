@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="fieldofactivityannotations" nsURI="http://sdq.ipd.kit.edu/kamp4as/fieldofactivity/1.0" nsPrefix="asfoa">
+
+  <!-- Reichert Hardware-Elemente um die konkreten Arbeitsartefakte an, die bei einer Aenderung
+       anfallen (analog ISFieldOfActivityAnnotations in KAMP4IS). Wird bei der Workplan-Anreicherung
+       benutzt, um Marken zu konkreten Aufgaben zu verfeinern. Referenziert as.ecore. -->
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASFieldOfActivityAnnotationRepository"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="annotations" upperBound="-1"
+        containment="true" eType="#//ElementActivityAnnotation"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ElementActivityAnnotation"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="annotatedElement" lowerBound="1"
+        eType="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="artifacts" upperBound="-1"
+        containment="true" eType="#//ActivityArtifact"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ActivityArtifact" abstract="true"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="responsibleRole" eType="#//ASRole"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="toolChain"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+
+  <!-- Konkrete Automotive-Artefakttypen -->
+  <eClassifiers xsi:type="ecore:EClass" name="FlashImage" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="BusMatrix" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="GatewayConfig" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="HarnessDrawing" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="DiagnosticSpec" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Calibration" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="ResidualBusSimulation" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="HilSetup" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="TestCase" eSuperTypes="#//ActivityArtifact"/>
+  <!-- Neue Aspekte: Energiebordnetz (Sicherungs-/Leitungsplan) + Safety-Case (ISO 26262) -->
+  <eClassifiers xsi:type="ecore:EClass" name="PowerDistributionSchematic" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="SafetyCase" eSuperTypes="#//ActivityArtifact"/>
+  <!-- Cybersecurity (ISO/SAE 21434): Security-Case/TARA, SecOC-Schluesselmaterial -->
+  <eClassifiers xsi:type="ecore:EClass" name="SecurityCase" eSuperTypes="#//ActivityArtifact"/>
+  <eClassifiers xsi:type="ecore:EClass" name="KeyMaterial" eSuperTypes="#//ActivityArtifact"/>
+  <!-- AUTOSAR Adaptive: SOME/IP-Service-Beschreibung / Service-Manifest -->
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceInterfaceDescription" eSuperTypes="#//ActivityArtifact"/>
+
+  <eClassifiers xsi:type="ecore:EEnum" name="ASRole">
+    <eLiterals name="ECU_ENGINEER"/>
+    <eLiterals name="BUS_ENGINEER" value="1"/>
+    <eLiterals name="HARNESS_ENGINEER" value="2"/>
+    <eLiterals name="DIAGNOSTIC_ENGINEER" value="3"/>
+    <eLiterals name="CALIBRATION_ENGINEER" value="4"/>
+    <eLiterals name="TEST_ENGINEER" value="5"/>
+    <eLiterals name="SW_DEVELOPER" value="6"/>
+    <eLiterals name="SAFETY_ENGINEER" value="7"/>
+    <eLiterals name="POWER_ENGINEER" value="8"/>
+    <eLiterals name="SECURITY_ENGINEER" value="9"/>
+    <eLiterals name="SERVICE_ARCHITECT" value="10"/>
+  </eClassifiers>
+
+</ecore:EPackage>

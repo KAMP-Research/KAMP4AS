@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS Export (Excel + Graph)
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.export;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.export
+Require-Bundle: org.eclipse.emf.ecore,
+ edu.kit.ipd.sdq.kamp.model.modificationmarks,
+ edu.kit.ipd.sdq.kamp4as.model.hardware,
+ edu.kit.ipd.sdq.kamp4as.model.modificationmarks
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy
+Export-Package: edu.kit.ipd.sdq.kamp4as.export

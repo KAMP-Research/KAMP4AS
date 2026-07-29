@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/edu.kit.ipd.sdq.kamp4as.model.deployment/src"
+    modelPluginID="edu.kit.ipd.sdq.kamp4as.model.deployment"
+    modelName="Asdeployment" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="8.0" copyrightFields="false"
+    usedGenPackages="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.genmodel#//hardware"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>asdeployment.ecore</foreignModel>
+  <genPackages prefix="Deployment" basePackage="edu.kit.ipd.sdq.kamp4as.model"
+      disposableProviderFactory="true" ecorePackage="asdeployment.ecore#/">
+    <genClasses ecoreClass="asdeployment.ecore#//ASDeployment"/>
+    <genClasses ecoreClass="asdeployment.ecore#//AllocationEntry"/>
+    <genClasses ecoreClass="asdeployment.ecore#//SignalMapping"/>
+    <genClasses ecoreClass="asdeployment.ecore#//ServiceMapping"/>
+  </genPackages>
+</genmodel:GenModel>

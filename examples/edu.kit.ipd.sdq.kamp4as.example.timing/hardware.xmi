@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" id="arch" entityName="TimingVehicle">
+  <nodeRepository id="nodes" entityName="Nodes">
+    <nodes xsi:type="ashw:Sensor" id="Sensor_Radar" entityName="Sensor_Radar" sensorType="Radar" dataRateBitsPerSecond="5000000" asil="B" powerConsumptionWatts="6">
+      <ports id="P_Sensor_Radar_CANFD_ADAS" entityName="P_Sensor_Radar_CANFD_ADAS" node="Sensor_Radar" bus="CANFD_ADAS"/>
+    </nodes>
+    <nodes xsi:type="ashw:DCU" id="DCU_ADAS" entityName="DCU_ADAS" domain="ADAS" asil="B" powerConsumptionWatts="50">
+      <ports id="P_DCU_ADAS_CANFD_ADAS" entityName="P_DCU_ADAS_CANFD_ADAS" node="DCU_ADAS" bus="CANFD_ADAS"/>
+      <ports id="P_DCU_ADAS_FlexRay_Safety" entityName="P_DCU_ADAS_FlexRay_Safety" node="DCU_ADAS" bus="FlexRay_Safety"/>
+    </nodes>
+    <nodes xsi:type="ashw:ECU" id="ECU_Brake" entityName="ECU_Brake" cpuCapacity="120" memoryCapacity="256" asil="D" powerConsumptionWatts="20">
+      <ports id="P_ECU_Brake_FlexRay_Safety" entityName="P_ECU_Brake_FlexRay_Safety" node="ECU_Brake" bus="FlexRay_Safety"/>
+    </nodes>
+  </nodeRepository>
+  <busRepository id="buses" entityName="Buses">
+    <buses xsi:type="ashw:CanFdBus" id="CANFD_ADAS" entityName="CANFD_ADAS" baudrate="2000000" currentBusLoad="0.3" maxBusLoad="0.8" attachedNodes="Sensor_Radar DCU_ADAS" securityZone="internal"/>
+    <buses xsi:type="ashw:FlexRayBus" id="FlexRay_Safety" entityName="FlexRay_Safety" baudrate="10000000" currentBusLoad="0.2" maxBusLoad="0.8" attachedNodes="DCU_ADAS ECU_Brake" securityZone="internal"/>
+  </busRepository>
+  <gatewayRepository id="gws" entityName="Gateways">
+    <gateways id="Gateway_Central" entityName="Gateway_Central" connectedBuses="CANFD_ADAS FlexRay_Safety" forwardingLatencyMs="1.5">
+      <routedPaths id="Path_EmergencyBrake" entityName="Path_EmergencyBrake" hops="CANFD_ADAS FlexRay_Safety" gateways="Gateway_Central"/>
+    </gateways>
+  </gatewayRepository>
+  <signalRepository id="sigs" entityName="Signals">
+    <signals id="Sig_RadarObj" entityName="Sig_RadarObj" payloadBytes="16" cycleTimeMs="20" asil="B" maxLatencyMs="20" carriedBy="CANFD_ADAS" senderPort="P_Sensor_Radar_CANFD_ADAS" receiverPorts="P_DCU_ADAS_CANFD_ADAS"/>
+    <signals id="Sig_EmergencyBrake" entityName="Sig_EmergencyBrake" payloadBytes="8" cycleTimeMs="10" asil="D" maxLatencyMs="10" carriedBy="FlexRay_Safety" senderPort="P_DCU_ADAS_FlexRay_Safety" receiverPorts="P_ECU_Brake_FlexRay_Safety" path="Path_EmergencyBrake"/>
+  </signalRepository>
+  <harnessRepository id="hns" entityName="Harness">
+    <segments id="HS_Brake" entityName="HS_Brake" connector="FlexRay-2p" connects="P_DCU_ADAS_FlexRay_Safety P_ECU_Brake_FlexRay_Safety"/>
+  </harnessRepository>
+</ashw:EEArchitecture>
