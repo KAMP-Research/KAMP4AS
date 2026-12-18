@@ -403,12 +403,35 @@ $repos = @($PalladioRepo, $EclipseReleaseRepo, $KampAllRepo, $Kamp4AsRepo) -join
 $ius   = $InstallUnits -join ','
 Write-Info "Repos: $repos"
 Write-Info "Units: $ius"
-$directorExit = Invoke-Eclipsec -Exe $eclipsec -ArgList @(
+$directorArgs = @(
     '-vm', $javaExe, '-nosplash', '-consoleLog',
     '-application', 'org.eclipse.equinox.p2.director',
     '-repository', $repos, '-installIU', $ius)
-if ($directorExit -eq 0) { Write-Ok "Installation erfolgreich." }
-else { Write-Fail "p2-Director Exit-Code $directorExit (siehe Log)." }
+# Die Server liefern gelegentlich kurz nicht aus ("Artifact not found", "No repository found"). Dann
+# erneut versuchen: bereits geladene Dateien behaelt p2, es fehlt nur noch der Rest.
+$maxAttempts  = 5
+$directorExit = 1
+foreach ($attempt in 1..$maxAttempts) {
+    if ($attempt -gt 1) {
+        Write-Info "Versuch $attempt von $maxAttempts in 60 Sekunden ..."
+        Start-Sleep -Seconds 60
+    }
+    $directorExit = Invoke-Eclipsec -Exe $eclipsec -ArgList $directorArgs
+    if ($directorExit -eq 0) { break }
+    Write-Fail "Installation fehlgeschlagen (p2-Director Exit-Code $directorExit)."
+}
+if ($directorExit -ne 0) {
+    Write-Host ""
+    Write-Host " ABBRUCH - KAMP4AS ist NICHT installiert." -ForegroundColor Red
+    Write-Host " Steht oben 'Artifact not found' oder 'No repository found', antwortet die dort genannte" -ForegroundColor Yellow
+    Write-Host " Update-Site gerade nicht richtig: Skript spaeter erneut starten. Verwendet werden:" -ForegroundColor Yellow
+    Write-Host "   $PalladioRepo"
+    Write-Host "   $EclipseReleaseRepo"
+    Write-Host "   $KampAllRepo"
+    Write-Host "   $Kamp4AsRepo"
+    exit 1
+}
+Write-Ok "Installation erfolgreich."
 
 # ----------------------------------------------------------------------------
 # 6b) Java-21-Xtext-Streuner entfernen und rollende Update-Sites abschalten.
@@ -523,14 +546,6 @@ Write-Host " Starten:   $eclipseDir\eclipse.exe"
 Write-Host " Workspace: $Workspace"
 Write-Host " Projekte:  $($wsProjectDirs.Count)   Diagramme: $($airds.Count)"
 Write-Host " Einstieg:  edu.kit.ipd.sdq.kamp4as.example.safety"
-if ($directorExit -ne 0) {
-    Write-Host ""
-    Write-Host " Hinweis: Die p2-Installation meldete Exit $directorExit. Fehlen Features," -ForegroundColor Yellow
-    Write-Host " in Eclipse ueber Help > Install New Software diese Sites nachziehen:" -ForegroundColor Yellow
-    Write-Host "   $PalladioRepo"
-    Write-Host "   $KampAllRepo"
-    Write-Host "   $Kamp4AsRepo"
-}
 
 if ($NoStart) { exit 0 }
 

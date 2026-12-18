@@ -420,16 +420,37 @@ main() {
 
   # --- 6) Installation ------------------------------------------------------------------------
   step "6/7  Installation (Palladio, KAMP/KAMP4IS, KAMP4AS)"
-  local repos ius director_rc=0
+  local repos ius director_rc attempt max_attempts=5
   repos="$(IFS=,; echo "$palladio_repo,$ECLIPSE_RELEASE_REPO,$KAMP_ALL_REPO,$KAMP4AS_REPO")"
   ius="$(IFS=,; echo "${INSTALL_UNITS[*]}")"
   info "Repos: $repos"
   info "Units: $ius"
-  run_eclipse -vm "$JAVA" -nosplash -consoleLog \
-              -application org.eclipse.equinox.p2.director \
-              -repository "$repos" -installIU "$ius" || director_rc=$?
-  if [ "$director_rc" -eq 0 ]; then ok "Installation erfolgreich."
-  else fail "p2-Director Exit-Code $director_rc (siehe Log)."; fi
+  # Die Server liefern gelegentlich kurz nicht aus ("Artifact not found", "No repository found"). Dann
+  # erneut versuchen: bereits geladene Dateien behaelt p2, es fehlt nur noch der Rest.
+  for attempt in $(seq 1 "$max_attempts"); do
+    if [ "$attempt" -gt 1 ]; then
+      info "Versuch $attempt von $max_attempts in 60 Sekunden ..."
+      sleep 60
+    fi
+    director_rc=0
+    run_eclipse -vm "$JAVA" -nosplash -consoleLog \
+                -application org.eclipse.equinox.p2.director \
+                -repository "$repos" -installIU "$ius" || director_rc=$?
+    [ "$director_rc" -eq 0 ] && break
+    fail "Installation fehlgeschlagen (p2-Director Exit-Code $director_rc)."
+  done
+  if [ "$director_rc" -ne 0 ]; then
+    echo ""
+    echo " ABBRUCH - KAMP4AS ist NICHT installiert."
+    echo " Steht oben 'Artifact not found' oder 'No repository found', antwortet die dort genannte"
+    echo " Update-Site gerade nicht richtig: Skript spaeter erneut starten. Verwendet werden:"
+    echo "   $palladio_repo"
+    echo "   $ECLIPSE_RELEASE_REPO"
+    echo "   $KAMP_ALL_REPO"
+    echo "   $KAMP4AS_REPO"
+    exit 1
+  fi
+  ok "Installation erfolgreich."
 
   # --- 6b) Xtext-Korrektur --------------------------------------------------------------------
   step "6b   Java-21-Xtext-Bundles bereinigen"
@@ -469,14 +490,6 @@ main() {
   echo " Workspace: $WORKSPACE"
   echo " Projekte:  ${#ws_projects[@]}   Diagramme: $airds"
   echo " Einstieg:  edu.kit.ipd.sdq.kamp4as.example.safety"
-  if [ "$director_rc" -ne 0 ]; then
-    echo ""
-    echo " Hinweis: Die p2-Installation meldete Exit $director_rc. Fehlen Features,"
-    echo " in Eclipse ueber Help > Install New Software diese Sites nachziehen:"
-    echo "   $palladio_repo"
-    echo "   $KAMP_ALL_REPO"
-    echo "   $KAMP4AS_REPO"
-  fi
 
   [ "$NO_START" -eq 1 ] && exit 0
   step "Eclipse starten"
