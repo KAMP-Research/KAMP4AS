@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="deployment" nsURI="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" nsPrefix="asdep">
+
+  <!-- Die Software-zu-Hardware-Bruecke (analog deploymentcontext.ecore in KAMP4APS).
+       Referenziert as.ecore (Hardware) direkt. Die PCM-Software-Elemente sind an die konkreten
+       Palladio-Typen gebunden (assemblyContext -> AssemblyContext, softwareCommunication ->
+       Signature). Voraussetzung: org.palladiosimulator.pcm liegt auf der Target-Platform
+       (installiert). Zum Generieren ohne PCM ggf. wieder auf Ecore#//EObject zuruecksetzen. -->
+
+  <eClassifiers xsi:type="ecore:EClass" name="ASDeployment"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="allocations" upperBound="-1"
+        containment="true" eType="#//AllocationEntry"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signalMappings" upperBound="-1"
+        containment="true" eType="#//SignalMapping"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="serviceMappings" upperBound="-1"
+        containment="true" eType="#//ServiceMapping"/>
+  </eClassifiers>
+
+  <!-- AllocationEntry: SWC (PCM AssemblyContext) -> ECU/DCU -->
+  <eClassifiers xsi:type="ecore:EClass" name="AllocationEntry"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="host" lowerBound="1"
+        eType="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//HwNode"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="assemblyContext" lowerBound="1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject">
+      <eAnnotations source="http://sdq.ipd.kit.edu/kamp4as/PCM-Bindung">
+        <details key="boundTo"
+            value="org.palladiosimulator.pcm.core.composition.AssemblyContext"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+
+  <!-- SignalMapping: PCM-Kommunikation (RequiredRole/Signature/Connector) &lt;-&gt; as.Signal -->
+  <eClassifiers xsi:type="ecore:EClass" name="SignalMapping"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signal" lowerBound="1"
+        eType="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Signal"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="softwareCommunication" lowerBound="1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject">
+      <eAnnotations source="http://sdq.ipd.kit.edu/kamp4as/PCM-Bindung">
+        <details key="boundTo"
+            value="org.palladiosimulator.pcm.repository.Signature (superclass of OperationSignature; covers the signal-to-operation mapping)"/>
+        <details key="alternativen"
+            value="For role/connector granularity it can be retyped to OperationRequiredRole resp. AssemblyConnector; the delegate handles Signature/Interface/Role/Component/DataType generically."/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+
+  <!-- ServiceMapping: serviceorientierte Kommunikation (as.ServiceInterface) &lt;-&gt; PCM-Signatur.
+       Pendant zu SignalMapping fuer die AUTOSAR-Adaptive-Welt; traegt die HW->SW-Delegation von
+       Dienstaenderungen an die KAMP4IS-Ausbreitung (Kamp4isSoftwarePropagationDelegate). -->
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceMapping"
+      eSuperTypes="platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="service" lowerBound="1"
+        eType="ecore:EClass platform:/resource/edu.kit.ipd.sdq.kamp4as.model.hardware/model/as.ecore#//ServiceInterface"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="softwareCommunication" lowerBound="1"
+        eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject">
+      <eAnnotations source="http://sdq.ipd.kit.edu/kamp4as/PCM-Bindung">
+        <details key="boundTo"
+            value="org.palladiosimulator.pcm.repository.Signature (the PCM operation corresponding to the service)"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+
+</ecore:EPackage>

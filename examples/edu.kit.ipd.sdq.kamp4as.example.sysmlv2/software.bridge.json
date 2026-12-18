@@ -1,0 +1,910 @@
+{
+  "version": 2,
+  "elements": [
+    {
+      "key": "REPO_VehicleSystem",
+      "kind": "REPOSITORY",
+      "name": "VehicleSystem",
+      "sysmlName": "VehicleSystem",
+      "qualifiedName": "VehicleSystem"
+    },
+    {
+      "key": "DT_Obstacle",
+      "kind": "DATA_TYPE",
+      "owner": "REPO_VehicleSystem",
+      "name": "Obstacle",
+      "values": {
+        "members": "none:distanceM:DOUBLE none:relativeSpeed:DOUBLE",
+        "type": "CompositeDataType"
+      },
+      "sysmlName": "Obstacle",
+      "qualifiedName": "VehicleSystem::Obstacle"
+    },
+    {
+      "key": "DT_ObstacleList",
+      "kind": "DATA_TYPE",
+      "owner": "REPO_VehicleSystem",
+      "name": "ObstacleList",
+      "values": {
+        "element": "DT_Obstacle",
+        "type": "CollectionDataType"
+      },
+      "sysmlName": "ObstacleList",
+      "qualifiedName": "VehicleSystem::ObstacleList"
+    },
+    {
+      "key": "IF_IObstacles",
+      "kind": "INTERFACE",
+      "owner": "REPO_VehicleSystem",
+      "name": "IObstacles",
+      "sysmlName": "IObstacles",
+      "qualifiedName": "VehicleSystem::IObstacles"
+    },
+    {
+      "key": "IF_IBrakeCmd",
+      "kind": "INTERFACE",
+      "owner": "REPO_VehicleSystem",
+      "name": "IBrakeCmd",
+      "sysmlName": "IBrakeCmd",
+      "qualifiedName": "VehicleSystem::IBrakeCmd"
+    },
+    {
+      "key": "IF_ISteerCmd",
+      "kind": "INTERFACE",
+      "owner": "REPO_VehicleSystem",
+      "name": "ISteerCmd",
+      "sysmlName": "ISteerCmd",
+      "qualifiedName": "VehicleSystem::ISteerCmd"
+    },
+    {
+      "key": "IF_IDoorStatus",
+      "kind": "INTERFACE",
+      "owner": "REPO_VehicleSystem",
+      "name": "IDoorStatus",
+      "sysmlName": "IDoorStatus",
+      "qualifiedName": "VehicleSystem::IDoorStatus"
+    },
+    {
+      "key": "CMP_PerceptionSW",
+      "kind": "COMPONENT",
+      "owner": "REPO_VehicleSystem",
+      "name": "PerceptionSW",
+      "sysmlName": "PerceptionSW",
+      "qualifiedName": "VehicleSystem::PerceptionSW"
+    },
+    {
+      "key": "CMP_BrakeSW",
+      "kind": "COMPONENT",
+      "owner": "REPO_VehicleSystem",
+      "name": "BrakeSW",
+      "sysmlName": "BrakeSW",
+      "qualifiedName": "VehicleSystem::BrakeSW"
+    },
+    {
+      "key": "CMP_SteeringSW",
+      "kind": "COMPONENT",
+      "owner": "REPO_VehicleSystem",
+      "name": "SteeringSW",
+      "sysmlName": "SteeringSW",
+      "qualifiedName": "VehicleSystem::SteeringSW"
+    },
+    {
+      "key": "CMP_BodySW",
+      "kind": "COMPONENT",
+      "owner": "REPO_VehicleSystem",
+      "name": "BodySW",
+      "sysmlName": "BodySW",
+      "qualifiedName": "VehicleSystem::BodySW"
+    },
+    {
+      "key": "CMP_GatewaySW",
+      "kind": "COMPONENT",
+      "owner": "REPO_VehicleSystem",
+      "name": "GatewaySW",
+      "sysmlName": "GatewaySW",
+      "qualifiedName": "VehicleSystem::GatewaySW"
+    },
+    {
+      "key": "system#SYS_software",
+      "kind": "SYSTEM",
+      "name": "software",
+      "sysmlName": "software",
+      "qualifiedName": "VehicleSystem::software"
+    },
+    {
+      "key": "hardware#arch",
+      "kind": "ARCHITECTURE",
+      "name": "hardware",
+      "sysmlName": "hardware",
+      "qualifiedName": "VehicleSystem::hardware"
+    },
+    {
+      "key": "deployment#noid:deployment",
+      "kind": "DEPLOYMENT",
+      "name": "deployment",
+      "sysmlName": "deployment",
+      "qualifiedName": "VehicleSystem::deployment"
+    },
+    {
+      "key": "SIG_publishObstacles",
+      "kind": "SIGNATURE",
+      "owner": "IF_IObstacles",
+      "name": "publishObstacles",
+      "values": {
+        "parameters": "in:obstacles:DT_ObstacleList"
+      },
+      "sysmlName": "publishObstacles",
+      "qualifiedName": "VehicleSystem::IObstacles::publishObstacles"
+    },
+    {
+      "key": "SIG_sendBrakeCmd",
+      "kind": "SIGNATURE",
+      "owner": "IF_IBrakeCmd",
+      "name": "sendBrakeCmd",
+      "values": {
+        "parameters": "in:deceleration:DOUBLE",
+        "returns": "BOOL"
+      },
+      "sysmlName": "sendBrakeCmd",
+      "qualifiedName": "VehicleSystem::IBrakeCmd::sendBrakeCmd"
+    },
+    {
+      "key": "SIG_sendSteerCmd",
+      "kind": "SIGNATURE",
+      "owner": "IF_ISteerCmd",
+      "name": "sendSteerCmd",
+      "values": {
+        "parameters": "in:angle:DOUBLE"
+      },
+      "sysmlName": "sendSteerCmd",
+      "qualifiedName": "VehicleSystem::ISteerCmd::sendSteerCmd"
+    },
+    {
+      "key": "SIG_publishDoorStatus",
+      "kind": "SIGNATURE",
+      "owner": "IF_IDoorStatus",
+      "name": "publishDoorStatus",
+      "values": {
+        "parameters": "in:locked:BOOL"
+      },
+      "sysmlName": "publishDoorStatus",
+      "qualifiedName": "VehicleSystem::IDoorStatus::publishDoorStatus"
+    },
+    {
+      "key": "PR_PerceptionSW_IObstacles",
+      "kind": "ROLE",
+      "owner": "CMP_PerceptionSW",
+      "name": "obstacles",
+      "values": {
+        "interface": "IF_IObstacles",
+        "type": "provided"
+      },
+      "sysmlName": "obstacles",
+      "qualifiedName": "VehicleSystem::PerceptionSW::obstacles"
+    },
+    {
+      "key": "PR_BrakeSW_IBrakeCmd",
+      "kind": "ROLE",
+      "owner": "CMP_BrakeSW",
+      "name": "brake",
+      "values": {
+        "interface": "IF_IBrakeCmd",
+        "type": "provided"
+      },
+      "sysmlName": "brake",
+      "qualifiedName": "VehicleSystem::BrakeSW::brake"
+    },
+    {
+      "key": "RR_BrakeSW_IObstacles",
+      "kind": "ROLE",
+      "owner": "CMP_BrakeSW",
+      "name": "obstacles",
+      "values": {
+        "interface": "IF_IObstacles",
+        "type": "required"
+      },
+      "sysmlName": "obstacles",
+      "qualifiedName": "VehicleSystem::BrakeSW::obstacles"
+    },
+    {
+      "key": "PR_SteeringSW_ISteerCmd",
+      "kind": "ROLE",
+      "owner": "CMP_SteeringSW",
+      "name": "steer",
+      "values": {
+        "interface": "IF_ISteerCmd",
+        "type": "provided"
+      },
+      "sysmlName": "steer",
+      "qualifiedName": "VehicleSystem::SteeringSW::steer"
+    },
+    {
+      "key": "RR_SteeringSW_IObstacles",
+      "kind": "ROLE",
+      "owner": "CMP_SteeringSW",
+      "name": "obstacles",
+      "values": {
+        "interface": "IF_IObstacles",
+        "type": "required"
+      },
+      "sysmlName": "obstacles",
+      "qualifiedName": "VehicleSystem::SteeringSW::obstacles"
+    },
+    {
+      "key": "PR_BodySW_IDoorStatus",
+      "kind": "ROLE",
+      "owner": "CMP_BodySW",
+      "name": "doors",
+      "values": {
+        "interface": "IF_IDoorStatus",
+        "type": "provided"
+      },
+      "sysmlName": "doors",
+      "qualifiedName": "VehicleSystem::BodySW::doors"
+    },
+    {
+      "key": "RR_GatewaySW_IBrakeCmd",
+      "kind": "ROLE",
+      "owner": "CMP_GatewaySW",
+      "name": "brake",
+      "values": {
+        "interface": "IF_IBrakeCmd",
+        "type": "required"
+      },
+      "sysmlName": "brake",
+      "qualifiedName": "VehicleSystem::GatewaySW::brake"
+    },
+    {
+      "key": "RR_GatewaySW_ISteerCmd",
+      "kind": "ROLE",
+      "owner": "CMP_GatewaySW",
+      "name": "steer",
+      "values": {
+        "interface": "IF_ISteerCmd",
+        "type": "required"
+      },
+      "sysmlName": "steer",
+      "qualifiedName": "VehicleSystem::GatewaySW::steer"
+    },
+    {
+      "key": "RR_GatewaySW_IDoorStatus",
+      "kind": "ROLE",
+      "owner": "CMP_GatewaySW",
+      "name": "doors",
+      "values": {
+        "interface": "IF_IDoorStatus",
+        "type": "required"
+      },
+      "sysmlName": "doors",
+      "qualifiedName": "VehicleSystem::GatewaySW::doors"
+    },
+    {
+      "key": "system#AC_perception",
+      "kind": "ASSEMBLY",
+      "owner": "system#SYS_software",
+      "name": "perception",
+      "values": {
+        "component": "CMP_PerceptionSW"
+      },
+      "sysmlName": "perception",
+      "qualifiedName": "VehicleSystem::software::perception"
+    },
+    {
+      "key": "system#AC_brakes",
+      "kind": "ASSEMBLY",
+      "owner": "system#SYS_software",
+      "name": "brakes",
+      "values": {
+        "component": "CMP_BrakeSW"
+      },
+      "sysmlName": "brakes",
+      "qualifiedName": "VehicleSystem::software::brakes"
+    },
+    {
+      "key": "system#AC_steering",
+      "kind": "ASSEMBLY",
+      "owner": "system#SYS_software",
+      "name": "steering",
+      "values": {
+        "component": "CMP_SteeringSW"
+      },
+      "sysmlName": "steering",
+      "qualifiedName": "VehicleSystem::software::steering"
+    },
+    {
+      "key": "system#AC_body",
+      "kind": "ASSEMBLY",
+      "owner": "system#SYS_software",
+      "name": "body",
+      "values": {
+        "component": "CMP_BodySW"
+      },
+      "sysmlName": "body",
+      "qualifiedName": "VehicleSystem::software::body"
+    },
+    {
+      "key": "system#AC_central",
+      "kind": "ASSEMBLY",
+      "owner": "system#SYS_software",
+      "name": "central",
+      "values": {
+        "component": "CMP_GatewaySW"
+      },
+      "sysmlName": "central",
+      "qualifiedName": "VehicleSystem::software::central"
+    },
+    {
+      "key": "hardware#CAN_ADAS",
+      "kind": "BUS",
+      "owner": "hardware#arch",
+      "name": "CAN_ADAS",
+      "values": {
+        "baudrate": "2000000.0",
+        "type": "CanFdBus"
+      },
+      "sysmlName": "CAN_ADAS",
+      "qualifiedName": "VehicleSystem::hardware::CAN_ADAS"
+    },
+    {
+      "key": "hardware#FlexRay_Safety",
+      "kind": "BUS",
+      "owner": "hardware#arch",
+      "name": "FlexRay_Safety",
+      "values": {
+        "baudrate": "1.0E7",
+        "type": "FlexRayBus"
+      },
+      "sysmlName": "FlexRay_Safety",
+      "qualifiedName": "VehicleSystem::hardware::FlexRay_Safety"
+    },
+    {
+      "key": "hardware#CAN_Chassis",
+      "kind": "BUS",
+      "owner": "hardware#arch",
+      "name": "CAN_Chassis",
+      "values": {
+        "baudrate": "500000.0",
+        "type": "CanBus"
+      },
+      "sysmlName": "CAN_Chassis",
+      "qualifiedName": "VehicleSystem::hardware::CAN_Chassis"
+    },
+    {
+      "key": "hardware#LIN_Body",
+      "kind": "BUS",
+      "owner": "hardware#arch",
+      "name": "LIN_Body",
+      "values": {
+        "baudrate": "19200.0",
+        "type": "LinBus"
+      },
+      "sysmlName": "LIN_Body",
+      "qualifiedName": "VehicleSystem::hardware::LIN_Body"
+    },
+    {
+      "key": "hardware#Sensor_Radar",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "Sensor_Radar",
+      "values": {
+        "sensorType": "Radar",
+        "type": "Sensor"
+      },
+      "sysmlName": "Sensor_Radar",
+      "qualifiedName": "VehicleSystem::hardware::Sensor_Radar"
+    },
+    {
+      "key": "hardware#radarCan",
+      "kind": "PORT",
+      "owner": "hardware#Sensor_Radar",
+      "name": "radarCan",
+      "values": {
+        "bus": "hardware#CAN_ADAS"
+      },
+      "sysmlName": "radarCan",
+      "qualifiedName": "VehicleSystem::hardware::Sensor_Radar::radarCan"
+    },
+    {
+      "key": "hardware#Sensor_Camera",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "Sensor_Camera",
+      "values": {
+        "sensorType": "Camera",
+        "type": "Sensor"
+      },
+      "sysmlName": "Sensor_Camera",
+      "qualifiedName": "VehicleSystem::hardware::Sensor_Camera"
+    },
+    {
+      "key": "hardware#cameraCan",
+      "kind": "PORT",
+      "owner": "hardware#Sensor_Camera",
+      "name": "cameraCan",
+      "values": {
+        "bus": "hardware#CAN_ADAS"
+      },
+      "sysmlName": "cameraCan",
+      "qualifiedName": "VehicleSystem::hardware::Sensor_Camera::cameraCan"
+    },
+    {
+      "key": "hardware#DCU_ADAS",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "DCU_ADAS",
+      "values": {
+        "asil": "D",
+        "domain": "ADAS",
+        "powerConsumptionWatts": "45.0",
+        "type": "DCU"
+      },
+      "sysmlName": "DCU_ADAS",
+      "qualifiedName": "VehicleSystem::hardware::DCU_ADAS"
+    },
+    {
+      "key": "hardware#adasCan",
+      "kind": "PORT",
+      "owner": "hardware#DCU_ADAS",
+      "name": "adasCan",
+      "values": {
+        "bus": "hardware#CAN_ADAS"
+      },
+      "sysmlName": "adasCan",
+      "qualifiedName": "VehicleSystem::hardware::DCU_ADAS::adasCan"
+    },
+    {
+      "key": "hardware#adasFlexRay",
+      "kind": "PORT",
+      "owner": "hardware#DCU_ADAS",
+      "name": "adasFlexRay",
+      "values": {
+        "bus": "hardware#FlexRay_Safety"
+      },
+      "sysmlName": "adasFlexRay",
+      "qualifiedName": "VehicleSystem::hardware::DCU_ADAS::adasFlexRay"
+    },
+    {
+      "key": "hardware#adasChassis",
+      "kind": "PORT",
+      "owner": "hardware#DCU_ADAS",
+      "name": "adasChassis",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "adasChassis",
+      "qualifiedName": "VehicleSystem::hardware::DCU_ADAS::adasChassis"
+    },
+    {
+      "key": "hardware#ECU_Brake",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "ECU_Brake",
+      "values": {
+        "asil": "D",
+        "cpuCapacity": "100.0",
+        "memoryCapacity": "256.0",
+        "powerConsumptionWatts": "15.0",
+        "type": "ECU"
+      },
+      "sysmlName": "ECU_Brake",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Brake"
+    },
+    {
+      "key": "hardware#brakeFlexRay",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Brake",
+      "name": "brakeFlexRay",
+      "values": {
+        "bus": "hardware#FlexRay_Safety"
+      },
+      "sysmlName": "brakeFlexRay",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Brake::brakeFlexRay"
+    },
+    {
+      "key": "hardware#brakeCan",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Brake",
+      "name": "brakeCan",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "brakeCan",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Brake::brakeCan"
+    },
+    {
+      "key": "hardware#ECU_Steering",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "ECU_Steering",
+      "values": {
+        "asil": "D",
+        "cpuCapacity": "100.0",
+        "memoryCapacity": "256.0",
+        "powerConsumptionWatts": "15.0",
+        "type": "ECU"
+      },
+      "sysmlName": "ECU_Steering",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Steering"
+    },
+    {
+      "key": "hardware#steeringFlexRay",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Steering",
+      "name": "steeringFlexRay",
+      "values": {
+        "bus": "hardware#FlexRay_Safety"
+      },
+      "sysmlName": "steeringFlexRay",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Steering::steeringFlexRay"
+    },
+    {
+      "key": "hardware#steeringCan",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Steering",
+      "name": "steeringCan",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "steeringCan",
+      "qualifiedName": "VehicleSystem::hardware::chassis::ECU_Steering::steeringCan"
+    },
+    {
+      "key": "hardware#Actuator_Brake",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "Actuator_Brake",
+      "values": {
+        "type": "Actuator"
+      },
+      "sysmlName": "Actuator_Brake",
+      "qualifiedName": "VehicleSystem::hardware::chassis::Actuator_Brake"
+    },
+    {
+      "key": "hardware#brakeActuatorCan",
+      "kind": "PORT",
+      "owner": "hardware#Actuator_Brake",
+      "name": "brakeActuatorCan",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "brakeActuatorCan",
+      "qualifiedName": "VehicleSystem::hardware::chassis::Actuator_Brake::brakeActuatorCan"
+    },
+    {
+      "key": "hardware#Actuator_Steering",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "Actuator_Steering",
+      "values": {
+        "type": "Actuator"
+      },
+      "sysmlName": "Actuator_Steering",
+      "qualifiedName": "VehicleSystem::hardware::chassis::Actuator_Steering"
+    },
+    {
+      "key": "hardware#steeringActuatorCan",
+      "kind": "PORT",
+      "owner": "hardware#Actuator_Steering",
+      "name": "steeringActuatorCan",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "steeringActuatorCan",
+      "qualifiedName": "VehicleSystem::hardware::chassis::Actuator_Steering::steeringActuatorCan"
+    },
+    {
+      "key": "hardware#ECU_Body",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "ECU_Body",
+      "values": {
+        "type": "ECU"
+      },
+      "sysmlName": "ECU_Body",
+      "qualifiedName": "VehicleSystem::hardware::ECU_Body"
+    },
+    {
+      "key": "hardware#bodyLin",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Body",
+      "name": "bodyLin",
+      "values": {
+        "bus": "hardware#LIN_Body"
+      },
+      "sysmlName": "bodyLin",
+      "qualifiedName": "VehicleSystem::hardware::ECU_Body::bodyLin"
+    },
+    {
+      "key": "hardware#bodyCan",
+      "kind": "PORT",
+      "owner": "hardware#ECU_Body",
+      "name": "bodyCan",
+      "values": {
+        "bus": "hardware#CAN_Chassis"
+      },
+      "sysmlName": "bodyCan",
+      "qualifiedName": "VehicleSystem::hardware::ECU_Body::bodyCan"
+    },
+    {
+      "key": "hardware#Actuator_Door",
+      "kind": "NODE",
+      "owner": "hardware#arch",
+      "name": "Actuator_Door",
+      "values": {
+        "type": "Actuator"
+      },
+      "sysmlName": "Actuator_Door",
+      "qualifiedName": "VehicleSystem::hardware::Actuator_Door"
+    },
+    {
+      "key": "hardware#doorLin",
+      "kind": "PORT",
+      "owner": "hardware#Actuator_Door",
+      "name": "doorLin",
+      "values": {
+        "bus": "hardware#LIN_Body"
+      },
+      "sysmlName": "doorLin",
+      "qualifiedName": "VehicleSystem::hardware::Actuator_Door::doorLin"
+    },
+    {
+      "key": "hardware#RadarPerception",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "RadarPerception",
+      "values": {
+        "carriedBy": "hardware#CAN_ADAS",
+        "cycleTimeMs": "20.0",
+        "payloadBytes": "8",
+        "receiverPorts": "hardware#adasCan",
+        "senderPort": "hardware#radarCan"
+      },
+      "sysmlName": "RadarPerception",
+      "qualifiedName": "VehicleSystem::hardware::RadarPerception"
+    },
+    {
+      "key": "hardware#CameraPerception",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "CameraPerception",
+      "values": {
+        "carriedBy": "hardware#CAN_ADAS",
+        "cycleTimeMs": "33.0",
+        "payloadBytes": "16",
+        "receiverPorts": "hardware#adasCan",
+        "senderPort": "hardware#cameraCan"
+      },
+      "sysmlName": "CameraPerception",
+      "qualifiedName": "VehicleSystem::hardware::CameraPerception"
+    },
+    {
+      "key": "hardware#BrakeCommand",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "BrakeCommand",
+      "values": {
+        "asil": "D",
+        "carriedBy": "hardware#FlexRay_Safety",
+        "cycleTimeMs": "10.0",
+        "maxLatencyMs": "10.0",
+        "payloadBytes": "8",
+        "receiverPorts": "hardware#brakeFlexRay",
+        "senderPort": "hardware#adasFlexRay"
+      },
+      "sysmlName": "BrakeCommand",
+      "qualifiedName": "VehicleSystem::hardware::BrakeCommand"
+    },
+    {
+      "key": "hardware#SteerCommand",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "SteerCommand",
+      "values": {
+        "carriedBy": "hardware#FlexRay_Safety",
+        "cycleTimeMs": "10.0",
+        "payloadBytes": "8",
+        "receiverPorts": "hardware#steeringFlexRay",
+        "senderPort": "hardware#adasFlexRay"
+      },
+      "sysmlName": "SteerCommand",
+      "qualifiedName": "VehicleSystem::hardware::SteerCommand"
+    },
+    {
+      "key": "hardware#BrakeActuate",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "BrakeActuate",
+      "values": {
+        "carriedBy": "hardware#CAN_Chassis",
+        "cycleTimeMs": "10.0",
+        "payloadBytes": "4",
+        "receiverPorts": "hardware#brakeActuatorCan",
+        "senderPort": "hardware#brakeCan"
+      },
+      "sysmlName": "BrakeActuate",
+      "qualifiedName": "VehicleSystem::hardware::BrakeActuate"
+    },
+    {
+      "key": "hardware#SteerActuate",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "SteerActuate",
+      "values": {
+        "carriedBy": "hardware#CAN_Chassis",
+        "cycleTimeMs": "10.0",
+        "payloadBytes": "4",
+        "receiverPorts": "hardware#steeringActuatorCan",
+        "senderPort": "hardware#steeringCan"
+      },
+      "sysmlName": "SteerActuate",
+      "qualifiedName": "VehicleSystem::hardware::SteerActuate"
+    },
+    {
+      "key": "hardware#VehicleState",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "VehicleState",
+      "values": {
+        "carriedBy": "hardware#CAN_Chassis",
+        "cycleTimeMs": "20.0",
+        "payloadBytes": "4",
+        "receiverPorts": "hardware#adasChassis",
+        "senderPort": "hardware#brakeCan"
+      },
+      "sysmlName": "VehicleState",
+      "qualifiedName": "VehicleSystem::hardware::VehicleState"
+    },
+    {
+      "key": "hardware#DoorLock",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "DoorLock",
+      "values": {
+        "carriedBy": "hardware#LIN_Body",
+        "cycleTimeMs": "100.0",
+        "payloadBytes": "2",
+        "receiverPorts": "hardware#doorLin",
+        "senderPort": "hardware#bodyLin"
+      },
+      "sysmlName": "DoorLock",
+      "qualifiedName": "VehicleSystem::hardware::DoorLock"
+    },
+    {
+      "key": "hardware#BodyStatus",
+      "kind": "SIGNAL",
+      "owner": "hardware#arch",
+      "name": "BodyStatus",
+      "values": {
+        "carriedBy": "hardware#CAN_Chassis",
+        "cycleTimeMs": "50.0",
+        "payloadBytes": "4",
+        "receiverPorts": "hardware#adasChassis",
+        "senderPort": "hardware#bodyCan"
+      },
+      "sysmlName": "BodyStatus",
+      "qualifiedName": "VehicleSystem::hardware::BodyStatus"
+    },
+    {
+      "key": "system#CON_brakes_perception",
+      "kind": "CONNECTOR",
+      "owner": "system#SYS_software",
+      "name": "Connector brakes -> perception",
+      "values": {
+        "from": "system#AC_brakes RR_BrakeSW_IObstacles",
+        "to": "system#AC_perception PR_PerceptionSW_IObstacles"
+      }
+    },
+    {
+      "key": "system#CON_steering_perception",
+      "kind": "CONNECTOR",
+      "owner": "system#SYS_software",
+      "name": "Connector steering -> perception",
+      "values": {
+        "from": "system#AC_steering RR_SteeringSW_IObstacles",
+        "to": "system#AC_perception PR_PerceptionSW_IObstacles"
+      }
+    },
+    {
+      "key": "system#CON_central_brakes",
+      "kind": "CONNECTOR",
+      "owner": "system#SYS_software",
+      "name": "Connector central -> brakes",
+      "values": {
+        "from": "system#AC_central RR_GatewaySW_IBrakeCmd",
+        "to": "system#AC_brakes PR_BrakeSW_IBrakeCmd"
+      }
+    },
+    {
+      "key": "system#CON_central_steering",
+      "kind": "CONNECTOR",
+      "owner": "system#SYS_software",
+      "name": "Connector central -> steering",
+      "values": {
+        "from": "system#AC_central RR_GatewaySW_ISteerCmd",
+        "to": "system#AC_steering PR_SteeringSW_ISteerCmd"
+      }
+    },
+    {
+      "key": "system#CON_central_body",
+      "kind": "CONNECTOR",
+      "owner": "system#SYS_software",
+      "name": "Connector central -> body",
+      "values": {
+        "from": "system#AC_central RR_GatewaySW_IDoorStatus",
+        "to": "system#AC_body PR_BodySW_IDoorStatus"
+      }
+    },
+    {
+      "key": "deployment#noid:A_PerceptionSW_DCU_ADAS",
+      "kind": "ALLOCATION",
+      "owner": "deployment#noid:deployment",
+      "name": "A_PerceptionSW_DCU_ADAS",
+      "values": {
+        "assemblyContext": "system#AC_perception",
+        "host": "hardware#DCU_ADAS"
+      }
+    },
+    {
+      "key": "deployment#noid:A_GatewaySW_DCU_ADAS",
+      "kind": "ALLOCATION",
+      "owner": "deployment#noid:deployment",
+      "name": "A_GatewaySW_DCU_ADAS",
+      "values": {
+        "assemblyContext": "system#AC_central",
+        "host": "hardware#DCU_ADAS"
+      }
+    },
+    {
+      "key": "deployment#noid:A_BrakeSW_ECU_Brake",
+      "kind": "ALLOCATION",
+      "owner": "deployment#noid:deployment",
+      "name": "A_BrakeSW_ECU_Brake",
+      "values": {
+        "assemblyContext": "system#AC_brakes",
+        "host": "hardware#ECU_Brake"
+      }
+    },
+    {
+      "key": "deployment#noid:A_SteeringSW_ECU_Steering",
+      "kind": "ALLOCATION",
+      "owner": "deployment#noid:deployment",
+      "name": "A_SteeringSW_ECU_Steering",
+      "values": {
+        "assemblyContext": "system#AC_steering",
+        "host": "hardware#ECU_Steering"
+      }
+    },
+    {
+      "key": "deployment#noid:A_BodySW_ECU_Body",
+      "kind": "ALLOCATION",
+      "owner": "deployment#noid:deployment",
+      "name": "A_BodySW_ECU_Body",
+      "values": {
+        "assemblyContext": "system#AC_body",
+        "host": "hardware#ECU_Body"
+      }
+    },
+    {
+      "key": "deployment#noid:M_BrakeCommand",
+      "kind": "SIGNAL_MAPPING",
+      "owner": "deployment#noid:deployment",
+      "name": "M_BrakeCommand",
+      "values": {
+        "signal": "hardware#BrakeCommand",
+        "softwareCommunication": "SIG_sendBrakeCmd"
+      }
+    },
+    {
+      "key": "deployment#noid:M_DoorLock",
+      "kind": "SIGNAL_MAPPING",
+      "owner": "deployment#noid:deployment",
+      "name": "M_DoorLock",
+      "values": {
+        "signal": "hardware#DoorLock",
+        "softwareCommunication": "SIG_publishDoorStatus"
+      }
+    }
+  ],
+  "sysmlFile": "vehicle.sysml",
+  "sysml": "package VehicleSystem {\n    private import ScalarValues::*;\n    private import Palladio::*;\n    private import KAMP4AS::*;\n\n    // Braking and steering by a central ADAS computer, plus a small body domain.\n    // sysml-bridge keeps software, system, hardware and deployment in sync with Palladio and KAMP4AS.\n    // Requirements, states and comments exist only here and stay untouched.\n\n    requirement def BrakeLatency {\n        doc /* A detected obstacle must reach the brake actuator within this time. */\n        attribute maxMs : Real = 50.0;\n    }\n\n    // ------------------------------------------------------------------ Software (Palladio repository)\n\n    attribute def Obstacle :> CompositeDataType {\n        attribute distanceM : Real;\n        attribute relativeSpeed : Real;\n    }\n    attribute def ObstacleList :> CollectionDataType { attribute :>> elements : Obstacle; }\n\n    port def IObstacles :> OperationInterface {\n        action publishObstacles { in obstacles : ObstacleList; }\n    }\n    port def IBrakeCmd :> OperationInterface {\n        action sendBrakeCmd { in deceleration : Real; out result : Boolean; }\n    }\n    port def ISteerCmd :> OperationInterface {\n        action sendSteerCmd { in angle : Real; }\n    }\n    port def IDoorStatus :> OperationInterface {\n        action publishDoorStatus { in locked : Boolean; }\n    }\n\n    part def PerceptionSW :> BasicComponent {\n        doc /* Fuses radar and camera. */\n        port obstacles : IObstacles;\n    }\n    part def BrakeSW :> BasicComponent {\n        port brake : IBrakeCmd;\n        port obstacles : ~IObstacles;\n\n        state modes {\n            entry; then idle;\n            state idle;\n            state braking;\n        }\n    }\n    part def SteeringSW :> BasicComponent {\n        port steer : ISteerCmd;\n        port obstacles : ~IObstacles;\n    }\n    part def BodySW :> BasicComponent {\n        port doors : IDoorStatus;\n    }\n    part def GatewaySW :> BasicComponent {\n        port brake : ~IBrakeCmd;\n        port steer : ~ISteerCmd;\n        port doors : ~IDoorStatus;\n    }\n\n    // ---------------------------------------------------------------------- Instances (Palladio system)\n\n    part software : System {\n        part perception : PerceptionSW;\n        part brakes : BrakeSW;\n        part steering : SteeringSW;\n        part body : BodySW;\n        part central : GatewaySW;\n\n        interface brakes.obstacles to perception.obstacles;\n        interface steering.obstacles to perception.obstacles;\n        interface central.brake to brakes.brake;\n        interface central.steer to steering.steer;\n        interface central.doors to body.doors;\n    }\n\n    // ------------------------------------------------------------------------------ Hardware (KAMP4AS)\n\n    part def ChassisEcu :> ECU {\n        doc /* Common platform of the chassis domain. */\n        attribute :>> cpuCapacity = 100.0;\n        attribute :>> memoryCapacity = 256.0;\n        attribute :>> powerConsumptionWatts = 15.0;\n        attribute :>> asil = AsilLevel::D;\n    }\n\n    part hardware : EEArchitecture {\n        part CAN_ADAS : CanFdBus { attribute :>> baudrate = 2000000; }\n        part FlexRay_Safety : FlexRayBus { attribute :>> baudrate = 10000000; }\n        part CAN_Chassis : CanBus { attribute :>> baudrate = 500000; }\n        part LIN_Body : LinBus { attribute :>> baudrate = 19200; }\n\n        part Sensor_Radar : Sensor {\n            attribute :>> sensorType = \"Radar\";\n            port radarCan : BusPort { ref :>> bus = CAN_ADAS; }\n        }\n        part Sensor_Camera : Sensor {\n            attribute :>> sensorType = \"Camera\";\n            port cameraCan : BusPort { ref :>> bus = CAN_ADAS; }\n        }\n        part DCU_ADAS : DCU {\n            attribute :>> domain = \"ADAS\";\n            attribute :>> asil = AsilLevel::D;\n            attribute :>> powerConsumptionWatts = 45.0;\n            port adasCan : BusPort { ref :>> bus = CAN_ADAS; }\n            port adasFlexRay : BusPort { ref :>> bus = FlexRay_Safety; }\n            port adasChassis : BusPort { ref :>> bus = CAN_Chassis; }\n        }\n\n        part chassis {   // only groups the parts, has no counterpart in KAMP4AS\n            part ECU_Brake : ChassisEcu {\n                port brakeFlexRay : BusPort { ref :>> bus = FlexRay_Safety; }\n                port brakeCan : BusPort { ref :>> bus = CAN_Chassis; }\n            }\n            part ECU_Steering : ChassisEcu {\n                port steeringFlexRay : BusPort { ref :>> bus = FlexRay_Safety; }\n                port steeringCan : BusPort { ref :>> bus = CAN_Chassis; }\n            }\n            part Actuator_Brake : Actuator { port brakeActuatorCan : BusPort { ref :>> bus = CAN_Chassis; } }\n            part Actuator_Steering : Actuator { port steeringActuatorCan : BusPort { ref :>> bus = CAN_Chassis; } }\n        }\n\n        part ECU_Body : ECU {\n            port bodyLin : BusPort { ref :>> bus = LIN_Body; }\n            port bodyCan : BusPort { ref :>> bus = CAN_Chassis; }\n        }\n        part Actuator_Door : Actuator { port doorLin : BusPort { ref :>> bus = LIN_Body; } }\n\n        item RadarPerception : Signal {\n            attribute :>> payloadBytes = 8;\n            attribute :>> cycleTimeMs = 20;\n            ref :>> carriedBy = CAN_ADAS;\n            ref :>> senderPort = Sensor_Radar.radarCan;\n            ref :>> receiverPorts = DCU_ADAS.adasCan;\n        }\n        item CameraPerception : Signal {\n            attribute :>> payloadBytes = 16;\n            attribute :>> cycleTimeMs = 33;\n            ref :>> carriedBy = CAN_ADAS;\n            ref :>> senderPort = Sensor_Camera.cameraCan;\n            ref :>> receiverPorts = DCU_ADAS.adasCan;\n        }\n        item BrakeCommand : Signal {\n            attribute :>> payloadBytes = 8;\n            attribute :>> cycleTimeMs = 10;\n            attribute :>> asil = AsilLevel::D;\n            attribute :>> maxLatencyMs = 10;\n            ref :>> carriedBy = FlexRay_Safety;\n            ref :>> senderPort = DCU_ADAS.adasFlexRay;\n            ref :>> receiverPorts = chassis.ECU_Brake.brakeFlexRay;\n        }\n        item SteerCommand : Signal {\n            attribute :>> payloadBytes = 8;\n            attribute :>> cycleTimeMs = 10;\n            ref :>> carriedBy = FlexRay_Safety;\n            ref :>> senderPort = DCU_ADAS.adasFlexRay;\n            ref :>> receiverPorts = chassis.ECU_Steering.steeringFlexRay;\n        }\n        item BrakeActuate : Signal {\n            attribute :>> payloadBytes = 4;\n            attribute :>> cycleTimeMs = 10;\n            ref :>> carriedBy = CAN_Chassis;\n            ref :>> senderPort = chassis.ECU_Brake.brakeCan;\n            ref :>> receiverPorts = chassis.Actuator_Brake.brakeActuatorCan;\n        }\n        item SteerActuate : Signal {\n            attribute :>> payloadBytes = 4;\n            attribute :>> cycleTimeMs = 10;\n            ref :>> carriedBy = CAN_Chassis;\n            ref :>> senderPort = chassis.ECU_Steering.steeringCan;\n            ref :>> receiverPorts = chassis.Actuator_Steering.steeringActuatorCan;\n        }\n        item VehicleState : Signal {\n            attribute :>> payloadBytes = 4;\n            attribute :>> cycleTimeMs = 20;\n            ref :>> carriedBy = CAN_Chassis;\n            ref :>> senderPort = chassis.ECU_Brake.brakeCan;\n            ref :>> receiverPorts = DCU_ADAS.adasChassis;\n        }\n        item DoorLock : Signal {\n            attribute :>> payloadBytes = 2;\n            attribute :>> cycleTimeMs = 100;\n            ref :>> carriedBy = LIN_Body;\n            ref :>> senderPort = ECU_Body.bodyLin;\n            ref :>> receiverPorts = Actuator_Door.doorLin;\n        }\n        item BodyStatus : Signal {\n            attribute :>> payloadBytes = 4;\n            attribute :>> cycleTimeMs = 50;\n            ref :>> carriedBy = CAN_Chassis;\n            ref :>> senderPort = ECU_Body.bodyCan;\n            ref :>> receiverPorts = DCU_ADAS.adasChassis;\n        }\n    }\n\n    // ---------------------------------------------------------------------------- Deployment (KAMP4AS)\n\n    part deployment : Deployment {\n        allocate software.perception to hardware.DCU_ADAS;\n        allocate software.central to hardware.DCU_ADAS;\n        allocate software.brakes to hardware.chassis.ECU_Brake;\n        allocate software.steering to hardware.chassis.ECU_Steering;\n        allocate software.body to hardware.ECU_Body;\n\n        allocate IBrakeCmd::sendBrakeCmd to hardware.BrakeCommand;\n        allocate IDoorStatus::publishDoorStatus to hardware.DoorLock;\n    }\n\n    satisfy requirement latency : BrakeLatency by software.brakes;\n}\n"
+}

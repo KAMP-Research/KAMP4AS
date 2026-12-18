@@ -449,7 +449,8 @@ main() {
       org.eclipse.sirius org.eclipse.sirius.ui org.eclipse.sirius.diagram org.eclipse.sirius.diagram.ui
     local reps_app="$APP_ID"
 
-    find "$WORKSPACE" -name representations.aird -delete 2>/dev/null || true
+    # Mitgelieferte representations.aird laesst der Generator unveraendert; der Workspace ist seit
+    # Schritt 0 leer, alte Diagramme kann es also nicht geben.
     if run_eclipse -clean -nosplash -consoleLog -application "$reps_app" -data "$WORKSPACE"; then
       ok "Diagramme erzeugt."
     else

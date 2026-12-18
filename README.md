@@ -153,15 +153,29 @@ two describe what changes and what follows from it.
 
 The typical workflow is: model or import the architecture, connect software and hardware in the
 deployment model, mark the planned change as a seed modification, run `KAMP4AS Analysis > Derive
-KAMP4AS Work Plan` from the context menu of `modificationmarks.xmi`, and read the propagation
+KAMP4AS Work Plan` from the context menu of the project, and read the propagation
 paths and the resulting activities from the work plan.
 
-**Import and export.** ARXML (AUTOSAR Classic) and SysML v2 models can be imported and exported in
-both directions. The roundtrip trace model keeps unmapped ARXML content intact.
+**ARXML.** Right-click an `*.arxml` file (AUTOSAR Classic) and choose `Import ARXML into KAMP4AS` or
+`Export KAMP4AS to ARXML`. The roundtrip trace model keeps unmapped ARXML content intact.
+
+**SysML v2.** The SysML v2 Bridge keeps a SysML v2 file and the KAMP4AS models in sync. Right-click the
+project and choose one of two commands:
+
+- `SysML v2 Bridge > Update KAMP4AS Models from SysML v2` creates or updates `software.repository`,
+  `software.system`, `hardware.xmi`, and `deployment.xmi`.
+- `SysML v2 Bridge > Update SysML v2 from KAMP4AS Models` writes changes made in the editors back into
+  the SysML v2 file. Only the affected lines change; comments, formatting, and requirements stay.
+
+If both sides changed the same thing, a dialog asks which side applies. The bridge keeps its state in
+`software.bridge.json`; commit that file together with the models. It is a standalone Java program that
+also runs on the command line, see [`sysml-bridge/README.md`](sysml-bridge/README.md).
 
 **Graphical editing.** The Sirius viewpoints `KAMP4AS Hardware` and `KAMP4AS Deployment` provide
-diagrams for the E/E architecture and for the software-to-hardware mapping. Enable them per
-project via `Model Explorer > right-click the project > Viewpoints Selection`. Everything possible
+diagrams for the E/E architecture and for the software-to-hardware mapping. To open an existing
+diagram, switch to the `Modeling` perspective, expand `representations.aird` in the Model Explorer, and
+double-click the diagram. The setup scripts and `example.sysmlv2` come with finished diagrams. In other
+projects, right-click the project and choose `Viewpoints Selection`, then `Create Representation`. Everything possible
 in a diagram is also possible in the tree editor, which additionally exposes all attributes in the
 `Properties` view.
 
@@ -169,7 +183,8 @@ in a diagram is also possible in the tree editor, which additionally exposes all
 
 | Path | Content |
 | --- | --- |
-| `edu.kit.ipd.sdq.kamp4as*` | Plug-ins: metamodels, analysis core, import, export, Sirius editor |
+| `edu.kit.ipd.sdq.kamp4as*` | Plug-ins: metamodels, analysis core, ARXML import and export, SysML v2 Bridge menu, Sirius editor |
+| `sysml-bridge/` | Source of the standalone SysML v2 Bridge (Maven, Java 17); the plug-in ships the built JAR |
 | `features/` | The `edu.kit.ipd.sdq.kamp4as.feature` feature |
 | `releng/` | The update-site project built by the KAMP build |
 | `tests/` | Aggregator for the `*.tests` plug-ins |
@@ -180,7 +195,7 @@ in a diagram is also possible in the tree editor, which additionally exposes all
 ## Examples
 
 Eight example projects in `examples/` cover data exchange, the graphical editor, and the five
-analysis aspects: ARXML and SysML v2 import/export, diagram editing, ASIL decomposition, security
+analysis aspects: ARXML import/export, SysML v2 synchronization, diagram editing, ASIL decomposition, security
 classification, end-to-end timing, service-oriented architecture, and power supply. Import them
 with `File > Import > General > Existing Projects into Workspace` and point the wizard at the
 `examples/` folder. See `examples/README.md` for the individual scenarios.

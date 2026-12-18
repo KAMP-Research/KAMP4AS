@@ -498,8 +498,8 @@ else {
                               'org.eclipse.sirius', 'org.eclipse.sirius.ui',
                               'org.eclipse.sirius.diagram', 'org.eclipse.sirius.diagram.ui')
 
-        Get-ChildItem -LiteralPath $Workspace -Recurse -Filter representations.aird -ErrorAction SilentlyContinue |
-            Remove-Item -Force -ErrorAction SilentlyContinue
+        # Mitgelieferte representations.aird laesst der Generator unveraendert; der Workspace ist seit
+        # Schritt 0 leer, alte Diagramme kann es also nicht geben.
         $repExit = Invoke-Eclipsec -Exe $eclipsec -ArgList @(
             '-clean', '-nosplash', '-consoleLog',
             '-application', $repsApp, '-data', $Workspace)

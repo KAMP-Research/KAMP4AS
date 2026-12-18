@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" xmlns:reliability="http://palladiosimulator.org/PalladioComponentModel/Reliability/5.2" xmlns:seff="http://palladiosimulator.org/PalladioComponentModel/SEFF/5.2" id="_repo" entityName="my repository" repositoryDescription="Line 1&#xA;Line &quot;2&quot; */ end">
+  <components__Repository xsi:type="repository:CompositeComponent" id="_comp0" entityName="First"/>
+  <components__Repository xsi:type="repository:BasicComponent" id="_c1" entityName="action" componentType="INFRASTRUCTURE_COMPONENT">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="_p1" entityName="aName" providedInterface__OperationProvidedRole="_i1"/>
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:SinkRole" id="_sink" entityName="events" eventGroup__SinkRole="_eg"/>
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="_p2" entityName="aName" providedInterface__OperationProvidedRole="_i2"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="_r1" entityName="I.Two" requiredInterface__OperationRequiredRole="_i2"/>
+    <serviceEffectSpecifications__BasicComponent xsi:type="seff:ResourceDemandingSEFF" id="_seff1" describedService__SEFF="_sig1">
+      <steps_Behaviour xsi:type="seff:StartAction" id="_start" entityName="start" successor_AbstractAction="_call"/>
+      <steps_Behaviour xsi:type="seff:ExternalCallAction" id="_call" entityName="call" predecessor_AbstractAction="_start" successor_AbstractAction="_stop" calledService_ExternalService="_sig2" role_ExternalService="_r1">
+        <inputVariableUsages__CallAction>
+          <variableCharacterisation_VariableUsage type="BYTESIZE">
+            <specification_VariableCharacterisation specification="5 * x.BYTESIZE"/>
+          </variableCharacterisation_VariableUsage>
+        </inputVariableUsages__CallAction>
+      </steps_Behaviour>
+      <steps_Behaviour xsi:type="seff:StopAction" id="_stop" entityName="stop" predecessor_AbstractAction="_call"/>
+    </serviceEffectSpecifications__BasicComponent>
+    <passiveResource_BasicComponent id="_pool" entityName="pool">
+      <capacity_PassiveResource specification="8"/>
+    </passiveResource_BasicComponent>
+  </components__Repository>
+  <components__Repository xsi:type="repository:CompositeComponent" id="_comp1" entityName="Between"/>
+  <components__Repository xsi:type="repository:BasicComponent" id="_c2" entityName="I.Two"/>
+  <components__Repository xsi:type="repository:BasicComponent" id="_c3">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="_p3" entityName="p" providedInterface__OperationProvidedRole="_i3"/>
+    <serviceEffectSpecifications__BasicComponent xsi:type="seff:ResourceDemandingSEFF" id="_seff3" describedService__SEFF="_sig4">
+      <steps_Behaviour xsi:type="seff:InternalAction" id="_fail" entityName="may fail">
+        <internalFailureOccurrenceDescriptions__InternalAction failureProbability="0.5" softwareInducedFailureType__InternalFailureOccurrenceDescription="_failure"/>
+      </steps_Behaviour>
+    </serviceEffectSpecifications__BasicComponent>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="_i1" entityName="IOne">
+    <signatures__OperationInterface id="_sig1" entityName="it's &lt;new&gt;" returnType__OperationSignature="_type">
+      <parameters__OperationSignature parameterName="x">
+        <dataType__Parameter xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.1"/>
+      </parameters__OperationSignature>
+    </signatures__OperationInterface>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:EventGroup" id="_eg" entityName="Events"/>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="_i2" entityName="I.Two">
+    <signatures__OperationInterface id="_sig2" entityName="Größe &#x1F697;"/>
+    <signatures__OperationInterface id="_sig3" entityName=""/>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="_i3" entityName="start">
+    <signatures__OperationInterface id="_sig4" entityName="execute"/>
+  </interfaces__Repository>
+  <failureTypes__Repository xsi:type="reliability:SoftwareInducedFailureType" id="_failure" entityName="Crash" internalFailureOccurrenceDescriptions__SoftwareInducedFailureType="//@components__Repository.4/@serviceEffectSpecifications__BasicComponent.0/@steps_Behaviour.0/@internalFailureOccurrenceDescriptions__InternalAction.0"/>
+  <dataTypes__Repository xsi:type="repository:CollectionDataType" id="_type" entityName="List"/>
+</repository:Repository>

@@ -1,28 +1,52 @@
-# KAMP4AS Documentation
+# KAMP4AS — Dokumentation
 
-User documentation for KAMP4AS, the change-propagation and maintainability analysis for automotive
-E/E architectures.
+Benutzerdokumentation zu **KAMP4AS**, der Änderungsausbreitungs- und Wartbarkeitsanalyse für
+automobile E/E-Architekturen.
 
-| File | Content |
+## Inhalt
+
+| Datei / Ordner | Inhalt |
 | --- | --- |
-| `KAMP4AS-User-Manual.md` | The user manual (English): overview, import and export, deployment, maintainability analysis |
-| `KAMP4AS-Benutzerhandbuch.md` | German version of the user manual |
-| `KAMP4AS-Project-Overview.docx` | Project overview: metamodels, mapping rules, roundtrip, analysis. Press F9 after opening to update the table of contents |
-| `KAMP4AS-Project-Overview.pptx` | Slide deck (25 slides) on the import pipeline, example network, deployment, and export cycle, with tool screenshots |
-| `images/` | Figures referenced by the manual |
+| `KAMP4AS-Benutzerhandbuch.md` | Das Handbuch (deutsch): Überblick, Import und Export, Deployment, Wartbarkeitsanalyse |
+| `KAMP4AS-User-Manual.md` | Englische Übersetzung des Benutzerhandbuchs (Anwendungssicht) |
+| `KAMP4AS-Project-Overview.docx` | Projektvorstellung aus Gesamtsicht (englisch, FZI-Textvorlage): Metamodelle, Abbildungsregeln, Roundtrip, Analyse. Inhaltsverzeichnis nach dem Öffnen mit F9 aktualisieren |
+| `KAMP4AS-Project-Overview.pptx` | Präsentation aus Gesamtsicht (englisch, 26 Folien: Diagramme zu ARXML-Import, Beispielnetz, Deployment und Export-Zyklus plus Tool-Screenshots (Editor, SysML v2 Bridge, Arrange All, Arbeitsplan, Beispielprojekte), FZI-Folienmaster) |
+| `images/` | Abbildungen von Handbuch und Präsentation; `images/Screenshots.md` beschreibt jede einzelne |
+| `D_COM_VorlageTextdokument.docx` | FZI-Vorlage für Textdokumente (Titelblock, Überschriftenebenen, Bildunterschriften, Tabellen) |
+| `P_COM_Folienmaster.pptx` | FZI-Folienmaster für Präsentationen |
 
-## The Manual
+## Das Handbuch
 
-`KAMP4AS-User-Manual.md` is written for users rather than developers and follows the actual
-workflow:
+`KAMP4AS-Benutzerhandbuch.md` richtet sich an Anwender, nicht an Entwickler, und folgt dem
+tatsächlichen Arbeitsablauf:
 
-1. **Overview** — what KAMP4AS is for, the six model files of a project, the working environment,
-   and the eight example projects
-2. **Import and export** — ARXML (AUTOSAR Classic) and SysML v2 in both directions, including the
-   roundtrip and its limitations
-3. **Deployment** — the three mapping types (allocation, signal mapping, service mapping) and how
-   to work in the diagram as well as in the tree editor
-4. **Maintainability analysis** — from the seed modification through the propagation paths to the
-   work plan
+1. **Überblick** — wozu KAMP4AS dient, die sechs Modelldateien eines Projekts, die
+   Arbeitsumgebung und die acht Beispielprojekte
+2. **Import und Export** — ARXML (AUTOSAR Classic) importieren und exportieren, SysML v2 und die
+   Modelle in beide Richtungen abgleichen
+3. **Deployment** — die drei Zuordnungsarten (Allocation, Signal Mapping, Service Mapping) und die
+   Arbeit im Diagramm wie im Baumeditor
+4. **Wartbarkeitsanalyse** — von der Saatänderung über die Ausbreitungspfade zum Arbeitsplan
 
-The example projects the manual refers to are in [`../examples`](../examples).
+Struktur und Gliederungstiefe orientieren sich an der FZI-Textdokumentvorlage, sodass sich das
+Dokument ohne Umbau in das Word-Layout überführen lässt.
+
+## Abbildungen
+
+Die Bilder liegen in `images/` und sind in beiden Handbüchern verlinkt. **`images/Screenshots.md`**
+nennt zu jedem Bild Dateiname, Verwendung und Motiv: 22 Bilder für das Handbuch, 6 weitere für die
+Präsentation.
+
+Wer ein Bild unter gleichem Namen ersetzt, aktualisiert damit die Handbücher. Word-Dokument und
+Präsentation enthalten eigene Kopien und sind von Hand nachzuziehen.
+
+## Die drei Repositories
+
+| Repository | Inhalt |
+| --- | --- |
+| [kamp4as](https://se-gitlab.fzi.de/shift2sdv/kamp4as) | Quellcode: Metamodelle, Analyse, Editoren, ARXML-Import/Export, SysML v2 Bridge, Beispielprojekte |
+| [kamp4as-setup](https://se-gitlab.fzi.de/shift2sdv/kamp4as-setup) | Setup-Paket: Skript, Update-Site, Beispiele — richtet eine fertige Eclipse-Instanz ein |
+| **kamp4as-documentation** *(dieses Repo)* | Benutzerhandbuch, Vorlagen, Abbildungen |
+
+Wer KAMP4AS ausprobieren möchte, beginnt am besten mit dem Setup-Repo und liest das Handbuch
+parallel dazu.

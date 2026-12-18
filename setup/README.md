@@ -52,7 +52,7 @@ Start it manually later with `.\eclipse\eclipse.exe` (Windows) or `./eclipse/ecl
 | 5 | **Example projects** are copied into the workspace and imported headlessly |
 | 6 | **Installation** — Palladio, KAMP/KAMP4IS, and KAMP4AS via the p2 director |
 | 6b | **Xtext correction** — disables Java 21 strays, switches rolling update sites off |
-| 7 | **Diagrams** — the Sirius representations are created and laid out headlessly |
+| 7 | **Diagrams** — the Sirius representations are created and laid out headlessly; diagrams shipped with a project are kept |
 
 Step 6 deliberately runs *after* the import: the dropins reconciler would otherwise overwrite
 `bundles.info`, leaving the KAMP4AS metamodels unregistered when the models are opened.
@@ -98,6 +98,9 @@ scenario, manageable chain of effects, complete work plan. You can open
   or the individual diagram),
 - all models in the **tree editor** with the full attribute view,
 - the **work plan** via `KAMP4AS Analysis > Derive KAMP4AS Work Plan` in the context menu.
+
+`example.sysmlv2` shows the SysML v2 Bridge: right-click `vehicle.sysml` and choose a direction from the
+`SysML v2 Bridge` submenu.
 
 The user manual is in [`../documentation`](../documentation).
 

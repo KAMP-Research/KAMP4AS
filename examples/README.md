@@ -12,7 +12,7 @@ modification it is built around.
 | Project | Scenario |
 | --- | --- |
 | `edu.kit.ipd.sdq.kamp4as.example.arxml` | AUTOSAR Classic model imported from ARXML, including the source ARXML file |
-| `edu.kit.ipd.sdq.kamp4as.example.sysml` | E/E architecture imported from SysML v2, including the source model |
+| `edu.kit.ipd.sdq.kamp4as.example.sysmlv2` | Complete vehicle kept in sync with a standard SysML v2 model, including the source model and diagrams |
 | `edu.kit.ipd.sdq.kamp4as.example.diagram` | Sirius diagrams for the hardware and deployment viewpoints |
 | `edu.kit.ipd.sdq.kamp4as.example.soa` | Service-oriented architecture on AUTOSAR Adaptive with SOME/IP services |
 | `edu.kit.ipd.sdq.kamp4as.example.timing` | End-to-end timing chain across bus and gateway hops |

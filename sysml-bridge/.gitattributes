@@ -1,0 +1,7 @@
+* text=auto
+# The tests compare texts exactly.
+*.sysml text eol=lf
+*.repository text eol=lf
+*.sh text eol=lf
+*.jar binary
+*.zip binary

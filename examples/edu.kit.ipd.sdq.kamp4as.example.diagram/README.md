@@ -1,27 +1,24 @@
-# KAMP4AS — Diagramm-Demo (grafischer Editor)
+# KAMP4AS — Beispielprojekt Diagramm (grafischer Editor)
 
-Dieses Projekt enthält **nur eine eigenständige `hardware.xmi`** (kein `deployment.xmi`, kein PCM) —
-gedacht als sauberer Einstieg für den grafischen Sirius-Editor. Weil hier keine PCM-Modelle geladen
-werden, tritt der `AssemblyContext`-Metamodellkonflikt nicht auf, den ein voll bestücktes
-Szenario-/Import-Projekt beim Öffnen als Modeling-Project verursachen kann.
+Dieses Projekt enthält nur eine `hardware.xmi`, kein Deployment und keine Software. Es ist der einfachste
+Einstieg in den grafischen Editor.
+
+Das Modell zeigt einen kleinen E/E-Verbund: DCU (ADAS), ECU (Radar), Sensor (Kamera) und Aktor (Bremse),
+Busse CAN, CAN FD und Automotive Ethernet sowie ein zentrales Gateway. Im Diagramm erscheinen Knoten
+blau, Busse grün und das Gateway orange. Die Palette bietet die Werkzeuge zum Anlegen.
 
 ## Diagramm öffnen
 
-1. Sicherstellen, dass `…design` (der Sirius-Viewpoint) im Workspace liegt — Sirius erkennt die
-   `.odesign` automatisch, keine Registrierung nötig.
-2. Rechtsklick auf dieses Projekt → **Configure → Convert to Modeling Project**.
-3. **Viewpoints Selection** → **„KAMP4AS Hardware"** aktivieren.
-4. Im Model Explorer `hardware.xmi` → Wurzel `EEArchitecture` → Rechtsklick →
-   **New Representation → „E/E Architecture"**.
+1. **Window → Perspective → Open Perspective → Other… → Modeling**
+2. `representations.aird` aufklappen und das Diagramm doppelklicken.
 
-Das Modell zeigt einen kleinen E/E-Verbund: DCU (ADAS), ECU (Radar), Sensor (Kamera),
-Aktor (Bremse); Busse CAN / CAN-FD / Automotive-Ethernet; ein zentrales Gateway. Im Diagramm
-erscheinen Knoten (blau), Busse (grün) und das Gateway (orange) samt Anbindungs- und
-Gateway-Routing-Kanten; die Palette bietet die Erstellungswerkzeuge.
+## Diagramm neu anlegen
 
-## Für echte Modelle
+Nötig, wenn das Projekt ohne Setup-Skript importiert wurde und noch keine `representations.aird` enthält:
 
-Sobald du eine `hardware.xmi` aus einem Import oder Szenario grafisch bearbeiten willst und das
-Projekt auch `deployment.xmi` enthält: entweder im **inneren Eclipse** arbeiten (dort ist das
-generierte Deployment-Paket registriert, sodass PCM nicht dynamisch nachgeladen wird) — oder die
-`hardware.xmi` isoliert (wie hier) in ein eigenes Modeling-Project legen.
+1. Rechtsklick auf das Projekt → **Configure → Remove Modeling Project Nature**, danach
+   **Configure → Convert to Modeling Project**. Dabei entsteht `representations.aird`.
+2. Rechtsklick auf das Projekt → **Viewpoints Selection** → **KAMP4AS Hardware** anhaken.
+3. Rechtsklick auf das Projekt → **Create Representation** → **E/E Architecture** → *Next* → *Finish*.
+
+Für Projekte mit Software und Deployment gilt dasselbe. Dort kommt die Sicht **KAMP4AS Deployment** hinzu.

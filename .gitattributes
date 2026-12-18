@@ -17,4 +17,5 @@ plugin.xml      text eol=lf
 # Binary assets
 *.png           binary
 *.docx          binary
+*.jar           binary
 *.pptx          binary

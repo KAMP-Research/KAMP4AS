@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system:System xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:system="http://palladiosimulator.org/PalladioComponentModel/System/5.2"
+    xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2"
+    id="SYS_TimingVehicle" entityName="TimingVehicle_System">
+  <assemblyContexts__ComposedStructure id="AC_PerceptionSW" entityName="AC_PerceptionSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_PerceptionSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_FusionSW" entityName="AC_FusionSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_FusionSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_BrakeSW" entityName="AC_BrakeSW">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_BrakeSW"/>
+  </assemblyContexts__ComposedStructure>
+</system:System>

@@ -7,7 +7,7 @@
 
 ## Ablauf
 
-1. Rechtsklick auf **`system.arxml`** → **„Modelle in KAMP importieren"**. Es entstehen:
+1. Rechtsklick auf **`system.arxml`** → **„Import ARXML into KAMP4AS"**. Es entstehen:
    - `hardware.xmi` — die 7 ECUs (mit Default-Kapazität/Leistung), 4 Busse, 8 Signale, Ports;
    - `software.repository` + `software.system` — Komponenten `RadarDriver`, `CameraDriver`,
      `SensorFusion`, `BrakeController`, `SteeringController`, `BodyController` mit Interfaces
@@ -15,8 +15,8 @@
    - `system.roundtrip` — von KAMP nicht abgebildete Details (das `Pdus`-Paket wörtlich, Signal-Bitlängen).
 2. **Deployment:** `deployment.xmi` ist bereits mit den 6 Allocations (SWC→ECU) und zwei
    SignalMappings gefüllt. Alternativ im Editor (`hardware.xmi`, `software.system`, `deployment.xmi` in
-   **einer** Sirius-Session; Viewpoint **„KAMP4AS Deployment"**) mit **„SW auf HW allozieren"** ziehen.
-3. Rechtsklick auf den **Projektordner** → **KAMP4AS Analysis → Derive KAMP4AS workplan**.
+   **einer** Sirius-Session; Viewpoint **„KAMP4AS Deployment"**) mit **„Allocate Component to Host"** ziehen.
+3. Rechtsklick auf den **Projektordner** → **KAMP4AS Analysis → Derive KAMP4AS Work Plan**.
 
 Der Seed (`modificationmarks.xmi`): `ECU_Radar` ersetzt + Signal `RadarObjects` `semanticChange` —
 löst HW-Ausbreitung (→ `ECU_ADAS`, `CAN_ADAS`) und über das SignalMapping die KAMP4IS-SW-Delegation
@@ -24,6 +24,6 @@ löst HW-Ausbreitung (→ `ECU_ADAS`, `CAN_ADAS`) und über das SignalMapping di
 
 ## Export (Round-trip)
 
-Rechtsklick auf **`system.arxml`** → **„Aus KAMP nach ARXML exportieren"** schreibt
+Rechtsklick auf **`system.arxml`** → **„Export KAMP4AS to ARXML"** schreibt
 `system-export.arxml` aus den aktuellen KAMP-Modellen — **inklusive Deployment** (6
 `SWC-TO-ECU-MAPPING`s); das aus `system.roundtrip` erhaltene `Pdus`-Paket wird wieder eingefügt.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ashw:EEArchitecture xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" entityName="X">
+  <nodeRepository entityName="Nodes">
+    <nodes xsi:type="ashw:ECU" entityName="ECU"><ports entityName="Port" node="//@nodeRepository/@nodes.0" bus="//@busRepository/@buses.0"/></nodes>
+    <nodes xsi:type="ashw:ECU" entityName="ECU"><ports entityName="Port" node="//@nodeRepository/@nodes.1" bus="//@busRepository/@buses.0"/></nodes>
+    <nodes xsi:type="ashw:DCU" id="D" entityName="DCU" managedEcus="//@nodeRepository/@nodes.1"/>
+  </nodeRepository>
+  <busRepository>
+    <buses xsi:type="ashw:CanBus" entityName="CAN" attachedNodes="//@nodeRepository/@nodes.0 //@nodeRepository/@nodes.1"/>
+    <buses xsi:type="ashw:CanBus" attachedNodes="D"/>
+  </busRepository>
+  <gatewayRepository/>
+  <signalRepository><signals entityName="S" carriedBy="//@busRepository/@buses.0" senderPort="//@nodeRepository/@nodes.0/@ports.0" receiverPorts="//@nodeRepository/@nodes.1/@ports.0"/></signalRepository>
+  <harnessRepository/>
+</ashw:EEArchitecture>

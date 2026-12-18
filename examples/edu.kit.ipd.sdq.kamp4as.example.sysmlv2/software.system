@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system:System xmlns:composition="http://palladiosimulator.org/PalladioComponentModel/Core/Composition/5.2" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" xmlns:system="http://palladiosimulator.org/PalladioComponentModel/System/5.2" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" id="SYS_software" entityName="software">
+  <assemblyContexts__ComposedStructure id="AC_perception" entityName="perception">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_PerceptionSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_brakes" entityName="brakes">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_BrakeSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_steering" entityName="steering">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_SteeringSW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_body" entityName="body">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_BodySW"/>
+  </assemblyContexts__ComposedStructure>
+  <assemblyContexts__ComposedStructure id="AC_central" entityName="central">
+    <encapsulatedComponent__AssemblyContext xsi:type="repository:BasicComponent" href="software.repository#CMP_GatewaySW"/>
+  </assemblyContexts__ComposedStructure>
+  <connectors__ComposedStructure xsi:type="composition:AssemblyConnector" id="CON_brakes_perception" entityName="Connector brakes -&gt; perception" requiringAssemblyContext_AssemblyConnector="AC_brakes" providingAssemblyContext_AssemblyConnector="AC_perception">
+    <requiredRole_AssemblyConnector href="software.repository#RR_BrakeSW_IObstacles"/>
+    <providedRole_AssemblyConnector href="software.repository#PR_PerceptionSW_IObstacles"/>
+  </connectors__ComposedStructure>
+  <connectors__ComposedStructure xsi:type="composition:AssemblyConnector" id="CON_steering_perception" entityName="Connector steering -&gt; perception" requiringAssemblyContext_AssemblyConnector="AC_steering" providingAssemblyContext_AssemblyConnector="AC_perception">
+    <requiredRole_AssemblyConnector href="software.repository#RR_SteeringSW_IObstacles"/>
+    <providedRole_AssemblyConnector href="software.repository#PR_PerceptionSW_IObstacles"/>
+  </connectors__ComposedStructure>
+  <connectors__ComposedStructure xsi:type="composition:AssemblyConnector" id="CON_central_brakes" entityName="Connector central -&gt; brakes" requiringAssemblyContext_AssemblyConnector="AC_central" providingAssemblyContext_AssemblyConnector="AC_brakes">
+    <requiredRole_AssemblyConnector href="software.repository#RR_GatewaySW_IBrakeCmd"/>
+    <providedRole_AssemblyConnector href="software.repository#PR_BrakeSW_IBrakeCmd"/>
+  </connectors__ComposedStructure>
+  <connectors__ComposedStructure xsi:type="composition:AssemblyConnector" id="CON_central_steering" entityName="Connector central -&gt; steering" requiringAssemblyContext_AssemblyConnector="AC_central" providingAssemblyContext_AssemblyConnector="AC_steering">
+    <requiredRole_AssemblyConnector href="software.repository#RR_GatewaySW_ISteerCmd"/>
+    <providedRole_AssemblyConnector href="software.repository#PR_SteeringSW_ISteerCmd"/>
+  </connectors__ComposedStructure>
+  <connectors__ComposedStructure xsi:type="composition:AssemblyConnector" id="CON_central_body" entityName="Connector central -&gt; body" requiringAssemblyContext_AssemblyConnector="AC_central" providingAssemblyContext_AssemblyConnector="AC_body">
+    <requiredRole_AssemblyConnector href="software.repository#RR_GatewaySW_IDoorStatus"/>
+    <providedRole_AssemblyConnector href="software.repository#PR_BodySW_IDoorStatus"/>
+  </connectors__ComposedStructure>
+</system:System>

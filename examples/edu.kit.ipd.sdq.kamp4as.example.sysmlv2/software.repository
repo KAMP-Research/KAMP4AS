@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repository:Repository xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" id="REPO_VehicleSystem" entityName="VehicleSystem">
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_PerceptionSW" entityName="PerceptionSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_PerceptionSW_IObstacles" entityName="obstacles" providedInterface__OperationProvidedRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BrakeSW" entityName="BrakeSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_BrakeSW_IBrakeCmd" entityName="brake" providedInterface__OperationProvidedRole="IF_IBrakeCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_BrakeSW_IObstacles" entityName="obstacles" requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_SteeringSW" entityName="SteeringSW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_SteeringSW_ISteerCmd" entityName="steer" providedInterface__OperationProvidedRole="IF_ISteerCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_SteeringSW_IObstacles" entityName="obstacles" requiredInterface__OperationRequiredRole="IF_IObstacles"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_BodySW" entityName="BodySW">
+    <providedRoles_InterfaceProvidingEntity xsi:type="repository:OperationProvidedRole" id="PR_BodySW_IDoorStatus" entityName="doors" providedInterface__OperationProvidedRole="IF_IDoorStatus"/>
+  </components__Repository>
+  <components__Repository xsi:type="repository:BasicComponent" id="CMP_GatewaySW" entityName="GatewaySW">
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_GatewaySW_IBrakeCmd" entityName="brake" requiredInterface__OperationRequiredRole="IF_IBrakeCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_GatewaySW_ISteerCmd" entityName="steer" requiredInterface__OperationRequiredRole="IF_ISteerCmd"/>
+    <requiredRoles_InterfaceRequiringEntity xsi:type="repository:OperationRequiredRole" id="RR_GatewaySW_IDoorStatus" entityName="doors" requiredInterface__OperationRequiredRole="IF_IDoorStatus"/>
+  </components__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IObstacles" entityName="IObstacles">
+    <signatures__OperationInterface id="SIG_publishObstacles" entityName="publishObstacles">
+      <parameters__OperationSignature parameterName="obstacles" modifier__Parameter="in" dataType__Parameter="DT_ObstacleList"/>
+    </signatures__OperationInterface>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IBrakeCmd" entityName="IBrakeCmd">
+    <signatures__OperationInterface id="SIG_sendBrakeCmd" entityName="sendBrakeCmd">
+      <parameters__OperationSignature parameterName="deceleration" modifier__Parameter="in">
+        <dataType__Parameter xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.3"/>
+      </parameters__OperationSignature>
+      <returnType__OperationSignature xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.2"/>
+    </signatures__OperationInterface>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_ISteerCmd" entityName="ISteerCmd">
+    <signatures__OperationInterface id="SIG_sendSteerCmd" entityName="sendSteerCmd">
+      <parameters__OperationSignature parameterName="angle" modifier__Parameter="in">
+        <dataType__Parameter xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.3"/>
+      </parameters__OperationSignature>
+    </signatures__OperationInterface>
+  </interfaces__Repository>
+  <interfaces__Repository xsi:type="repository:OperationInterface" id="IF_IDoorStatus" entityName="IDoorStatus">
+    <signatures__OperationInterface id="SIG_publishDoorStatus" entityName="publishDoorStatus">
+      <parameters__OperationSignature parameterName="locked" modifier__Parameter="in">
+        <dataType__Parameter xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.2"/>
+      </parameters__OperationSignature>
+    </signatures__OperationInterface>
+  </interfaces__Repository>
+  <dataTypes__Repository xsi:type="repository:CompositeDataType" id="DT_Obstacle" entityName="Obstacle">
+    <innerDeclaration_CompositeDataType entityName="distanceM">
+      <datatype_InnerDeclaration xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.3"/>
+    </innerDeclaration_CompositeDataType>
+    <innerDeclaration_CompositeDataType entityName="relativeSpeed">
+      <datatype_InnerDeclaration xsi:type="repository:PrimitiveDataType" href="pathmap://PCM_MODELS/PrimitiveTypes.repository#//@dataTypes__Repository.3"/>
+    </innerDeclaration_CompositeDataType>
+  </dataTypes__Repository>
+  <dataTypes__Repository xsi:type="repository:CollectionDataType" id="DT_ObstacleList" entityName="ObstacleList" innerType_CollectionDataType="DT_Obstacle"/>
+</repository:Repository>

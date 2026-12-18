@@ -10,6 +10,7 @@ import java.util.Set;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IProjectDescription;
+import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.emf.common.util.URI;
@@ -41,7 +42,8 @@ import org.eclipse.sirius.viewpoint.description.Viewpoint;
 
 /**
  * Headless-Erzeugung der KAMP4AS-Diagramme (representations.aird) inkl. einfacher Anordnung, in allen
- * Workspace-Projekten mit hardware.xmi (und optional deployment.xmi).
+ * Workspace-Projekten mit hardware.xmi (und optional deployment.xmi). Projekte, die schon eine
+ * representations.aird mitbringen, bleiben unveraendert.
  * Aufruf: eclipsec -nosplash -application kamp4as.reptools.create -data &lt;workspace&gt;
  */
 public class CreateRepsApp implements IApplication {
@@ -54,9 +56,18 @@ public class CreateRepsApp implements IApplication {
     public Object start(IApplicationContext context) throws Exception {
         final List<IProject> targets = new ArrayList<>();
         for (final IProject project : ResourcesPlugin.getWorkspace().getRoot().getProjects()) {
-            if (project.isOpen() && project.findMember("hardware.xmi") != null) {
-                targets.add(project);
+            if (!project.isOpen()) {
+                continue;
             }
+            project.refreshLocal(IResource.DEPTH_ONE, monitor);
+            if (project.findMember("hardware.xmi") == null) {
+                continue;
+            }
+            if (project.findMember("representations.aird") != null) {
+                System.out.println("Diagramme vorhanden, bleiben unveraendert: " + project.getName());
+                continue;
+            }
+            targets.add(project);
         }
 
         // Modeling-Natur voruebergehend entfernen: sonst reagiert der Sirius-UI-Resource-Listener der

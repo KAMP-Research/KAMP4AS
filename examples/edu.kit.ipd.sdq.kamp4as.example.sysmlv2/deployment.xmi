@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<asdep:ASDeployment xmlns:asdep="http://sdq.ipd.kit.edu/kamp4as/deployment/1.0" xmlns:ashw="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" xmlns:composition="http://palladiosimulator.org/PalladioComponentModel/Core/Composition/5.2" xmlns:repository="http://palladiosimulator.org/PalladioComponentModel/Repository/5.2" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" entityName="deployment">
+  <allocations entityName="A_PerceptionSW_DCU_ADAS">
+    <assemblyContext xsi:type="composition:AssemblyContext" href="software.system#AC_perception"/>
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+  </allocations>
+  <allocations entityName="A_GatewaySW_DCU_ADAS">
+    <assemblyContext xsi:type="composition:AssemblyContext" href="software.system#AC_central"/>
+    <host xsi:type="ashw:DCU" href="hardware.xmi#DCU_ADAS"/>
+  </allocations>
+  <allocations entityName="A_BrakeSW_ECU_Brake">
+    <assemblyContext xsi:type="composition:AssemblyContext" href="software.system#AC_brakes"/>
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Brake"/>
+  </allocations>
+  <allocations entityName="A_SteeringSW_ECU_Steering">
+    <assemblyContext xsi:type="composition:AssemblyContext" href="software.system#AC_steering"/>
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Steering"/>
+  </allocations>
+  <allocations entityName="A_BodySW_ECU_Body">
+    <assemblyContext xsi:type="composition:AssemblyContext" href="software.system#AC_body"/>
+    <host xsi:type="ashw:ECU" href="hardware.xmi#ECU_Body"/>
+  </allocations>
+  <signalMappings entityName="M_BrakeCommand">
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_sendBrakeCmd"/>
+    <signal href="hardware.xmi#BrakeCommand"/>
+  </signalMappings>
+  <signalMappings entityName="M_DoorLock">
+    <softwareCommunication xsi:type="repository:OperationSignature" href="software.repository#SIG_publishDoorStatus"/>
+    <signal href="hardware.xmi#DoorLock"/>
+  </signalMappings>
+</asdep:ASDeployment>

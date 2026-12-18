@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="hardware" nsURI="http://sdq.ipd.kit.edu/kamp4as/hardware/1.0" nsPrefix="ashw">
+
+  <!-- ===== Basistypen (analog basic.ecore in KAMP4APS) ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="Identifier" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" iD="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NamedElement" abstract="true" eSuperTypes="#//Identifier">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="entityName"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Entity" abstract="true" eSuperTypes="#//NamedElement"/>
+
+  <!-- ===== Safety (ISO 26262): ASIL-Einstufung fuer Knoten und Signale ===== -->
+  <eClassifiers xsi:type="ecore:EEnum" name="AsilLevel">
+    <eLiterals name="QM"/>
+    <eLiterals name="A" value="1"/>
+    <eLiterals name="B" value="2"/>
+    <eLiterals name="C" value="3"/>
+    <eLiterals name="D" value="4"/>
+  </eClassifiers>
+
+  <!-- ===== Cybersecurity (ISO/SAE 21434): CAL-Einstufung (Cybersecurity Assurance Level) ===== -->
+  <eClassifiers xsi:type="ecore:EEnum" name="CalLevel">
+    <eLiterals name="QM"/>
+    <eLiterals name="CAL1" value="1"/>
+    <eLiterals name="CAL2" value="2"/>
+    <eLiterals name="CAL3" value="3"/>
+    <eLiterals name="CAL4" value="4"/>
+  </eClassifiers>
+
+  <!-- ===== Serviceorientierte Kommunikation (AUTOSAR Adaptive): Bindungsart + Operationsart ===== -->
+  <eClassifiers xsi:type="ecore:EEnum" name="ServiceBinding">
+    <eLiterals name="SOME_IP"/>
+    <eLiterals name="DDS" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ServiceOperationKind">
+    <eLiterals name="METHOD"/>
+    <eLiterals name="EVENT" value="1"/>
+    <eLiterals name="FIELD" value="2"/>
+  </eClassifiers>
+
+  <!-- ===== Wurzel + Repositories ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="EEArchitecture" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nodeRepository" containment="true"
+        lowerBound="1" eType="#//NodeRepository"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="busRepository" containment="true"
+        lowerBound="1" eType="#//BusRepository"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gatewayRepository" containment="true"
+        lowerBound="1" eType="#//GatewayRepository"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signalRepository" containment="true"
+        lowerBound="1" eType="#//SignalRepository"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="harnessRepository" containment="true"
+        lowerBound="1" eType="#//HarnessRepository"/>
+    <!-- lowerBound=0: aeltere Instanzmodelle ohne Energiebordnetz bleiben gueltig -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="powerRepository" containment="true"
+        eType="#//PowerRepository"/>
+    <!-- lowerBound=0: aeltere Instanzmodelle ohne serviceorientierte Kommunikation bleiben gueltig -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="serviceRepository" containment="true"
+        eType="#//ServiceRepository"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="NodeRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nodes" upperBound="-1"
+        containment="true" eType="#//HwNode"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BusRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="buses" upperBound="-1"
+        containment="true" eType="#//Bus"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="GatewayRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gateways" upperBound="-1"
+        containment="true" eType="#//Gateway"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SignalRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="signals" upperBound="-1"
+        containment="true" eType="#//Signal"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HarnessRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="segments" upperBound="-1"
+        containment="true" eType="#//HarnessSegment"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PowerRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="rails" upperBound="-1"
+        containment="true" eType="#//PowerRail"/>
+  </eClassifiers>
+
+  <!-- ===== Knoten: ECU + DCU + Sensorik/Aktorik =====
+       asil: Safety-Einstufung des Knotens; powerConsumptionWatts: Bedarf am Energiebordnetz. -->
+  <eClassifiers xsi:type="ecore:EClass" name="HwNode" abstract="true" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ports" upperBound="-1"
+        containment="true" eType="#//Port"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="asil" eType="#//AsilLevel"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="powerConsumptionWatts"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ECU" eSuperTypes="#//HwNode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cpuCapacity"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="memoryCapacity"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DCU" eSuperTypes="#//HwNode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="domain"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="managedEcus" upperBound="-1"
+        eType="#//ECU"/>
+  </eClassifiers>
+  <!-- Smart-Sensor/Aktor als eigenstaendige Busteilnehmer (z. B. Kamera an Automotive Ethernet,
+       Bremsaktor an FlexRay). dataRateBitsPerSecond geht in die Buslast ein. -->
+  <eClassifiers xsi:type="ecore:EClass" name="Sensor" eSuperTypes="#//HwNode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sensorType"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dataRateBitsPerSecond"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Actuator" eSuperTypes="#//HwNode">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="actuatorType"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+
+  <!-- ===== Busse (abstrakt + Protokollfamilien); Refinement 2: numerische Buslast ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="Bus" abstract="true" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="baudrate"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="currentBusLoad"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxBusLoad" defaultValueLiteral="0.8"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="attachedNodes" upperBound="-1"
+        eType="#//HwNode"/>
+    <!-- Cybersecurity: Vertrauenszone/Trust-Boundary des Busses (z. B. "trusted", "untrusted",
+         "external"). Leer = keine dedizierte Zone. Wird von SecurityValidation ausgewertet. -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="securityZone"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CanBus" eSuperTypes="#//Bus"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CanFdBus" eSuperTypes="#//Bus"/>
+  <eClassifiers xsi:type="ecore:EClass" name="FlexRayBus" eSuperTypes="#//Bus"/>
+  <eClassifiers xsi:type="ecore:EClass" name="LinBus" eSuperTypes="#//Bus"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AutomotiveEthernetBus" eSuperTypes="#//Bus"/>
+
+  <!-- ===== Gateway; Refinement 3: explizite Routen ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="Gateway" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="connectedBuses" upperBound="-1"
+        eType="#//Bus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="routedPaths" upperBound="-1"
+        containment="true" eType="#//SignalPath"/>
+    <!-- E2E-Timing: Store-and-Forward-Verzoegerung des Gateways (ms) je Hop; geht in die
+         Ende-zu-Ende-Latenz eines ueber dieses Gateway gerouteten Signals ein. -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="forwardingLatencyMs"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+
+  <!-- ===== Ports / Signale / Routen (HW<->SW-Pivot: Signal) ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="Port" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="node" lowerBound="1" eType="#//HwNode"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bus" eType="#//Bus"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Signal" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="payloadBytes"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <!-- Zykluszeit in ms (0 = unbekannt -> BusLoadAnalysis nutzt die nominale Rate) -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cycleTimeMs"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="asil" eType="#//AsilLevel"/>
+    <!-- Cybersecurity (ISO/SAE 21434): geforderte CAL-Stufe des Signals; authentic = SecOC/MAC
+         (Authentizitaet/Integritaet) erforderlich; confidential = Verschluesselung erforderlich. -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cal" eType="#//CalLevel"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="authentic"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="confidential"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <!-- E2E-Timing: Ende-zu-Ende-Frist (ms) ueber den gesamten Pfad (0 = keine Frist). -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLatencyMs"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="carriedBy" eType="#//Bus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="senderPort" eType="#//Port"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="receiverPorts" upperBound="-1"
+        eType="#//Port"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="path" eType="#//SignalPath"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SignalPath" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hops" upperBound="-1"
+        ordered="true" eType="#//Bus"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gateways" upperBound="-1"
+        ordered="true" eType="#//Gateway"/>
+  </eClassifiers>
+
+  <!-- ===== Kabelbaum ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="HarnessSegment" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="connector"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="connects" upperBound="-1" eType="#//Port"/>
+  </eClassifiers>
+
+  <!-- ===== Energiebordnetz: Versorgungspfad (z. B. KL30/KL15-Kreis) mit Budget ===== -->
+  <eClassifiers xsi:type="ecore:EClass" name="PowerRail" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="voltage" defaultValueLiteral="12.0"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxPowerWatts"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fuseRatingAmps"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="suppliedNodes" upperBound="-1"
+        eType="#//HwNode"/>
+  </eClassifiers>
+
+  <!-- ===== Serviceorientierte Kommunikation (AUTOSAR Adaptive / SOME-IP, DDS) =====
+       Ergaenzt die signalorientierte (Classic) Sicht: Ein Dienst (ServiceInterface) mit
+       Methoden/Events/Fields wird von einem Knoten angeboten (provider) und von anderen
+       konsumiert (consumers), gebunden an einen (i. d. R. Automotive-Ethernet-)Bus. Analog
+       zum Signal ist der Dienst der HW<->SW-Pivot der Adaptive-Welt. -->
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceRepository" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="services" upperBound="-1"
+        containment="true" eType="#//ServiceInterface"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="instances" upperBound="-1"
+        containment="true" eType="#//ServiceInstance"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceInterface" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="serviceId"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="majorVersion"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minorVersion"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="operations" upperBound="-1"
+        containment="true" eType="#//ServiceOperation"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceOperation" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//ServiceOperationKind"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ServiceInstance" eSuperTypes="#//Entity">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="service" lowerBound="1"
+        eType="#//ServiceInterface"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="provider" eType="#//HwNode"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="consumers" upperBound="-1"
+        eType="#//HwNode"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="boundTo" eType="#//Bus"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="binding" eType="#//ServiceBinding"/>
+  </eClassifiers>
+
+</ecore:EPackage>

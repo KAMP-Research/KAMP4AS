@@ -2,13 +2,13 @@
 <feature
       id="edu.kit.ipd.sdq.kamp4as.feature"
       label="KAMP4AS Feature"
-      version="1.0.0.qualifier"
+      version="1.1.0.qualifier"
       provider-name="KAMP4AS">
 
    <description>
       KAMP4AS - Automotive-Erweiterung von KAMP4IS: Hardware (ECU/DCU/Bus/Gateway/Signal),
       Software-zu-Hardware-Abbildung (Deployment), hardwarespezifische Aenderungsausbreitung,
-      ARXML-/SysML-v2-Import, Export (Excel/Graph) und grafischer Sirius-Editor.
+      ARXML-Import und -Export, Abgleich mit SysML v2, Export (Excel/Graph) und grafischer Sirius-Editor.
    </description>
 
    <!-- Metamodelle (generierter EMF-Code) -->
@@ -26,7 +26,7 @@
    <!-- Analyse-Kern, Import, Export, grafischer Editor -->
    <plugin id="edu.kit.ipd.sdq.kamp4as" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
    <plugin id="edu.kit.ipd.sdq.kamp4as.arxmlimport" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
-   <plugin id="edu.kit.ipd.sdq.kamp4as.sysmlimport" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
+   <plugin id="edu.kit.ipd.sdq.kamp4as.sysmlbridge" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
    <plugin id="edu.kit.ipd.sdq.kamp4as.export" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
    <plugin id="edu.kit.ipd.sdq.kamp4as.design" download-size="0" install-size="0" version="0.0.0" unpack="false"/>
 

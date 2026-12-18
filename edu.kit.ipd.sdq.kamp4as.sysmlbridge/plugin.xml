@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.category"
+            name="KAMP4AS SysML v2 Bridge"/>
+      <command
+            id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toModels"
+            categoryId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.category"
+            name="Update KAMP4AS and Palladio Models from SysML v2"/>
+      <command
+            id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toSysml"
+            categoryId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.category"
+            name="Update SysML v2 from KAMP4AS and Palladio Models"/>
+   </extension>
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            commandId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toModels"
+            class="edu.kit.ipd.sdq.kamp4as.sysmlbridge.ui.ToModelsHandler"/>
+      <handler
+            commandId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toSysml"
+            class="edu.kit.ipd.sdq.kamp4as.sysmlbridge.ui.ToSysmlHandler"/>
+   </extension>
+   <extension point="org.eclipse.core.expressions.definitions">
+      <definition id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.sysmlFile">
+         <with variable="activeMenuSelection">
+            <count value="1"/>
+            <iterate ifEmpty="false">
+               <adapt type="org.eclipse.core.resources.IFile">
+                  <test property="org.eclipse.core.resources.name" value="*.sysml"/>
+               </adapt>
+            </iterate>
+         </with>
+      </definition>
+      <definition id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.models">
+         <with variable="activeMenuSelection">
+            <count value="1"/>
+            <iterate ifEmpty="false">
+               <or>
+                  <adapt type="org.eclipse.core.resources.IContainer"/>
+                  <adapt type="org.eclipse.core.resources.IFile">
+                     <or>
+                        <test property="org.eclipse.core.resources.name" value="*.sysml"/>
+                        <test property="org.eclipse.core.resources.name" value="*.repository"/>
+                        <test property="org.eclipse.core.resources.name" value="*.system"/>
+                        <test property="org.eclipse.core.resources.name" value="hardware.xmi"/>
+                        <test property="org.eclipse.core.resources.name" value="deployment.xmi"/>
+                     </or>
+                  </adapt>
+               </or>
+            </iterate>
+         </with>
+      </definition>
+   </extension>
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution locationURI="popup:org.eclipse.ui.popup.any?after=additions">
+         <menu
+               id="edu.kit.ipd.sdq.kamp4as.sysmlbridge.menu"
+               label="SysML v2 Bridge">
+            <command commandId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toModels">
+               <visibleWhen checkEnabled="false">
+                  <reference definitionId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.sysmlFile"/>
+               </visibleWhen>
+            </command>
+            <command commandId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.toSysml">
+               <visibleWhen checkEnabled="false">
+                  <reference definitionId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.models"/>
+               </visibleWhen>
+            </command>
+            <visibleWhen checkEnabled="false">
+               <reference definitionId="edu.kit.ipd.sdq.kamp4as.sysmlbridge.models"/>
+            </visibleWhen>
+         </menu>
+      </menuContribution>
+   </extension>
+</plugin>

@@ -24,7 +24,7 @@ import org.w3c.dom.NodeList;
 /**
  * In-memory representation of the <b>roundtrip/auxiliary model</b> ({@code roundtrip.ecore}). It
  * holds the information discarded during import so that the exporter can reconstruct the source
- * file (ARXML/SysML) as faithfully as possible:
+ * file (ARXML) as faithfully as possible:
  * <ul>
  *   <li>{@link #attributes} &ndash; preserved scalar values per KAMP element ID (e.g. AR-PACKAGE
  *       path, original signal bit length, channel name);</li>

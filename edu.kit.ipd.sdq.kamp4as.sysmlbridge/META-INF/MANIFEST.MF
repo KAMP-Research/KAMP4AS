@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: KAMP4AS SysML v2 Bridge
+Bundle-SymbolicName: edu.kit.ipd.sdq.kamp4as.sysmlbridge;singleton:=true
+Bundle-Version: 1.1.0.qualifier
+Automatic-Module-Name: edu.kit.ipd.sdq.kamp4as.sysmlbridge
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.ui.ide,
+ org.eclipse.core.runtime,
+ org.eclipse.core.resources
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-ActivationPolicy: lazy

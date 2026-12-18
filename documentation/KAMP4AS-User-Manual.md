@@ -2,8 +2,8 @@
 
 **Change Propagation and Maintainability Analysis for Automotive E/E Architectures**
 
-Version: 0.1
-Published: 2026-07-20
+Version: 0.2
+Published: 2026-12-18
 Edited by: Sebastian Weber
 
 ---
@@ -14,11 +14,12 @@ Edited by: Sebastian Weber
    1.1 [What KAMP4AS Does](#11-what-kamp4as-does)
    1.2 [The Model Landscape](#12-the-model-landscape)
    1.3 [Working Environment and Example Projects](#13-working-environment-and-example-projects)
+   1.4 [Opening and Creating Diagrams](#14-opening-and-creating-diagrams)
 2. [Import and Export](#2-import-and-export)
    2.1 [Basic Principle](#21-basic-principle)
    2.2 [ARXML (AUTOSAR Classic)](#22-arxml-autosar-classic)
    2.3 [SysML v2](#23-sysml-v2)
-   2.4 [Export](#24-export)
+   2.4 [ARXML Export](#24-arxml-export)
    2.5 [Roundtrip and Limitations](#25-roundtrip-and-limitations)
 3. [Deployment](#3-deployment)
    3.1 [Purpose of the Deployment Model](#31-purpose-of-the-deployment-model)
@@ -95,9 +96,15 @@ last two describe *what changes* and *what follows from it*.
 
 ### 1.3 Working Environment and Example Projects
 
-KAMP4AS runs in **Eclipse Modeling Tools** with Palladio, KAMP/KAMP4IS, and the KAMP4AS feature.
-Install it from the update site `https://kamp-research.github.io/KAMP/all/` via
-`Help > Install New Software...`; see the repository README for details.
+KAMP4AS runs in the **Eclipse Modeling Tools 2023-03** with Java 17, Palladio, KAMP/KAMP4IS, and the
+KAMP4AS feature. There are two ways to get there:
+
+- **By script:** the setup package creates a fully configured instance including the examples, see the
+  `README.md` in `setup/` (GitHub) or `kamp4as-setup` (GitLab).
+- **By hand:** *Help → Install New Software…* with the update site
+  `https://kamp-research.github.io/KAMP/all/`.
+
+In an existing installation, *Help → Check for Updates* fetches the latest version.
 
 Eight example projects are included. Two demonstrate data exchange, one the graphical editor,
 and five each cover one analysis aspect:
@@ -105,7 +112,7 @@ and five each cover one analysis aspect:
 | Project | Focus |
 | --- | --- |
 | `example.arxml` | ARXML import and export, ADAS multi-bus network |
-| `example.sysml` | SysML v2 import and export, multi-domain network |
+| `example.sysmlv2` | Complete vehicle in SysML v2, kept in sync in both directions |
 | `example.diagram` | Introduction to the graphical editor (hardware only) |
 | `example.safety` | ISO 26262 / ASIL, brake-by-wire |
 | `example.security` | ISO 21434 / CAL, gateway and diagnostic bus |
@@ -136,47 +143,65 @@ palette is organized by domain: *Nodes*, *Buses & Gateways*, *Signals & Connecti
 
 *Figure 5: Hardware model in the tree editor with Properties view*
 
+### 1.4 Opening and Creating Diagrams
+
+The diagrams of a project are stored in the file `representations.aird`. You work with them in the
+*Modeling* perspective (**Window → Perspective → Open Perspective → Other… → Modeling**) and its
+*Model Explorer*.
+
+**Open an existing diagram:** expand `representations.aird` and double-click the diagram.
+
+**Create a new diagram:**
+
+1. Right-click on the project → **Viewpoints Selection** and check the viewpoints you need
+2. Right-click on the project → **Create Representation**
+3. Select the diagram type, *Next*, confirm the model, *Finish*
+
+| Viewpoint | Diagram type | Shows |
+| --- | --- | --- |
+| KAMP4AS Hardware | E/E Architecture | ECUs, buses, signals, services, power, harness |
+| KAMP4AS Deployment | Deployment | Mapping of software, signals, and services |
+| Repository | Repository Diagram | Components and interfaces (Palladio) |
+| Assembly | Assembly Diagram | System with its connections (Palladio) |
+
+![Viewpoints Selection](images/18-viewpoints-selection.png)
+
+*Figure 6: Selecting the viewpoints of a project*
+
+> **Note:** If the two menu entries are missing, expand the project once first. If it does not contain a
+> `representations.aird` yet, choose **Configure → Convert to Modeling Project**. If that menu shows
+> *Remove Modeling Project Nature* instead, run this entry first and convert the project afterwards.
+
+Elements created from the palette start with a generic name and without an ID. It is best to enter both
+right away in the *Properties* view on the *Semantic* page (*Entity Name* and *ID*). References from
+`modificationmarks.xmi` and `fieldofactivity.xmi` only stay valid reliably if the element has an ID.
+
 ---
 
 ## 2 Import and Export
 
 ### 2.1 Basic Principle
 
-Hardly anyone models a vehicle architecture from scratch — it already exists, in the tools of the
-respective process. KAMP4AS therefore reads two established exchange formats and writes them back
-out as well:
+Hardly anyone models a vehicle architecture from scratch. It already exists, in the tools of the
+respective process. KAMP4AS therefore supports two established formats:
 
-- **ARXML** — the AUTOSAR Classic exchange format, typical for series development
-- **SysML v2** — the systems modeling language, typical for the early concept phase
+- **ARXML**, the AUTOSAR Classic exchange format, typical for series development
+- **SysML v2**, the systems modeling language, typical for the early concept phase
 
-Both directions are reached via the **context menu in the Project Explorer**. The naming follows
-the same pattern in both cases:
+Both are reached via the **context menu**, but they work differently:
 
-- Right-click on the source file → **"Import ARXML into KAMP4AS"** or
-  **"Import SysML v2 into KAMP4AS"**
-- Right-click on the project or model → **"Export KAMP4AS to ARXML"** or
-  **"Export KAMP4AS to SysML v2"**
+| | ARXML | SysML v2 |
+| --- | --- | --- |
+| Principle | Import and export | Two representations of the same model, kept in sync |
+| Menu | **Import ARXML into KAMP4AS**, **Export KAMP4AS to ARXML** | Submenu **SysML v2 Bridge** |
+| Scope | Hardware and software | Hardware, software, system, and deployment |
+| Existing target file | is written anew | is only changed where something differs |
+| Unmapped content | Companion file `<name>.roundtrip` | stays in the SysML file; the last common state is kept in `software.bridge.json` |
 
-The import creates not only the hardware but also the **software model in PCM** — that is,
-`software.repository` and `software.system`. The deployment deliberately remains empty: the
-mapping of software to hardware is a design decision and is made deliberately in the next step
-(Chapter 3).
-
-Under the hood, both importers follow the same deliberately two-stage **pipeline**:
-
-1. A **parser** reads the source file using plain JDK means (ARXML via DOM, SysML v2 via a text
-   parser) into a neutral intermediate model (`ImportedModel`) — this keeps the parsing logic
-   testable independently of EMF, and both formats share the same downstream processing.
-2. A **converter** turns the intermediate model into an instance of the hardware metamodel and
-   saves `hardware.xmi`; the **PCM writer** produces `software.repository` and `software.system`
-   in parallel.
-3. Everything KAMP4AS does **not** represent goes into a companion file `<name>.roundtrip` — it
-   enables the faithful export later on (Section 2.5).
-
-Important for the work that follows: the generated models use **stable, speaking IDs**
-(`CMP_<name>` for components, `IF_<name>` for interfaces, `SIG_<name>` for signatures,
-`AC_<name>` for assembly contexts). A deployment drawn later in the deployment editor references
-these IDs permanently — even after a repeated import.
+In both cases the generated models use **stable, speaking IDs** (`CMP_<name>` for components,
+`IF_<name>` for interfaces, `SIG_<name>` for signatures, `AC_<name>` for assembly contexts). References
+from the deployment, the seed modifications, and the fields of activity therefore still match after
+another import or synchronization.
 
 ### 2.2 ARXML (AUTOSAR Classic)
 
@@ -191,6 +216,15 @@ signals with PDU cycle times, and six software components with four port interfa
 3. After a short time, `hardware.xmi`, `software.repository`, and `software.system` are in the
    project
 
+The import creates not only the hardware but also the **software model in PCM**. The deployment
+deliberately remains empty: the mapping of software to hardware is a design decision and is made in
+the next step (Chapter 3).
+
+Under the hood, a **parser** reads the source file into a neutral intermediate model, a **converter**
+turns it into `hardware.xmi`, and the **PCM writer** produces `software.repository` and
+`software.system`. Everything KAMP4AS does not represent goes into the companion file
+`<name>.roundtrip` (Section 2.5).
+
 The import confirms with a summary: the number of imported ECUs, buses, signals, software
 components, and interfaces, plus the list of generated files (including the `.roundtrip`
 companion file if the source contained unmapped content). The dialog also names the next step:
@@ -199,7 +233,7 @@ folder.
 
 ![ARXML import context menu](images/06-import-menue-arxml.png)
 
-*Figure 6: Import via the context menu*
+*Figure 7: Import via the context menu*
 
 The following are taken over:
 
@@ -218,78 +252,134 @@ aspects are not derived from ARXML; they are added in the scenario after the imp
 
 ![Import result](images/07-import-ergebnis-arxml.png)
 
-*Figure 7: Generated models after the ARXML import*
+*Figure 8: Generated models after the ARXML import*
 
 ### 2.3 SysML v2
 
-The project `example.sysml` contains `system.sysml`, a multi-domain network with a pronounced
-variety of nodes: two sensors, one DCU, three ECUs, and three actuators, plus four buses, nine
-signals, and five software components with four interfaces.
+The **SysML v2 Bridge** keeps a SysML v2 file and the KAMP4AS models in the same state, in both
+directions. It reads the complete standard textual notation, including requirements, states, and your
+own definitions. Whatever is irrelevant for KAMP4AS stays untouched in the SysML file.
 
-The procedure is identical to ARXML — right-click on `system.sysml` →
-**"Import SysML v2 into KAMP4AS"**. The difference lies in the source format: SysML v2 is
-textual; the source file can be read directly and edited by hand. This makes the format
-attractive for the concept phase, when the architecture is still in flux.
+The project `example.sysmlv2` contains `vehicle.sysml`, a complete vehicle: two sensors, one DCU, three
+ECUs, and three actuators on four buses, nine signals, five software components with their connections,
+and the deployment.
 
 ![SysML source](images/10-sysml-quelle.png)
 
-*Figure 9: Textual SysML v2 source file*
+*Figure 9: The vehicle as SysML v2 text*
 
-Compared to ARXML, the SysML import additionally carries the **node kind** explicitly: whether an
-element is a sensor, actuator, ECU, DCU, or gateway is stated in the source and taken over
-directly. With ARXML, this classification must be inferred from context.
+#### From SysML v2 to the Models
 
-![SysML import context menu](images/09-import-menue-sysml.png)
+1. Right-click on the `*.sysml` file
+2. **SysML v2 Bridge → Update KAMP4AS and Palladio Models from SysML v2**
 
-*Figure 10: Importing a SysML v2 file*
+![Context menu of the SysML v2 Bridge](images/09-sysml-bridge-menue.png)
 
-### 2.4 Export
+*Figure 10: The submenu SysML v2 Bridge*
 
-The export takes the same path back: right-click on the project →
-**"Export KAMP4AS to ARXML"** or **"Export KAMP4AS to SysML v2"**. This is the way to return a
-change planned in KAMP4AS to the series-development or concept tools.
+This creates `hardware.xmi`, `software.repository`, `software.system`, and `deployment.xmi` in the same
+folder, or updates them if they already exist. A dialog lists the changes and names everything that has
+no counterpart in the models. An open diagram picks up the changes immediately.
+
+![Result of the synchronization](images/26-sysml-ergebnis.png)
+
+*Figure 11: Result after the first synchronization*
+
+After that, the work plan can be derived as usual (Chapter 4).
+
+#### From the Models back to SysML v2
+
+1. **Save** your changes in the diagram or tree editor
+2. Right-click on the project, a folder, or a model file →
+   **SysML v2 Bridge → Update SysML v2 from KAMP4AS and Palladio Models**
+
+Only the affected lines of the SysML file change. Comments, formatting, and all other content remain.
+If there is no SysML file yet, `software.sysml` is created.
+
+![Way back to SysML](images/27-sysml-rueckweg.png)
+
+*Figure 12: The ECU_Roof created in the diagram appears as one new line in the SysML file*
+
+#### If Both Sides Were Changed
+
+Changes in different places are merged. If the same value was changed differently on both sides, the
+bridge asks which side applies. Nothing is written until you decide.
+
+![Conflict dialog](images/28-sysml-konflikt.png)
+
+*Figure 13: Contradicting changes*
+
+The bridge remembers the last common state in `software.bridge.json`. This file belongs to the models
+and should be versioned together with them.
+
+#### Mapping Rules
+
+| SysML v2 | Model |
+| --- | --- |
+| outermost `package` | `Repository` |
+| `port def … :> OperationInterface`, `action` inside | Interface with signatures |
+| `part def … :> BasicComponent`, `port p : I` and `port p : ~I` | Component, provided and required role |
+| `attribute def … :> CompositeDataType` or `CollectionDataType` | Data type |
+| `part x : System`, `part` inside, `interface a.r to b.p` | System, component instance, connection |
+| `part x : EEArchitecture`, `part` typed by `ECU`, `DCU`, `Sensor`, `CanBus`, `Gateway` … | Hardware, class of the same name |
+| `port … : BusPort`, `item … : Signal` | Port, signal |
+| `part x : Deployment`, `allocate software.a to hardware.ecu` | Deployment, allocation |
+| `allocate I::operation to hardware.signal` or `… to hardware.service` | Signal mapping, service mapping |
+
+The libraries `Palladio` and `KAMP4AS`, which a model refers to with `private import KAMP4AS::*;`, come
+with the bridge. The complete description, including the command line, is in `sysml-bridge/README.md`
+(in German).
+
+### 2.4 ARXML Export
+
+The export takes the same path back: right-click on the `*.arxml` file →
+**"Export KAMP4AS to ARXML"**. This is the way to return a change planned in KAMP4AS to the
+series-development tools.
 
 ![Export context menu](images/08-export-menue-arxml.png)
 
-*Figure 8: Export back to ARXML*
+*Figure 14: Export back to ARXML*
 
-The exporter reads all models of the scenario folder — `hardware.xmi`, `software.repository`,
-`software.system`, and `deployment.xmi` — plus the `.roundtrip` file created on import, and
-rebuilds the target file from them. For ARXML, the packages `Clusters`, `Ecus`, and `Signals`
-(hardware), `PortInterfaces` and `SwComponents` (software), and `System` with the root
-composition are generated.
+The exporter reads all models of the scenario folder (`hardware.xmi`, `software.repository`,
+`software.system`, and `deployment.xmi`) plus the `.roundtrip` file created on import, and rebuilds the
+target file from them. It generates the packages `Clusters`, `Ecus`, and `Signals` (hardware),
+`PortInterfaces` and `SwComponents` (software), and `System` with the root composition.
 
 Two properties make the export particularly useful:
 
 - **The deployment travels along.** Every allocation drawn in the deployment editor is exported
-  as an `SWC-TO-ECU-MAPPING` into the `System` package (as `Allocation` parts for SysML v2).
-  Since ARXML sources usually contain no SWC mapping, KAMP4AS actually returns **more**
-  information than it imported — the design decision made in KAMP4AS becomes visible to the
-  series-development tools.
+  as an `SWC-TO-ECU-MAPPING` into the `System` package. Since ARXML sources usually contain no SWC
+  mapping, KAMP4AS actually returns **more** information than it imported.
 - **Unmapped content is preserved.** Verbatim source packages (e.g., `Pdus`) are re-inserted
-  unchanged from the `.roundtrip` file, signal bit lengths are restored from it, and for
-  SysML v2 the original package name is reused as well.
+  unchanged from the `.roundtrip` file, and signal bit lengths are restored from it.
 
 ### 2.5 Roundtrip and Limitations
 
-Import and export are designed so that a **roundtrip** — import, modify in KAMP4AS, export
-again — preserves the original structure. The carrier of this promise is the `.roundtrip`
-companion file: it records original scalar values (such as bit lengths and the package
-structure) as *PreservedAttribute* entries and entire unmapped source subtrees as *RawBlock*
-entries, which are re-inserted at their original position on export. This file never enters the
-maintainability analysis — it exists purely for export fidelity.
+**ARXML.** Importing, modifying in KAMP4AS, and exporting again preserves the original structure. The
+carrier of this promise is the `.roundtrip` companion file: it records original scalar values as
+*PreservedAttribute* entries and entire unmapped source subtrees as *RawBlock* entries, which are
+re-inserted at their original position on export. Anything that is neither represented nor recorded
+there is lost on export. KAMP4AS is not intended as a full-fledged AUTOSAR editor.
 
-Anything KAMP4AS does not represent on import and that does not end up in the roundtrip model is
-lost on export; the models are deliberately tailored to the aspects relevant for the
-maintainability analysis and are not intended as a full-fledged AUTOSAR editor.
+**SysML v2.** Here the SysML file itself is kept, so nothing is lost on the way there and back.
+Conversely, model content without a SysML counterpart, such as SEFFs, is embedded in the SysML file as a
+block. The following is not supported:
+
+- PCM models before version 5.2 and repositories with applied profiles
+- Inheritance between components or interfaces
+- More than one `System`, `EEArchitecture`, or `Deployment` per SysML file
+
+In these cases the bridge reports the reason and writes nothing. The simplified SysML notation of
+earlier KAMP4AS versions is no longer read either. If the models made from it still exist, the way back
+turns them into a valid SysML v2 file.
 
 Two points matter in practice:
 
-- **The deployment is not imported.** Import projects come with an empty `deployment.xmi`. The
-  allocation is the first modeling step of your own after the import (Chapter 3) — and travels
-  back into the ARXML as `SWC-TO-ECU-MAPPING` on export.
-- **Analysis models are project-specific.** Seed modifications and fields of activity arise from
-  the concrete question at hand and are not derived from the exchange format.
+- **ARXML does not provide a deployment.** After the import, the allocation is the first modeling step
+  of your own (Chapter 3); it travels back as `SWC-TO-ECU-MAPPING` on export. In SysML v2, the
+  deployment is part of the model.
+- **Analysis models are project-specific.** Seed modifications and fields of activity arise from the
+  concrete question at hand and are not derived from either format.
 
 ---
 
@@ -297,7 +387,7 @@ Two points matter in practice:
 
 ### 3.1 Purpose of the Deployment Model
 
-After the import, the hardware and software models stand side by side, unconnected. Only the
+After an ARXML import, the hardware and software models stand side by side, unconnected. Only the
 **deployment** links them — and only this link makes change propagation across the boundary
 between software and hardware possible.
 
@@ -327,8 +417,8 @@ letting a signal change propagate all the way into the software.
 
 The **"KAMP4AS Deployment"** viewpoint displays the mappings graphically. Both KAMP4AS
 viewpoints ("KAMP4AS Hardware" and "KAMP4AS Deployment") register themselves at startup — they
-only need to be activated once per project via right-click → **Viewpoints Selection**; no manual
-import of the viewpoint definition is required.
+only need to be activated once per project (Section 1.4); no manual import of the viewpoint definition
+is required.
 
 The diagram is organized in three columns: signals and services on the left, the software
 components in the middle, the hosts on the right. The mappings run as edges from left to right —
@@ -336,7 +426,7 @@ so the diagram is read in the direction of effect.
 
 ![Deployment diagram](images/11-deployment-diagramm.png)
 
-*Figure 11: Deployment diagram with allocations and mappings*
+*Figure 15: Deployment diagram with allocations and mappings*
 
 Mappings are created via the palette. The tools are named following the pattern
 *verb — object — target*:
@@ -347,7 +437,7 @@ Mappings are created via the palette. The tools are named following the pattern
 
 ![Deployment tools](images/12-deployment-werkzeuge.png)
 
-*Figure 12: Tools for creating mappings*
+*Figure 16: Tools for creating mappings*
 
 Because a deployment diagram typically contains many elements without a fixed spatial order,
 KAMP4AS ships its **own layout**. Via **Layout → Arrange All**, it arranges the nodes into the
@@ -356,7 +446,7 @@ fastest way to a readable representation.
 
 ![Arrange All](images/19-arrange-all.png)
 
-*Figure 13: Deployment diagram before and after "Arrange All"*
+*Figure 17: Deployment diagram before and after "Arrange All"*
 
 ### 3.4 Working in the Tree Editor
 
@@ -366,7 +456,7 @@ and target are then set in the *Properties* view.
 
 ![Deployment in the tree editor](images/13-deployment-treeeditor.png)
 
-*Figure 14: Mappings in the tree editor*
+*Figure 18: Mappings in the tree editor*
 
 The tree editor is also the view of choice when populating an imported project for the first
 time — many mappings have to be created in sequence there, and that is faster via the keyboard
@@ -404,7 +494,7 @@ replaced, or a signal whose format changes.
 
 ![Seed modifications](images/14-modificationmarks.png)
 
-*Figure 15: Seed modifications in the editor*
+*Figure 19: Seed modifications in the editor*
 
 Depending on the element type, different markers are available. For a DCU, these include
 `needsReflash` (a new flash image is required) and `needsSafetyReassessment` (the safety
@@ -437,15 +527,15 @@ as `FlashImage`, `BusMatrix`, `SafetyCase`, `ResidualBusSimulation`, `HarnessDra
 
 ![Fields of activity](images/15-fieldofactivity.png)
 
-*Figure 16: Fields of activity and assigned artifacts*
+*Figure 20: Fields of activity and assigned artifacts*
 
-The analysis is triggered via the context menu: right-click on the model →
-**"Derive KAMP4AS Work Plan"**. KAMP4AS then computes the propagation and writes out the work
+The analysis is triggered via the context menu: right-click on the project →
+**KAMP4AS Analysis → Derive KAMP4AS Work Plan**. KAMP4AS then computes the propagation and writes out the work
 plan.
 
 ![Starting the analysis](images/16-analyse-menue.png)
 
-*Figure 17: Deriving the work plan*
+*Figure 21: Deriving the work plan*
 
 The result lists the affected elements with the activities due for each. It thus answers the
 initial question in the form in which project planning needs it: not as a model graph, but as a
@@ -453,7 +543,7 @@ task list.
 
 ![Work plan](images/17-arbeitsplan.png)
 
-*Figure 18: Derived work plan*
+*Figure 22: Derived work plan*
 
 In addition, **"Create Empty KAMP4AS Architecture"** creates an empty project skeleton if you
 want to start without an import.
@@ -482,8 +572,6 @@ to follow, and the work plan contains all four artifact kinds.
 
 | Document | Content |
 | --- | --- |
-| `../README.md` | Installation, dependencies, metamodels, and building from source |
-| `KAMP4AS-Project-Overview.docx` | Project overview: metamodels, mapping rules, roundtrip, analysis |
-| `KAMP4AS-Project-Overview.pptx` | Slide deck on the import pipeline, deployment, and export cycle |
-| `../examples/README.md` | Overview of the example projects |
-| `../examples/edu.kit.ipd.sdq.kamp4as.example.*/README.md` | Scenario description per example project |
+| `README.md` in the setup package | Setting up an Eclipse instance by script |
+| `sysml-bridge/README.md` in the source repository | SysML v2 Bridge: complete mapping, command line, limitations (in German) |
+| `README.md` per example project | Scenario description |

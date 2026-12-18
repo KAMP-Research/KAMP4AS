@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<roundtrip:Roundtrip xmlns:roundtrip="http://sdq.ipd.kit.edu/kamp4as/roundtrip/1.0"
-    sourceFormat="SYSML" sourceFile="system.sysml">
-  <attributes elementId="__package__" key="name" value="VehicleSystem"/>
-</roundtrip:Roundtrip>

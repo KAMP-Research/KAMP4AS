@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>edu.kit.ipd.sdq.kamp4as.example.sysmlv2</name>
+	<comment>KAMP4AS example written in SysML v2 - right-click vehicle.sysml and choose SysML v2 Bridge</comment>
+	<projects>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.sirius.nature.modelingproject</nature>
+	</natures>
+</projectDescription>
