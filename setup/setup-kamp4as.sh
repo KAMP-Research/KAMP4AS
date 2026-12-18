@@ -421,6 +421,16 @@ main() {
   # --- 6) Installation ------------------------------------------------------------------------
   step "6/7  Installation (Palladio, KAMP/KAMP4IS, KAMP4AS)"
   local repos ius director_rc attempt max_attempts=5
+  # Liegt Palladio als Zip im Download-Ordner, von dort installieren. Damit laeuft die Einrichtung auch,
+  # wenn der Palladio-Server Eclipse abweist.
+  local palladio_zip="$DOWNLOADS/palladio-${PALLADIO_VERSION}.zip"
+  if [ -f "$palladio_zip" ]; then
+    local palladio_dir="$BUILD_DIR/palladio-${PALLADIO_VERSION}"
+    rm -rf "$palladio_dir"; mkdir -p "$palladio_dir"
+    extract "$palladio_zip" "$palladio_dir"
+    palladio_repo="file:$palladio_dir/"
+    info "Palladio aus dem Download-Ordner: $palladio_zip"
+  fi
   repos="$(IFS=,; echo "$palladio_repo,$ECLIPSE_RELEASE_REPO,$KAMP_ALL_REPO,$KAMP4AS_REPO")"
   ius="$(IFS=,; echo "${INSTALL_UNITS[*]}")"
   info "Repos: $repos"

@@ -399,6 +399,16 @@ else { Write-Ok "Beispiele in den Workspace importiert." }
 #    (die Bundles laegen sonst zwar in plugins\, wuerden aber nicht geladen).
 # ----------------------------------------------------------------------------
 Write-Step "6/7  Installation (Palladio, KAMP/KAMP4IS, KAMP4AS)"
+# Liegt Palladio als Zip im Download-Ordner, von dort installieren. Damit laeuft die Einrichtung auch,
+# wenn der Palladio-Server Eclipse abweist.
+$palladioZip = Join-Path $Downloads "palladio-$PalladioVersion.zip"
+if (Test-Path -LiteralPath $palladioZip) {
+    $palladioDir = Join-Path $buildDir "palladio-$PalladioVersion"
+    if (Test-Path -LiteralPath $palladioDir) { Remove-Item -LiteralPath $palladioDir -Recurse -Force }
+    Expand-Zip -ZipPath $palladioZip -Destination $palladioDir
+    $PalladioRepo = ([Uri]$palladioDir).AbsoluteUri
+    Write-Info "Palladio aus dem Download-Ordner: $palladioZip"
+}
 $repos = @($PalladioRepo, $EclipseReleaseRepo, $KampAllRepo, $Kamp4AsRepo) -join ','
 $ius   = $InstallUnits -join ','
 Write-Info "Repos: $repos"

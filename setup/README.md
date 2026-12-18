@@ -109,6 +109,11 @@ The user manual is in [`../documentation`](../documentation).
 **The run aborts during download** — usually a proxy or TLS problem. The archives can also be
 placed into `_downloads/` by hand; the scripts reuse existing files unchanged.
 
+**"No repository found" or "Artifact not found" for Palladio** — the Palladio update site could
+not be read, for example because of the network or a temporary outage. Repeat the run later or from another
+network. If a copy of the site is present as `_downloads/palladio-5.2.1.zip`, the scripts install from there
+and do not contact the server.
+
 **Diagrams are missing or models do not load** — repeat the run. Since step 0 resets the instance,
 a second run is harmless and clears inconsistent intermediate states.
 
